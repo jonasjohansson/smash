@@ -1,5 +1,5 @@
-// The lock: every page of the site asks for the password first, once per
-// browser. It keeps the site out of casual view while it is being made; it is
+// The lock: the working pages (identity, typography) ask for the password
+// first, once per browser. It keeps them out of casual view; it is
 // not security (the site is static and its repository public, so anyone who
 // reads the source can read the pages), and only a salted hash of the
 // password is kept here. It is loaded first in every page's head, so nothing
