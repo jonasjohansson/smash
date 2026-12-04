@@ -2,11 +2,23 @@
 
 ## Context
 
-This repository is for the research, strategy, and early design direction of the new SMASH website.
+This repository is the SMASH website and identity, live at https://smash.jonasjohansson.se. It is public: no client
+papers, budgets, unreleased work or private notes in it.
 
-At this stage, the goal is not to prematurely define the final site, but to build a clear foundation for decision-making as references, ideas, structures, and directions are explored.
+- `web/`: the site (Eleventy; `npm run dev`). A push to `main` deploys it.
+- `web/projects/<slug>/data.md`: one project with its pictures beside it. Only `smash: true` projects are on the site.
+  The rest came from Jonas Johansson's portfolio, so their texts are in his first person; a SMASH project is told by the studio.
+- `.pages.yml`: the same content, editable in Pages CMS. A new field needs adding there, or the CMS drops it.
+- `identity/` and `web/src/identity/`: the marks and the identity page.
 
-This file should be treated as the core strategic guide for all AI-assisted thinking in this repository.
+Brand, as decided:
+
+- The original mark stays, unchanged. What it says and how a version is judged: `identity/brief.md`.
+- Black and white; the mark's live version carries the variation.
+- Titles in Druk, with Anton filling in what it lacks on the web. The body face (Neue Montreal for now) and the accent
+  colour are still open.
+
+The rest of this file is the strategic guide for the site's content and tone.
 
 ## About SMASH
 
