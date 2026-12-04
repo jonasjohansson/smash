@@ -1,7 +1,7 @@
 # SMASH
 
 The website of SMASH, an immersive experience studio in Stockholm:
-[smash.jonasjohansson.se](https://smash.jonasjohansson.se).
+[www.smash.studio](https://www.smash.studio).
 
 - `web/`: the site (Eleventy). `npm install`, then `npm run dev` in `web/`. A push to `main`
   builds and deploys it with GitHub Pages (`.github/workflows/pages.yml`).
