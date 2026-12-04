@@ -15,8 +15,9 @@ Brand, as decided:
 
 - The original mark stays, unchanged. What it says and how a version is judged: `identity/brief.md`.
 - Black and white; the mark's live version carries the variation.
-- Titles in Druk, with Anton filling in what it lacks on the web. The body face (Neue Montreal for now) and the accent
-  colour are still open.
+- The site: warm brown and SMASH yellow, with the mark over the film (`web/src/css/main.css`).
+- Titles in Druk, with Anton filling in what it lacks on the web. The body face (Neue Montreal for now) is
+  still open.
 
 The rest of this file is the strategic guide for the site's content and tone.
 

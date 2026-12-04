@@ -52,7 +52,7 @@ const HOLD = 3000; // ms per image just before the dive lands
 
 const DIVE_DEFAULTS = {
   videoFromStart: true, // play the reel behind the mark instead of the opening slideshow
-  aperture: true, // the opening of /next/ in the dive's place (below): the mark on the grid, opened, not flown into
+  aperture: false, // on: the opening of /next/ in the dive's place (below), the mark on the grid, opened, not flown into
   length: 2, // screens of scrolling from the mark to the pictures
   overlap: 0, // screens the page is already scrolling before the dive is through
   reel: 0.15, // how far into the dive (of its scroll) the reel takes over from the cut
@@ -72,17 +72,16 @@ const DIVE_DEFAULTS = {
 // and ?palette=<name> in the address picks one and keeps it (?palette=smash
 // goes back). And the film grain over it all, stronger on the ground than over
 // the mark.
-// The gray trial (2026-10-14, after Jonas's reference of the S H blocks): a
-// cool neutral gray in the brown's place, lavender in the yellow's, with the
-// reference's coral and lime, its blue-gray, and its light concrete ground to
-// try; the brown and the yellow are kept as Brown. The black is soft (Jonas:
-// "a not super black black"), a charcoal: the ground, and the type on the
-// accent and on concrete (SOFT_BLACK, main.css's --black).
+// SMASH's own is the brown and yellow again (2026-12-05, Jonas: the branding
+// from before it went closer to CM.SUPPLY's). The grays of 2026-10-14, after a
+// reference of the S H blocks, are kept to try: a charcoal (SOFT_BLACK) with
+// lavender, coral, lime or blue-gray, and a light concrete ground.
 const SOFT_BLACK = '#26272a';
 const BLUE_GRAY = '#b5bec6';
-const SMASH_COLOURS = { ground: SOFT_BLACK, ink: '#e6e8ea', accent: '#a68bfa' };
+const SMASH_COLOURS = { ground: '#1f1915', ink: '#f3efe8', accent: '#f7be04' };
 const PALETTES = {
-  smash: { name: 'Gray · Lavender', ...SMASH_COLOURS },
+  smash: { name: 'Brown · Yellow', ...SMASH_COLOURS },
+  'gray-lavender': { name: 'Gray · Lavender', ground: SOFT_BLACK, ink: '#e6e8ea', accent: '#a68bfa' },
   'gray-gray': { name: 'Gray · Blue-gray', ground: SOFT_BLACK, ink: '#e6e8ea', accent: BLUE_GRAY },
   'gray-coral': { name: 'Gray · Coral', ground: SOFT_BLACK, ink: '#e6e8ea', accent: '#ef5a43' },
   'gray-lime': { name: 'Gray · Lime', ground: SOFT_BLACK, ink: '#e6e8ea', accent: '#a8f46a' },
@@ -91,7 +90,6 @@ const PALETTES = {
   'concrete-lavender': { name: 'Concrete · Lavender', ground: '#d9d9d9', ink: SOFT_BLACK, accent: '#a68bfa' },
   'concrete-coral': { name: 'Concrete · Coral', ground: '#d9d9d9', ink: SOFT_BLACK, accent: '#ef5a43' },
   'concrete-lime': { name: 'Concrete · Lime', ground: '#d9d9d9', ink: SOFT_BLACK, accent: '#a8f46a' },
-  brown: { name: 'Brown · Yellow (before)', ground: '#1f1915', ink: '#f3efe8', accent: '#f7be04' },
   night: { name: 'Night', ground: '#0e0e0e', ink: '#f3efe8', accent: '#f7be04' },
   signal: { name: 'Signal', ground: '#141211', ink: '#f3efe8', accent: '#ff4d2e' },
   acid: { name: 'Acid', ground: '#1b1f17', ink: '#ece9dc', accent: '#c8f000' },
