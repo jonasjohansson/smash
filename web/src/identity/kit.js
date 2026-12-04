@@ -13,7 +13,7 @@ const STORE = 'smash-identity-kit';
 const SITE = 'smash.studio';
 // The signature's S M, a picture an email can show (mail clients drop SVG): served by the site, where a direct
 // link to a file skips the site's password. To move to smash.studio with the site.
-const SIGNATURE_MARK = 'https://www.smash.studio/identity/kit/smash-sm.png';
+const SIGNATURE_MARK = 'https://smash.jonasjohansson.se/identity/kit/smash-sm.png';
 const HERE = new URL('./kit/smash-sm.png', import.meta.url).href; // the same picture, from this server, on the page
 
 export const TEAM = [
