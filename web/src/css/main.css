@@ -497,6 +497,33 @@ html::-webkit-scrollbar { display: none; }
   color: var(--muted);
 }
 
+/* The wheel of every project (wheel.js): at the right while the page scrolls,
+   on a dark card with a shadow, the names on a drum turning the other way,
+   the one being read at the front. */
+.wheel {
+  position: fixed;
+  z-index: 30;
+  top: 50%;
+  right: max(var(--margin), env(safe-area-inset-right));
+  width: clamp(180px, 19vw, 300px);
+  height: min(56svh, 480px);
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: color-mix(in oklab, var(--bg) 88%, #000);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.5), 0 4px 14px rgb(0 0 0 / 0.35);
+  perspective: 900px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(16px, -50%);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+}
+.wheel.is-shown, .wheel:hover { opacity: 1; pointer-events: auto; transform: translate(0, -50%); }
+.wheel-drum { position: absolute; inset: 0; transform-style: preserve-3d; -webkit-mask: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
+.wheel a { position: absolute; inset: 50% 0 auto; height: 34px; margin-top: -17px; padding-inline: 20px; display: flex; align-items: center; overflow: hidden; font: 400 clamp(15px, 1.2vw, 19px) / 1 var(--serif); color: var(--muted); white-space: nowrap; text-overflow: ellipsis; backface-visibility: hidden; }
+.wheel a[aria-current] { color: var(--ink); }
+.wheel a:hover { color: var(--accent); }
+@media (max-width: 720px) { .wheel { width: 52vw; height: 44svh; } }
+
 .next {
   margin-top: var(--row-gap);
   padding-block: 32px 8px;
