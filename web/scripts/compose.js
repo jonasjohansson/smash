@@ -39,10 +39,7 @@ export const SIZES = {
   'small-right': [8, 5],
 };
 
-const SECTION = [1, 8]; // as wide as the introduction, and like it flush with the left margin
-// A SMASH project's words after its introduction, this long or longer, run in
-// two columns across the page; shorter, in one.
-const TWO_COLUMNS = 420; // characters
+const SECTION = [1, 8]; // as wide as the introduction, and like it flush with the left margin, air to its right
 // A text and a picture side by side: the text in five columns, the picture
 // in six, the text first if it came first.
 const BESIDE = { after: [[1, 6], [7, 6]], before: [[1, 6], [7, 6]] };
@@ -183,15 +180,24 @@ export function compose(project) {
   }
 
   // A SMASH project's words after its introduction (all together, above):
-  // one text of them, its parts as paragraphs, in two columns across the page
-  // when they run long.
+  // one text of them, its parts as paragraphs under each other.
   if (project.smash) {
     const words = rows.filter((r) => text(r));
     if (words.length) {
       const content = words.map((r) => r.cells[0].block.content.trim()).join('\n\n');
-      const two = content.length >= TWO_COLUMNS;
-      const merged = { kind: 'section', two, cells: [cell({ type: 'text', content }, two ? [1, 12] : SECTION)] };
-      rows.splice(rows.indexOf(words[0]), words.length, merged);
+      rows.splice(rows.indexOf(words[0]), words.length, { kind: 'section', cells: [cell({ type: 'text', content }, SECTION)] });
+    }
+  }
+
+  // Each row of pictures knows its shapes (main.css): the sum of their
+  // proportions and how many, so it can narrow until it fits the screen's
+  // height.
+  for (const r of rows) {
+    if (r.kind !== 'full' && r.kind !== 'group') continue;
+    const media = r.cells.map((c) => c.block).filter(isMedia);
+    if (media.length && media.every((b) => b.ar)) {
+      r.sum = Number(media.reduce((t, b) => t + b.ar, 0).toFixed(4));
+      r.n = media.length;
     }
   }
 

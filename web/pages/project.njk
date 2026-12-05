@@ -43,7 +43,7 @@ eleventyComputed:
   {# The first row's pictures come at once (on a phone they can be the
      largest thing on the first screen); the rest as they near. #}
   {% for row in p.rows.rows %}{% set first = loop.first %}
-  <div class="row row-{{ row.kind }}{% if row.keeps %} row-keeps{% endif %}{% if row.two %} row-two{% endif %} grid">
+  <div class="row row-{{ row.kind }}{% if row.keeps %} row-keeps{% endif %} grid"{% if row.sum %} style="--sum: {{ row.sum }}; --n: {{ row.n }}"{% endif %}>
     {% for c in row.cells %}
     <div class="cell cell-{{ c.block.type }}" style="{% if c.vw %}--ar: {{ c.block.ar }}{% else %}--start: {{ c.start }}; --span: {{ c.span }}{% endif %}">
       {% if c.block.type == 'text' %}

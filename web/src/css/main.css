@@ -514,10 +514,6 @@ html::-webkit-scrollbar { display: none; }
 /* On a project's page, the words flush with the left margin, as an
    offering's introduction is. */
 .project .lead { grid-column: 1 / span 8; }
-/* Its words after the introduction, when they run long (compose.js), in two
-   columns across the page, a little smaller. */
-.row-two .prose { columns: 2; column-gap: calc(var(--gutter) * 3); font-size: calc(var(--prose) * 0.86); }
-@media (max-width: 900px) { .row-two .prose { columns: 1; max-width: 34em; font-size: var(--prose); } }
 /* A small line in capitals over a text, as on gentilhomme.com. */
 .label { margin: 0 0 clamp(14px, 1.7vw, 26px); font: 400 clamp(11px, 1.04vw, 15px) / 1 var(--font); text-transform: uppercase; }
 .lead p + p { margin-top: 0.8em; }
@@ -552,6 +548,12 @@ html::-webkit-scrollbar { display: none; }
    next column, held off the picture by a little air of its own. */
 .row-split { align-items: start; }
 .row-split .cell-text { padding-inline: clamp(16px, 3vw, 56px); }
+/* No row of pictures taller than the screen: side by side, or one alone, it
+   narrows, centred, until its height fits (--sum, the pictures' proportions
+   added up, and --n of them, from compose.js). Tall portraits stay viewable. */
+@media (min-width: 721px) {
+  .project :is(.row-group, .row-full)[style*="--sum"] { max-width: calc(var(--sum) * 86svh + (var(--n) - 1) * var(--gutter) + 2 * var(--margin)); margin-inline: auto; }
+}
 /* A project's pictures and films slightly rounded, as its cards. */
 .project .cell :is(img, video) { border-radius: var(--radius); }
 
