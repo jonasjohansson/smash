@@ -18,17 +18,26 @@ blocks:
   - type: image
     src: /projects/danny-saucedo/02.jpg
   - type: text
-    label: "The stage"
-    fontSize: small
-    content: The stage had three 8 x 4.5m LED walls at 3200 x 1800 pixels each, a 7.9 x 9.1m LED floor at 1664 x 1920 pixels, and a physical Romanesque gate with staircase built for projection mapping.
+    content: >-
+      Melodifestivalen is Sweden's selection for Eurovision. Working closely with Danny, we built his
+      performance around an arch and a story of lost civilisations, with sacred geometry and ethereal
+      patterns chosen to reflect his inner journey.
   - type: text
-    label: "The visuals"
-    fontSize: small
-    content: The visuals move through a moonlit Romanesque evening, a garden like Elysium, building to a climax where the gate falls back into open sky.
+    content: >-
+      The visuals move from a moonlit Romanesque evening to a garden like Elysium, and build to a
+      climax where the gate falls back into open sky.
   - type: text
-    label: "The making"
-    fontSize: small
-    content: We tested the visuals on a physical maquette, and built a custom [Unity](https://unity.com/) camera tool to lock a precise direction of photography across the scenes.
+    content: >-
+      The stage had three LED walls of 8 x 4.5 m at 3200 x 1800 pixels each, a 7.9 x 9.1 m LED floor
+      at 1664 x 1920 pixels, and a physical Romanesque gate with a staircase, built for projection
+      mapping. We tested the visuals on a physical maquette, and built a custom
+      [Unity](https://unity.com/) camera tool with the stage inside it, so the director of photography
+      could plan the shots.
+  - type: text
+    content: >-
+      Danny won his heat in Eskilstuna on 24 February 2024 and went straight to the final at Friends
+      Arena in Stockholm on 9 March. Each of the two nights, more than three million people watched
+      live.
   - type: image
     src: /projects/danny-saucedo/03.jpg
   - type: image

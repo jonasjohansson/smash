@@ -24,11 +24,20 @@ blocks:
     alt: "People pass the window, balloons floating above their mirror images."
     size: half-right
   - type: text
-    label: "How it works"
-    fontSize: small
     content: >-
-      The window showed the hall in front of it, live but drained of colour. Cameras tracked the
-      people in it, and red balloons in Unreal Engine followed their every move.
+      In IT, a red balloon means Pennywise is near. For the premiere of the series, in the run-up to
+      Halloween 2025, we took that feeling off the screen and into a public place: the sense that
+      something is following you.
+  - type: text
+    content: >-
+      The window showed the hall in front of it, live but drained of colour, like a faded copy of
+      the place you stood in. Walk past, and a red balloon hovered close behind you and kept pace.
+      People slowed down, stopped, and took out their phones to film it.
+  - type: text
+    content: >-
+      Cameras read the body of everyone in front of the window with skeleton tracking, and the
+      balloons, made in Unreal Engine, followed each person's every move, bobbing gently as they
+      went. We made it with Ocean Labs, the team for interactive work at Ocean Outdoor.
   - type: image
     src: /projects/it-welcome-to-derry/passage.jpg
     alt: "Silhouettes of people crossing in front of the lit window."

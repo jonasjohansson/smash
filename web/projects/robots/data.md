@@ -22,11 +22,23 @@ blocks:
     alt: "A tall robot with a screen for a face and long thin legs."
     size: half-right
   - type: text
-    label: "The robots"
-    fontSize: small
     content: >-
-      There were four robots, for education, health, assistance and security. The movements were
-      read live with skeleton tracking.
+      Mobile World Capital Barcelona, the foundation that hosts the congress, wanted its stand to
+      show how robots are coming into everyday life: in hospitals, in care for the elderly, in
+      security and in classrooms. With Gracias Grecia, we turned that into something visitors could
+      do with their whole body.
+  - type: text
+    content: >-
+      There were four robots, one each for health, assistance, security and education, each with a
+      character of its own: among them a round-faced one with glowing eyes, a small square one, and
+      a tall one with a screen for a face and long thin legs. You picked one and moved, and it moved
+      with you, arms, legs and all. Beside it, the screen told you in Spanish what robots do in that
+      field, such as robot-assisted surgery, a market expected to pass 14 billion dollars by 2026.
+  - type: text
+    content: >-
+      The movements were read live with skeleton tracking, so you only had to step up and move. It
+      was one of five interactive experiences on the stand, over the four days of the congress, 3
+      to 6 March 2025.
   - type: video
     src: /projects/robots/visitor.mp4
     poster: /projects/robots/visitor-poster.jpg
