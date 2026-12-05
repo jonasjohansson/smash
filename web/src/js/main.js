@@ -985,10 +985,23 @@ if (own) {
   const feed = createFeed(own.parentElement, { end, onInsert: (el) => drawMarks(el) });
   const path = location.pathname;
   let queued = false;
+  // The ground takes on a little of the colour of the project being read
+  // (main.css); an offering's opening between them leaves it as it was.
+  const readable = () => own.parentElement.querySelectorAll(':scope > .project, :scope > .offering');
+  const tint = () => {
+    let at = null;
+    for (const el of readable()) {
+      if (el.getBoundingClientRect().top > innerHeight / 2) break;
+      at = el;
+    }
+    const color = (at || own).dataset.color;
+    if (color) document.body.style.setProperty('--tint', color);
+  };
   const follow = () => {
     queued = false;
     feed.grow();
     feed.address(feed.read() || feed.first);
+    tint();
     // Moved on to another project, a reload opens that one from its top;
     // still on this page's own, Back and reload keep the place as usual.
     if ('scrollRestoration' in history) history.scrollRestoration = location.pathname === path ? 'auto' : 'manual';

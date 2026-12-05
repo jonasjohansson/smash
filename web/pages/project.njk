@@ -12,6 +12,7 @@ eleventyComputed:
   title: "{{ p.title }}"
   description: "{{ p.description | safe }}"
   ogImage: "{{ p.og }}"
+  tint: "{{ p.color }}"
 ---
 {# Scrolled to its end, the page carries on into the next project of its
    offering, round all of them, then into the other offerings' projects, the
@@ -19,7 +20,7 @@ eleventyComputed:
    without end (feed.js); the
    "Next project" link is for pages without JavaScript. #}
 {% include "titles.njk" %}
-<article class="project" data-slug="{{ p.slug }}">
+<article class="project" data-slug="{{ p.slug }}"{% if p.color %} data-color="{{ p.color }}"{% endif %}>
   {# The project opens on its hero picture, its title in the middle of it. #}
   <header class="project-head{% if p.rows.hero %} has-hero{% endif %}">
     {% if p.rows.hero %}
@@ -44,7 +45,6 @@ eleventyComputed:
   {% if p.rows.lead %}
   <div class="grid project-lead">
     <div class="lead">
-      {% if p.caption %}<p class="label">{{ p.caption }}, {{ p.year }}</p>{% endif %}
       <div class="lead-text">{{ p.rows.lead.content | md | safe }}</div>
     </div>
   </div>
@@ -57,7 +57,6 @@ eleventyComputed:
     {% for c in row.cells %}
     <div class="cell cell-{{ c.block.type }}" style="{% if c.vw %}--ar: {{ c.block.ar }}{% else %}--start: {{ c.start }}; --span: {{ c.span }}{% endif %}">
       {% if c.block.type == 'text' %}
-      {% if c.block.label %}<h2 class="label">{{ c.block.label }}</h2>{% endif %}
       <div class="prose">{{ c.block.content | md | safe }}</div>
       {% elif c.block.type == 'credits' %}
       <ul class="credits">{% for line in c.block.credits %}<li>{{ line | mdInline | safe }}</li>{% endfor %}</ul>

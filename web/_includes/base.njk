@@ -39,7 +39,7 @@
   <link rel="modulepreload" href="/js/feed.js?v={{ build }}">
   <script src="/js/main.js?v={{ build }}" type="module"></script>
 </head>
-<body class="{{ bodyClass }}">
+<body class="{{ bodyClass }}"{% if tint %} style="--tint: {{ tint }}"{% endif %}>
   <header class="site-header grid">
     <a class="logo" href="/">{% include "logo.svg" %}</a>
   </header>

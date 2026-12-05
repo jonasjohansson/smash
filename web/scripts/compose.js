@@ -40,7 +40,7 @@ export const SIZES = {
 const SECTION = [4, 6];
 // A text and a picture side by side: the text in five columns, the picture
 // in six, the text first if it came first.
-const BESIDE = { after: [[1, 5], [7, 6]], before: [[1, 6], [8, 5]] };
+const BESIDE = { after: [[1, 6], [7, 6]], before: [[1, 6], [7, 6]] };
 
 const isMedia = (b) => b?.type === 'image' || b?.type === 'video';
 const placed = (b) => b.size || b.colStart || b.colSpan;
@@ -77,8 +77,11 @@ function authoredRow(blocks, i) {
   return column === 13 ? n : 0;
 }
 
+// Credits stay in data.md, for the CMS and the record, but the pages leave them out.
+const credits = (b) => b.type === 'credits' || (b.type === 'text' && /^credits$/i.test(b.label ?? ''));
+
 export function compose(project) {
-  const blocks = [...project.blocks];
+  const blocks = project.blocks.filter((b) => !credits(b));
   const heroIndex = blocks.findIndex(isMedia);
   const hero = heroIndex >= 0 ? blocks.splice(heroIndex, 1)[0] : null;
   const leadIndex = blocks.findIndex((b) => b.type === 'text');

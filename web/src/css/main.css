@@ -330,8 +330,8 @@ body::after {
 .typeface-files a { display: block; }
 .cta-mail { grid-column: 1 / -1; font: 400 clamp(32px, 7.4vw, 124px) / 1 var(--display); text-transform: uppercase; white-space: nowrap; }
 
-html:has(.home.can-dive) { scrollbar-width: none; }
-html:has(.home.can-dive)::-webkit-scrollbar { display: none; }
+html { scrollbar-width: none; } /* no scroll bars anywhere: the pages scroll as they are */
+html::-webkit-scrollbar { display: none; }
 /* Who SMASH is: rows of the mask along the top and bottom (main.js paints
    them). The words are also here, for screen readers; the email's link lies
    over its painted letters, and goes with them as the dive starts. */
@@ -408,6 +408,12 @@ html:has(.home.can-dive)::-webkit-scrollbar { display: none; }
 
 /* Projects are shown on the brown, with light text (--ground). */
 .project-page, .about { --bg: var(--ground); }
+/* Tinted a little with the colour of the project being read (its data.md's,
+   or its cover's), which main.js sets as --tint while the feed scrolls; the
+   change comes slowly, so it is felt more than seen. */
+.project-page { --bg: color-mix(in oklab, var(--ground) 88%, var(--tint, var(--ground))); }
+.project-page, .project-page .project { transition: background-color 1.6s var(--ease); }
+.project-page .title-ground rect { transition: fill 1.6s var(--ease); }
 
 /* Every project on the same ground, a line between each (they follow one
    another without end, feed.js). flow-root keeps a first child's margin on
@@ -429,7 +435,7 @@ html:has(.home.can-dive)::-webkit-scrollbar { display: none; }
 /* A second pass turns that black into the projects' ground, so the hero is
    one surface with its page: screen leaves the letters' picture as it is. */
 .title-ground { mix-blend-mode: screen; }
-.title-ground rect { fill: var(--ground); }
+.title-ground rect { fill: var(--bg); }
 .has-hero .project-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 /* Pictures on their own, or two to a row, run edge to edge, as on
    jonasjohansson.se; text, and pictures beside text, keep the margins. */
@@ -450,6 +456,9 @@ html:has(.home.can-dive)::-webkit-scrollbar { display: none; }
 .lead p + p { margin-top: 0.8em; }
 
 .row { margin-top: var(--row-gap); align-items: end; }
+/* On a project's page, texts and pictures closer: as far apart as on
+   jonasjohansson.se, where it reads as one story. */
+.project { --row-gap: clamp(40px, 5vw, 80px); }
 .row-media { align-items: start; }
 /* Pictures side by side share the row in proportion to their shapes, so
    they stand the same height, uncropped (as on jonasjohansson.se). */
@@ -461,8 +470,12 @@ html:has(.home.can-dive)::-webkit-scrollbar { display: none; }
 .prose p + p { margin-top: 1em; }
 .prose a, .credits a, .lead a { text-decoration: underline var(--accent) 2px; text-underline-offset: 0.2em; }
 .row-section .prose, .row-split .prose { max-width: none; font: 400 clamp(20px, 2.22vw, 32px) / 1.18 var(--serif); }
-/* A text beside a picture of its own (compose.js), level with its top. */
+/* A text beside a picture of its own (compose.js), level with its top, in the
+   next column, held off the picture by a little air of its own. */
 .row-split { align-items: start; }
+.row-split .cell-text { padding-inline: clamp(16px, 3vw, 56px); }
+/* A project's pictures and films slightly rounded, as its cards. */
+.project .cell :is(img, video) { border-radius: var(--radius); }
 
 .credits {
   list-style: none;
