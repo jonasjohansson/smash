@@ -797,8 +797,9 @@ if (stage && framesEl) {
     // The rows wait for their typeface rather than flash another.
     typeface(infoRows.join(' ')).then(() => { infoReady = true; dirty = maskDirty = true; });
     // A click dives in by itself, as a scroll through the track would, on
-    // until the logo has settled in its corner (or, without it, a little past,
-    // so the page below shows its edge); a scroll, touch or key of the
+    // until the studio has come up to just under the logo, settled in its
+    // corner over a strip of the film (or, without it, a little past, so the
+    // page below shows its edge); a scroll, touch or key of the
     // viewer's own takes over. At rest the click is on the mark; part way in,
     // or as the footer leaves, the mark is inert and the click falls through
     // to the track or the tail beneath, and from the tail it glides on round
@@ -809,7 +810,7 @@ if (stage && framesEl) {
       let to = diveEnd() + innerHeight * 0.2;
       if (landedLogo && intro) {
         const box = intro.getBoundingClientRect();
-        to = Math.max(diveEnd(), box.top + scrollY - innerHeight + logoDistance(box));
+        to = Math.max(diveEnd(), box.top + scrollY - (2 * landedLogo.offsetTop + landedLogo.offsetHeight));
       }
       const at = loopEl ? loopEl.getBoundingClientRect().top + scrollY : Infinity;
       const tail = scrollY + innerHeight > at;
