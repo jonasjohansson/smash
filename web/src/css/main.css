@@ -483,13 +483,15 @@ html::-webkit-scrollbar { display: none; }
 .project-title { margin: 0; font: 400 clamp(48px, 7.4vw, 124px) / 0.92 var(--display); text-transform: uppercase; }
 .has-hero { position: relative; padding: var(--hero-pad) var(--hero-pad) 0; }
 .project { --hero-pad: 0px; } /* a project's hero edge to edge; an offering's keeps the margin round its mark */
-/* With a hero, the title stands in the middle of it, large, in the accent and the
-   SMASH typeface (typeface.njk): as wide as the picture allows on one line
-   (its capitals run at most 0.16 em a letter, --chars from project.njk), its
-   letters (0.7 em) never taller than the hero holds. */
-.has-hero .project-title { position: absolute; inset: var(--hero-pad) var(--hero-pad) 0; display: grid; place-items: center; padding: 0 4%; font: 400 min(calc(92vw / (var(--chars, 12) * 0.16)), 60svh, 42vw) / 0.9 "SMASH", var(--display); white-space: nowrap; text-align: center; text-wrap: balance; color: var(--accent); text-shadow: 0 2px 40px rgb(0 0 0 / 0.3); pointer-events: none; padding-bottom: 0.2em; }
-/* (The padding under it: its capitals in the middle of the hero, not its
-   line, which has 0.1 em more below them than above in the SMASH typeface.) */
+/* With a hero, the title stands over it, on the ground, the page's full
+   width: its capitals in the SMASH typeface (typeface.njk), in the accent,
+   stretched to fill the width at a set height (project.njk draws it as an
+   SVG cut to the capitals, so the air over and under them is even). */
+.project-page .has-hero { display: flex; flex-direction: column; }
+.has-hero .project-title { order: -1; padding: clamp(20px, 2.6vw, 44px) var(--margin); line-height: 0; }
+.title-fill { display: block; width: 100%; height: clamp(88px, 20svh, 240px); overflow: visible; }
+.title-fill text { font: 400 100px "SMASH", var(--display); fill: var(--accent); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* The hero runs edge to edge; everything under it keeps the page's margin,
    pictures on their own, two to a row and beside text alike, with the same
    width again between them (the gutter is the margin). */
