@@ -1,0 +1,66 @@
+---
+title: Reitan
+date: 2026-09-11
+smash: true
+category: experience-design
+caption: "Artipelag, Värmdö"
+tags: []
+blocks:
+  - type: image
+    src: /projects/reitan/stage.jpg
+    alt: A man speaks on a small round stage among the guests, in front of a wall showing a 7-Eleven store in pink light with a neon sign.
+  - type: text
+    content: An afternoon for Reitan's suppliers at Artipelag, held inside two shops. One half of the room was a Pressbyrån, the other half a 7-Eleven.
+  - type: image
+    src: /projects/reitan/room.jpg
+    alt: The whole hall from the back, with shelves, a coffee counter and lines of pink light running along the walls around the seated guests.
+  - type: text
+    label: "The room"
+    fontSize: small
+    content: The guests sat at tables around a stage in the middle, and the pictures covered all four walls. When someone spoke about drinks, the room moved up to the drinks fridge. When the talk turned to bread, it went to the bakery. There were four acts, each opened by a song. The first was pink, then came yellow for Pressbyrån, green for 7-Eleven and all the colours at the end.
+  - type: video
+    src: /projects/reitan/walls.mp4
+    poster: /projects/reitan/walls-poster.jpg
+    ar: 1.975309
+    size: full
+    alt: The pictures for two of the walls, one above the other. A Pressbyrån counter on top and a 7-Eleven below, with lines of pink light moving through both.
+  - type: image
+    src: /projects/reitan/bakery.jpg
+    size: half-left
+    alt: A bakery shelf and a coffee counter several metres tall on the wall, beside guests at a table.
+  - type: image
+    src: /projects/reitan/table.jpg
+    size: half-right
+    alt: Guests at a table seen from behind, with a giant fridge of drinks on the wall in front of them.
+  - type: video
+    src: /projects/reitan/fridge.mp4
+    poster: /projects/reitan/fridge-poster.jpg
+    ar: 3.950617
+    size: full
+    alt: The picture moves in on a long yellow fridge until the bottles fill the wall, and a line of light sweeps across them.
+  - type: image
+    src: /projects/reitan/last-song.jpg
+    size: full
+    alt: A singer on the stage in the middle of the hall, with yellow, orange and purple light flowing down the walls.
+  - type: image
+    src: /projects/reitan/green-song.jpg
+    size: half-left
+    alt: Two singers on stage under green light beams, with waves of small particles on the walls behind the guests.
+  - type: image
+    src: /projects/reitan/green.jpg
+    size: half-right
+    alt: Guests at a table in the dark, with the 7-Eleven fridge and sign glowing green on the walls.
+  - type: text
+    label: "From shop to wall"
+    fontSize: small
+    content: The shops are real. We scanned a Pressbyrån and a 7-Eleven in 3D and lit them again in Unreal Engine.
+  - type: video
+    src: /projects/reitan/scan.mp4
+    poster: /projects/reitan/scan-poster.jpg
+    ar: 2.073434
+    alt: The 3D scan of a 7-Eleven counter turns slowly against a grey background.
+  - type: text
+    label: "Credits"
+    fontSize: small
+    content: "Made with Liwlig for Reitan Convenience. Creative direction: Ash Reed. Producer: Veronica Reed. Visuals for the songs: Emile Pascoe."
+---

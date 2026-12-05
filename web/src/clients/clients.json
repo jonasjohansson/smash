@@ -27,7 +27,8 @@
   },
   {
     "name": "Madison Square Garden",
-    "logo": "/clients/madison-square-garden.svg"
+    "logo": "/clients/madison-square-garden.svg",
+    "project": "knicks"
   },
   {
     "name": "Kanal 5",
