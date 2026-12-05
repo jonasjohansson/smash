@@ -486,7 +486,9 @@ html::-webkit-scrollbar { display: none; }
    SMASH typeface (typeface.njk): as wide as the picture allows on one line
    (its capitals run at most 0.16 em a letter, --chars from project.njk), its
    letters (0.7 em) never taller than the hero holds. */
-.has-hero .project-title { position: absolute; inset: var(--hero-pad) var(--hero-pad) 0; display: grid; place-items: center; padding: 0 4%; font: 400 min(calc(92vw / (var(--chars, 12) * 0.16)), 60svh, 42vw) / 0.9 "SMASH", var(--display); white-space: nowrap; text-align: center; text-wrap: balance; color: #fff; text-shadow: 0 2px 40px rgb(0 0 0 / 0.3); pointer-events: none; }
+.has-hero .project-title { position: absolute; inset: var(--hero-pad) var(--hero-pad) 0; display: grid; place-items: center; padding: 0 4%; font: 400 min(calc(92vw / (var(--chars, 12) * 0.16)), 60svh, 42vw) / 0.9 "SMASH", var(--display); white-space: nowrap; text-align: center; text-wrap: balance; color: #fff; text-shadow: 0 2px 40px rgb(0 0 0 / 0.3); pointer-events: none; padding-bottom: 0.2em; }
+/* (The padding under it: its capitals in the middle of the hero, not its
+   line, which has 0.1 em more below them than above in the SMASH typeface.) */
 /* The hero runs edge to edge; everything under it keeps the page's margin,
    pictures on their own, two to a row and beside text alike, with the same
    width again between them (the gutter is the margin). */
