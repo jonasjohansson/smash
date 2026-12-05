@@ -57,7 +57,8 @@ eleventyComputed:
       {% if c.block.type == 'video' %}
       <video src="{{ c.block.src }}"{% if c.block.poster %} poster="/{{ c.block.poster }}"{% endif %} autoplay muted loop playsinline preload="metadata" aria-label="{{ c.block.alt }}" style="aspect-ratio: {{ c.block.ar }}"></video>
       {% else %}
-      {% image c.block.src, c.block.alt, "(max-width: 720px) 100vw, " + ((c.vw or (c.span / 12 * 100)) | round) + "vw", ("eager" if first else "lazy") %}
+      {# A picture links to its file, at full size, to open or pass on. #}
+      <a class="cell-file" href="{% imageSrc c.block.src, 2000, 'jpeg' %}">{% image c.block.src, c.block.alt, "(max-width: 720px) 100vw, " + ((c.vw or (c.span / 12 * 100)) | round) + "vw", ("eager" if first else "lazy") %}</a>
       {% endif %}
       {% endif %}
     </div>

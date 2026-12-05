@@ -563,14 +563,16 @@ html::-webkit-scrollbar { display: none; }
 }
 /* A project's pictures and films slightly rounded, as its cards. */
 .project .cell :is(img, video) { border-radius: var(--radius); }
+.cell-file { display: block; }
 
-/* The credits, closing a project's words: who made it, in the body face,
-   quieter than the words but not small print; the names linked where they
-   are. Then the pictures, as far off as after any text. */
-.credits { margin: 0; padding: 0; list-style: none; max-width: 52em; font: 400 clamp(15px, 1.15vw, 19px) / 1.55 var(--font); color: var(--muted); }
-.credits p + p { margin-top: 0.6em; }
+/* The credits, closing a project after its pictures: who made it, at the
+   size and in the face of its words, quieter in colour; the names linked
+   where they are. As far off the pictures as any text. */
+.credits { margin: 0; padding: 0; list-style: none; font: 400 var(--prose) / 1.16 var(--serif); color: var(--muted); }
+.credits p + p, .credits li + li { margin-top: 0.6em; }
 .credits a { color: var(--ink); }
-.project .row-section + .row-credits { margin-top: calc(var(--prose) * 1.2); }
+.project .row-credits { margin-top: calc(var(--row-gap) * 2); }
+.project .row-section + .row-credits { margin-top: var(--prose); } /* with no pictures, they read on from the words */
 .project .row-credits + .row { margin-top: calc(var(--row-gap) * 2); }
 
 /* The strip of every project (strip.js) at the foot of a project's page: a
