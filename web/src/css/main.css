@@ -486,13 +486,20 @@ html::-webkit-scrollbar { display: none; }
 /* A project opens on its title, the page's full width, its capitals cut out
    of its hero picture: the picture shows through the letters only, on the
    ground (as the work shows through the mark on the landing), and whole
-   among the pictures below. In the SMASH typeface (typeface.njk), tall, the
-   typeface's own width axis (--wdth, 70 to 175) set by main.js so they fill
-   the line; past either end of it, the size changed (--fit). Never spaced
-   out: that would undo the typeface's joined forms. Its box cut to the
+   among the pictures below. In the SMASH typeface (typeface.njk), heavy, a
+   block cut by slots as the mark is, its capitals one height on every page
+   (0.7 of the size set here): main.js brings the size up (--fit) until they
+   fill the line and holds them to that height with the typeface's height
+   axis (--hght), the width axis (--wdth) only where that runs out. Never
+   spaced out: that would undo the typeface's joined forms. Its box cut to the
    capitals; wide air over it, so a new project reads as one, less under. */
 .project-page .has-hero { display: flex; flex-direction: column; }
-.has-hero .project-title { padding: calc(var(--row-gap) * 1.5) var(--margin) 0; font: 400 calc(clamp(150px, 46svh, 520px) * var(--fit, 1)) / 0.9 "SMASH", var(--display); font-variation-settings: "wdth" var(--wdth, 100); text-align: center; text-transform: uppercase; white-space: nowrap; text-box: trim-both cap alphabetic; }
+.has-hero .project-title { padding: calc(var(--row-gap) * 1.5) var(--margin) 0; font: 400 calc(clamp(150px, 46svh, 520px) * var(--fit, 1)) / 0.9 "SMASH", var(--display); font-variation-settings: "wght" 720, "wdth" var(--wdth, 100), "HGHT" var(--hght, 471); text-align: center; text-transform: uppercase; white-space: nowrap; text-box: trim-both cap alphabetic; }
+/* The box is cut to the capitals at HGHT 471 (0.7 em) whatever HGHT is:
+   what they stand shorter or taller than that, taken back over them. */
+@supports (text-box: trim-both cap alphabetic) {
+  .has-hero .project-title { margin-top: calc(0.7em * (var(--hght, 471) / 471 - 1)); }
+}
 /* The picture's darks lifted (screened over a warm grey), so the letters
    read against the ground even where the picture is night. */
 .has-hero .project-title span { display: inline-block; color: transparent; background: var(--fill) center / cover no-repeat, #3b332d; background-blend-mode: screen; -webkit-background-clip: text; background-clip: text; }

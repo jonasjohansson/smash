@@ -1036,36 +1036,49 @@ if (matchMedia('(hover: hover)').matches) {
   }
 }
 
-// A project's title over its hero, the page's full width (main.css): the
-// SMASH typeface's own width axis set so its capitals fill the line, found by
-// halving between its ends; past the widest, the size brought up (so far:
-// spacing the letters out would undo the typeface's joined forms), past the
-// narrowest, down. Every title in the feed, as it comes, and all again when
-// the window changes or the typeface arrives.
+// A project's title over its hero, the page's full width (main.css): its
+// capitals one height on every page, the band main.css sets, and the line
+// filled by the SMASH typeface's own axes. The size brought up until the line
+// is full and the height axis (HGHT, 300 to 720, the capitals 0.7 em at 471)
+// holding the capitals to the band; the width axis left where it is drawn
+// (100) unless HGHT runs out: wider for a short title, narrower for a long
+// one. So a short title comes out low and broad, a long one (or any on a
+// phone) taller and narrower, never stretched, never spaced out (that would
+// undo the typeface's joined forms). Past both axes the band gives: a long
+// title smaller, a short one taller, up to MAX_TALL, then centred. Every title
+// in the feed, as it comes, and all again when the window changes or the
+// typeface arrives.
 const WIDTH_AXIS = [70, 175];
-const MAX_FIT = 1.6; // how much larger than set a short title may grow
+const HEIGHT_AXIS = [300, 720];
+const MAX_TALL = 1.5; // how much taller than the band a short title's capitals may grow
 function fitTitle(h1) {
   const words = h1.querySelector(':scope > span');
   if (!words) return;
   const style = h1.style;
   style.removeProperty('--fit');
+  style.removeProperty('--hght');
   const pad = getComputedStyle(h1);
   const room = h1.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight);
-  const at = (w) => { style.setProperty('--wdth', w); return words.getBoundingClientRect().width; };
-  let [lo, hi] = WIDTH_AXIS;
-  if (at(hi) <= room) {
-    style.setProperty('--fit', Math.min(MAX_FIT, room / at(hi)));
-    return;
+  // At width w: how much the size must grow to fill the line, and the HGHT that keeps the capitals to the band.
+  const fit = (w) => { style.setProperty('--wdth', w); return room / words.getBoundingClientRect().width; };
+  const hght = (w) => 471 / fit(w);
+  const [lowest, highest] = HEIGHT_AXIS;
+  let w = 100;
+  if (hght(w) < lowest || hght(w) > highest) {
+    const target = hght(w) < lowest ? lowest : highest;
+    let [lo, hi] = target === lowest ? [100, WIDTH_AXIS[1]] : [WIDTH_AXIS[0], 100];
+    for (let i = 0; i < 12; i++) {
+      const mid = (lo + hi) / 2;
+      if (hght(mid) < target) lo = mid; else hi = mid;
+    }
+    w = target === lowest ? hi : lo;
   }
-  if (at(lo) >= room) {
-    style.setProperty('--fit', room / at(lo));
-    return;
-  }
-  for (let i = 0; i < 12; i++) {
-    const mid = (lo + hi) / 2;
-    if (at(mid) > room) hi = mid; else lo = mid;
-  }
-  style.setProperty('--wdth', lo);
+  let f = fit(w);
+  const h = Math.min(highest, Math.max(lowest, 471 / f));
+  f = Math.min(f, MAX_TALL * 471 / h);
+  style.setProperty('--wdth', w);
+  style.setProperty('--hght', h);
+  style.setProperty('--fit', f);
 }
 const fitTitles = (root = document) => root.querySelectorAll('.has-hero .project-title').forEach(fitTitle);
 if (document.querySelector('.has-hero .project-title')) {
