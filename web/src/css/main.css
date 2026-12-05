@@ -507,7 +507,7 @@ html::-webkit-scrollbar { display: none; }
    section of its own, over the pictures that follow it. The texts stand in the
    middle of the page, narrow, set flush left. */
 .project-lead { margin-top: var(--row-gap); }
-.lead { grid-column: 3 / span 8; font: 400 clamp(27px, 3.6vw, 56px) / 1.12 var(--serif); }
+.lead { grid-column: 3 / span 8; font: 400 clamp(27px, 3.6vw, 48px) / 1.12 var(--serif); } /* capped on large screens */
 /* A small line in capitals over a text, as on gentilhomme.com. */
 .label { margin: 0 0 clamp(14px, 1.7vw, 26px); font: 400 clamp(11px, 1.04vw, 15px) / 1 var(--font); text-transform: uppercase; }
 .lead p + p { margin-top: 0.8em; }
@@ -526,7 +526,7 @@ html::-webkit-scrollbar { display: none; }
 .cell-text .prose { max-width: 42ch; }
 .prose p + p { margin-top: 1em; }
 .prose a, .credits a, .lead a { text-decoration: underline var(--accent) 2px; text-underline-offset: 0.2em; }
-.project { --prose: clamp(23px, 2.7vw, 42px); }
+.project { --prose: clamp(23px, 2.7vw, 36px); } /* capped on large screens */
 .row-section .prose, .row-split .prose { max-width: none; font: 400 var(--prose) / 1.16 var(--serif); }
 /* Where a text comes, the page opens up: twice the air before it and after
    it, so the story reads in chapters between the runs of pictures. */
