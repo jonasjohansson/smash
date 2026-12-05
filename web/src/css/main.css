@@ -266,6 +266,25 @@ body::after {
 @media (max-width: 720px) {
   .team-text, .team-list { grid-column: 1 / -1; }
 }
+/* How we work: the heading as large as the studio's headline, then four
+   steps side by side, each named in the titles' capitals, a few lines in the
+   serif, and under them, quieter, what the client has from it. Two by two on
+   a tablet, one under the other on a phone. */
+.row.method { align-items: start; row-gap: clamp(32px, 4.4vw, 72px); }
+.method-head { grid-column: 1 / -1; margin: 0; font: 400 clamp(44px, 6.4vw, 104px) / 0.966 var(--display); text-transform: uppercase; color: var(--accent); }
+.method-steps { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(40px, 5vw, 80px) var(--gutter); margin: 0; padding: 0; list-style: none; }
+.method-step { display: flex; flex-direction: column; gap: clamp(14px, 1.4vw, 22px); }
+.method-name { margin: 0; font: 400 clamp(30px, 2.8vw, 48px) / 0.92 var(--display); text-transform: uppercase; }
+.method-n { margin-right: 0.15em; color: var(--accent); }
+.method-text { margin: 0; font: 400 clamp(19px, 1.55vw, 25px) / 1.22 var(--serif); }
+.method-text a { text-decoration: underline var(--accent) 2px; text-underline-offset: 0.2em; }
+.method-get { margin: 0; max-width: 30ch; font-size: var(--t-body); line-height: 1.45; color: var(--muted); }
+@media (max-width: 1100px) {
+  .method-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .method-steps { grid-template-columns: minmax(0, 1fr); }
+}
 .row.clients { padding-bottom: var(--row-gap); } /* as far from the footer as from the cards */
 /* A quiet four-column roster, on the same page margins as the studio. */
 .clients-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(40px, 5.5vw, 96px) var(--gutter); margin: 0; padding: 0 var(--margin); list-style: none; }
@@ -458,7 +477,7 @@ html::-webkit-scrollbar { display: none; }
    section of its own, over the pictures that follow it. The texts stand in the
    middle of the page, narrow, set flush left. */
 .project-lead { margin-top: var(--row-gap); }
-.lead { grid-column: 3 / span 8; font: 400 clamp(24px, 3.12vw, 46px) / 1.15 var(--serif); }
+.lead { grid-column: 3 / span 8; font: 400 clamp(27px, 3.6vw, 56px) / 1.12 var(--serif); }
 /* A small line in capitals over a text, as on gentilhomme.com. */
 .label { margin: 0 0 clamp(14px, 1.7vw, 26px); font: 400 clamp(11px, 1.04vw, 15px) / 1 var(--font); text-transform: uppercase; }
 .lead p + p { margin-top: 0.8em; }
@@ -477,7 +496,12 @@ html::-webkit-scrollbar { display: none; }
 .cell-text .prose { max-width: 42ch; }
 .prose p + p { margin-top: 1em; }
 .prose a, .credits a, .lead a { text-decoration: underline var(--accent) 2px; text-underline-offset: 0.2em; }
-.row-section .prose, .row-split .prose { max-width: none; font: 400 clamp(20px, 2.22vw, 32px) / 1.18 var(--serif); }
+.row-section .prose, .row-split .prose { max-width: none; font: 400 clamp(23px, 2.7vw, 42px) / 1.16 var(--serif); }
+/* Where a text comes, the page opens up: twice the air before it and after
+   it, so the story reads in chapters between the runs of pictures. */
+.project .project-lead + .row,
+.project :is(.row-section, .row-split),
+.project :is(.row-section, .row-split) + .row { margin-top: calc(var(--row-gap) * 2); }
 /* A text beside a picture of its own (compose.js), level with its top, in the
    next column, held off the picture by a little air of its own. */
 .row-split { align-items: start; }

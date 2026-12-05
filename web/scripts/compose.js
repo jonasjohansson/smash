@@ -37,7 +37,7 @@ export const SIZES = {
   'small-right': [8, 5],
 };
 
-const SECTION = [4, 6];
+const SECTION = [3, 8]; // as wide as the introduction, its type being larger now
 // A text and a picture side by side: the text in five columns, the picture
 // in six, the text first if it came first.
 const BESIDE = { after: [[1, 6], [7, 6]], before: [[1, 6], [7, 6]] };
