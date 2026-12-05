@@ -435,9 +435,9 @@ html:has(.home.can-dive)::-webkit-scrollbar { display: none; }
    jonasjohansson.se; text, and pictures beside text, keep the margins. */
 .project-hero { position: relative; margin: 0; }
 .row-full, .row-group { padding-inline: 0; }
-/* 80% of the screen, so the page below shows; the SMASH mark (an offering's
-   page) until main.js draws it to size. */
-.project-hero img, .project-hero video { height: 80svh; object-fit: cover; }
+/* Half the screen, so the introduction shows under it; the SMASH mark (an
+   offering's page) until main.js draws it to size. */
+.project-hero img, .project-hero video { height: 50svh; object-fit: cover; }
 [data-mark] { -webkit-mask: url("/brand/smash-mask.svg") center / 100% 100% no-repeat; mask: url("/brand/smash-mask.svg") center / 100% 100% no-repeat; }
 
 /* After the hero, the project introduced in large words; each further text a
