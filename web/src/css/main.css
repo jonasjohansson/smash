@@ -281,6 +281,8 @@ body::after {
 .person-picture { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 5 / 7; overflow: hidden; border-radius: var(--radius); background: var(--tile); }
 .person-picture picture { position: absolute; inset: 0; }
 .person-picture img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
+/* A portrait still to come: the initials, in the titles' capitals. */
+.person-initials { font: 400 clamp(56px, 7vw, 120px) / 1 var(--display); color: var(--muted); }
 .person-mail { display: block; margin-top: 0.7em; font-size: var(--t-small); color: var(--ink); } /* on a phone, a line each side of the @ */
 /* The extended team: a few words in the cell beside their portraits, the
    names leading to their own sites. */
@@ -547,11 +549,10 @@ html::-webkit-scrollbar { display: none; }
   color: var(--muted);
 }
 
-/* The wheel of every project (wheel.js), made to be handled, as an old
-   instrument or the dials of the first phone apps were: a dark walnut dial at
-   the left edge, halfway down, its rim notched once for every project and a
-   brass knob at its hub with the arrow back. The knob is always there; with
-   the scrolling, or the pointer on it, the dial comes out of it and the names
+/* The wheel of every project (wheel.js), made to be handled, as a dial is:
+   a plain dark disc at the left edge, halfway down, its rim notched once for
+   every project and a brass knob at its hub with the arrow back. With the scrolling, or the
+   pointer at the hub, the knob and the dial come out and the names
    stand round it on its spokes, engraved in the titles' capitals, the one
    being read level by the brass mark, all turning the other way from the
    page. */
@@ -561,7 +562,7 @@ html::-webkit-scrollbar { display: none; }
   --reach: calc(var(--size) * 3.6); /* from the hub to a name: spokes 18 degrees apart stay clear of each other */
   --dial: calc(var(--reach) * 0.8); /* the dial's radius, the names just past its rim */
   --fan: calc(var(--hub) + var(--reach) + var(--size) * 8);
-  --brass: radial-gradient(circle at 35% 28%, #fff4d2, #e0bb68 34%, #a37b32 70%, #5e4416);
+  --brass: linear-gradient(160deg, #efdcae, #c9a45c 55%, #a8833f);
   position: fixed;
   z-index: 30;
   top: 50%;
@@ -579,33 +580,30 @@ html::-webkit-scrollbar { display: none; }
   width: calc(2 * var(--dial));
   height: calc(2 * var(--dial));
   border-radius: 50%;
-  box-shadow: 0 18px 44px rgb(0 0 0 / 0.55), 0 3px 8px rgb(0 0 0 / 0.4);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.45);
   opacity: 0;
   transform: scale(0.3);
   transition: transform 0.5s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.3s var(--ease);
   pointer-events: none;
 }
-/* Its face turns with the names (--turn, wheel.js): turned wood, a rim of
-   notches, and a bevel of light along its top. */
+/* Its face turns with the names (--turn, wheel.js): a plain dark disc, a
+   fine rim of notches, a hairline of light along its top. */
 .wheel-face {
   position: absolute;
   inset: 0;
   border-radius: 50%;
   transform: rotate(var(--turn, 0deg));
-  background:
-    repeating-radial-gradient(circle at 50% 50%, rgb(0 0 0 / 0) 0 3px, rgb(0 0 0 / 0.07) 3px 4px),
-    radial-gradient(circle at 50% 50%, #4a3527 0 40%, #3a281c 62%, #21160f 100%);
-  box-shadow: inset 0 2px 2px rgb(255 236 205 / 0.22), inset 0 -6px 14px rgb(0 0 0 / 0.65), inset 0 0 0 1px rgb(0 0 0 / 0.5);
+  background: color-mix(in oklab, var(--ground) 70%, #000);
+  box-shadow: inset 0 1px 0 rgb(255 240 220 / 0.14), inset 0 -10px 24px rgb(0 0 0 / 0.35);
 }
 .wheel-face::before {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: repeating-conic-gradient(from -1.2deg, #e8c77c 0 2.4deg, transparent 2.4deg 18deg);
-  -webkit-mask: radial-gradient(circle closest-side, transparent 0 80%, #000 81% 93%, transparent 94%);
-  mask: radial-gradient(circle closest-side, transparent 0 80%, #000 81% 93%, transparent 94%);
-  opacity: 0.9;
+  background: repeating-conic-gradient(from -0.6deg, rgb(243 239 232 / 0.45) 0 1.2deg, transparent 1.2deg 18deg);
+  -webkit-mask: radial-gradient(circle closest-side, transparent 0 84%, #000 85% 94%, transparent 95%);
+  mask: radial-gradient(circle closest-side, transparent 0 84%, #000 85% 94%, transparent 95%);
 }
 /* The brass mark at the rim, level: where the project being read stands. */
 .wheel-dial::after {
@@ -613,10 +611,9 @@ html::-webkit-scrollbar { display: none; }
   position: absolute;
   left: 100%;
   top: 50%;
-  margin: -6px 0 0 2px;
-  border: 6px solid transparent;
-  border-left: 9px solid #e0bb68;
-  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.6));
+  margin: -4px 0 0 3px;
+  border: 4px solid transparent;
+  border-left: 6px solid #d9b873;
 }
 .wheel.is-shown .wheel-dial, .wheel.is-held .wheel-dial, .wheel:hover .wheel-dial { opacity: 1; transform: scale(1); }
 /* The knob at the hub, the arrow back pressed into its brass. */
@@ -630,19 +627,24 @@ html::-webkit-scrollbar { display: none; }
   display: grid;
   place-items: center;
   border-radius: 50%;
-  color: #3b2a12;
+  color: #2d2115;
   background: var(--brass);
-  box-shadow: 0 4px 10px rgb(0 0 0 / 0.55), inset 0 1px 1px rgb(255 255 255 / 0.7), inset 0 -2px 4px rgb(0 0 0 / 0.35);
-  transition: transform 0.15s var(--ease);
+  box-shadow: 0 3px 10px rgb(0 0 0 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.5);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.3s var(--ease), transform 0.4s cubic-bezier(0.34, 1.4, 0.64, 1);
 }
-.wheel-back:active { transform: scale(0.94); }
-.wheel-back svg { display: block; width: 56%; height: 56%; filter: drop-shadow(0 1px 0 rgb(255 248 225 / 0.55)); }
+/* Out only with the dial (it still answers the pointer where it waits, so
+   reaching for it brings the dial out). */
+.wheel.is-shown .wheel-back, .wheel.is-held .wheel-back, .wheel:hover .wheel-back { opacity: 1; transform: scale(1); }
+.wheel .wheel-back:active { transform: scale(0.94); }
+.wheel-back svg { display: block; width: 52%; height: 52%; }
 .wheel-back:focus-visible { outline: 2px solid #e0bb68; outline-offset: 4px; }
 .wheel-ring { position: absolute; left: var(--hub); top: 0; opacity: 0; pointer-events: none; transition: opacity 0.5s var(--ease); }
 .wheel.is-shown .wheel-ring, .wheel.is-held .wheel-ring, .wheel:hover .wheel-ring { opacity: 1; pointer-events: auto; }
-/* The names, as if engraved: light, a dark line over them, a lit one under. */
-.wheel-ring a { position: absolute; left: 0; top: 0; height: 1em; margin-top: -0.5em; display: flex; align-items: center; transform-origin: 0 50%; white-space: nowrap; font: 400 var(--size) / 1 var(--display); text-transform: uppercase; color: #f4ecdd; text-shadow: 0 -1px 0 rgb(0 0 0 / 0.55), 0 1px 0 rgb(255 240 215 / 0.18), 0 3px 18px rgb(0 0 0 / 0.6); }
-.wheel-ring a[aria-current] { color: #f0d08a; }
+/* The names, a soft shadow under them to stand off the pictures. */
+.wheel-ring a { position: absolute; left: 0; top: 0; height: 1em; margin-top: -0.5em; display: flex; align-items: center; transform-origin: 0 50%; white-space: nowrap; font: 400 var(--size) / 1 var(--display); text-transform: uppercase; color: #f4efe6; text-shadow: 0 2px 16px rgb(0 0 0 / 0.55); }
+.wheel-ring a[aria-current] { color: #e9cf96; }
 .wheel-ring a:not([aria-current]):hover { opacity: 1 !important; }
 /* Once the pointer has come to it (wheel.js), the whole fan takes it, the
    gaps between the names too, so it turns wherever it is caught; while it

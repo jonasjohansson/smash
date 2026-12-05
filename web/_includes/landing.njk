@@ -82,7 +82,7 @@ layout: base.njk
       {% for p in team %}
       <li><a class="person" {% if p.email %}href="mailto:{{ p.email }}"{% else %}href="{{ p.site }}" target="_blank" rel="noopener"{% endif %}>
         <span class="person-picture">
-          {{ p.picture | safe }}
+          {% if p.picture %}{{ p.picture | safe }}{% else %}<span class="person-initials" role="img" aria-label="{{ p.name }}">{{ p.initials }}</span>{% endif %}
         </span>
         {% if p.email %}{% set at = p.email.split('@') %}<span class="person-mail">{{ at[0] }}<wbr>@{{ at[1] }}</span>
         {% else %}<span class="person-mail">{{ p.site | replace('https://', '') }}</span>{% endif %}

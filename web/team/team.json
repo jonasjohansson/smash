@@ -19,5 +19,11 @@
     "site": "https://jonasjohansson.se",
     "picture": "/team/jonas-johansson.jpg",
     "extended": true
+  },
+  {
+    "name": "Rose Hallgren",
+    "site": "https://rosehallgren.se",
+    "picture": null,
+    "extended": true
   }
 ]

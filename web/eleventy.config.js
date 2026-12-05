@@ -148,7 +148,9 @@ export default function (config) {
     const people = JSON.parse(await fs.readFile('team/team.json', 'utf8'));
     return Promise.all(people.map(async (p) => ({
       ...p,
-      picture: await image(asset('team', p.picture), p.name, '(max-width: 720px) 33vw, 22vw'),
+      // No portrait yet: the card shows their initials until there is one.
+      picture: p.picture ? await image(asset('team', p.picture), p.name, '(max-width: 720px) 33vw, 22vw') : null,
+      initials: p.name.split(' ').map((w) => w[0]).join(''),
     })));
   });
   // The clients on the landing (src/clients/clients.json), each logo at its
