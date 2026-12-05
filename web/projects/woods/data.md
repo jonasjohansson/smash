@@ -12,6 +12,14 @@ blocks:
   - type: text
     content: >-
       A 17-minute film about Sweden’s forests, made for the dome at Tekniska museet in Stockholm.
+  - type: image
+    src: /projects/woods/portal.jpg
+    alt: "An audience under the dome, where a ring of light opens on an airfield at dusk."
+    size: half-left
+  - type: image
+    src: /projects/woods/pumps.jpg
+    alt: "Oil pumps at dusk, across the same dome."
+    size: half-right
   - type: video
     src: /projects/woods/title.mp4
     poster: /projects/woods/title-poster.jpg

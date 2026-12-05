@@ -18,6 +18,23 @@ blocks:
     label: "The game"
     fontSize: small
     content: "To mark the launch of Kanal 5's show \"Jagad\", we rebuilt a classic top-down chase game onto the building itself: the windows became the blocks, the gaps between them became the streets. Players worked custom arcade controllers down on the pavement, hunting roaming celebrity avatars across the facade. Catch one and the whole road network flooded with your colour. High scores and player names were projected straight back onto the wall."
+  - type: video
+    src: /projects/jagad/playing.mp4
+    poster: /projects/jagad/playing-poster.jpg
+    ar: 1.777778
+    alt: "The game on the facade from the air: the score counts up, then game over, and the title comes back."
+  - type: video
+    src: /projects/jagad/hands.mp4
+    poster: /projects/jagad/hands-poster.jpg
+    ar: 1.777778
+    alt: Hands on glowing joysticks around a wooden table with a screen in it.
+    size: half-left
+  - type: video
+    src: /projects/jagad/crowd.mp4
+    poster: /projects/jagad/crowd-poster.jpg
+    ar: 1.777778
+    alt: People watch the game on the building across the street.
+    size: half-right
   - type: image
     src: /projects/jagad/01-corrected.jpg
     alt: Brightly outlined windows turn a five-storey Stockholm facade into a glowing arcade game at night.
@@ -46,6 +63,11 @@ blocks:
     poster: /projects/jagad/11-poster.jpg
   - type: image
     src: /projects/jagad/08.jpg
+  - type: video
+    src: /projects/jagad/street.mp4
+    poster: /projects/jagad/street-poster.jpg
+    ar: 1.777778
+    alt: The street at night from the air, the facade with the title Jagad glowing in the middle.
   - type: text
     label: "Credits"
     fontSize: small

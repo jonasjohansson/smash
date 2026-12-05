@@ -23,7 +23,8 @@
   },
   {
     "name": "Ericsson",
-    "logo": "/clients/ericsson.svg"
+    "logo": "/clients/ericsson.svg",
+    "project": "ericsson"
   },
   {
     "name": "Madison Square Garden",
