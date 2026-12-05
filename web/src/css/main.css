@@ -26,7 +26,7 @@
   --line: rgb(243 239 232 / 0.14);
   --ground: var(--black); /* the projects' ground */
   --tile: #2c241e; /* a picture's place while it loads */
-  --accent: #f7be04; /* SMASH yellow */
+  --accent: #fff; /* white, tried in place of SMASH yellow (#f7be04) */
   --on-accent: #111; /* type on the accent */
   --hero-pad: var(--margin); /* round a hero, as round the mark on the landing */
   --radius: 6px; /* a card's corners: the offerings, the projects' thumbnails */
@@ -36,7 +36,7 @@
      round a mark that spans the rest of the width. Round the marks and the
      heroes, and at the sides of the page, the room is the same. */
   --margin: calc(100vw * 10 / 572);
-  --gutter: clamp(12px, 1.4vw, 24px);
+  --gutter: var(--margin); /* as wide as the page's margin, so every gap is one width */
   --row-gap: clamp(56px, 9vw, 168px);
   --header: 72px;
 
@@ -226,7 +226,7 @@ body::after {
 .home:not(.can-dive) .about { display: none; }
 /* The intro, striking: a chunky headline in the mask's capitals, the words
    beside it large. */
-.about-intro { padding-top: clamp(48px, 8vw, 128px); align-items: start; row-gap: 32px; }
+.about-intro { padding-top: clamp(20px, 2.6vw, 48px); align-items: start; row-gap: 32px; }
 .about-head {
   grid-column: 1 / span 6;
   margin: 0;
@@ -239,9 +239,28 @@ body::after {
    screen's height, each named at its foot, as on gentilhomme.com. One hovered
    widens. */
 .row.pillars { display: flex; align-items: stretch; gap: var(--gutter); padding-inline: var(--margin); }
+/* The intro and the offerings fill the screen below the logo's strip of film
+   (where a click on the landing settles, main.js): the cards take what the
+   words leave, so they are seen whole with the intro above them. The strip:
+   the logo's height (2200 x 1888) and its margin above and below. */
+.about-first {
+  --strip: calc(2 * max(16px, var(--margin), env(safe-area-inset-top)) + clamp(56px, 7vw, 108px) * 1888 / 2200);
+  display: flex;
+  flex-direction: column;
+  height: calc(100svh - var(--strip));
+  min-height: 560px;
+  background: var(--ground);
+}
+.about-first > .row.pillars { flex: 1 1 auto; min-height: 0; margin-top: 0; padding-top: clamp(28px, 3.5vw, 64px); padding-bottom: var(--margin); }
+.about-first .pillar { height: auto; }
 .pillar { position: relative; display: block; flex: 1 1 0; min-width: 0; height: calc(100svh - 2 * var(--margin)); overflow: hidden; border-radius: var(--radius); color: #fff; transition: flex-grow 0.6s cubic-bezier(0.77, 0, 0.175, 1); }
 .pillar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .pillar::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / 0.55)); pointer-events: none; }
+/* While pointed at, the offering's projects go by in its card (main.js),
+   cut one to the next, no fade, over its own picture, which is back the
+   moment the pointer leaves. */
+.pillar .pillar-slide { visibility: hidden; }
+.pillar.is-sliding .pillar-slide { visibility: visible; }
 .pillar-text { position: absolute; z-index: 1; inset: auto 0 0; padding: clamp(14px, 1.3vw, 24px); }
 .pillar-name { font: 400 clamp(32px, 3.4vw, 60px) / 0.92 var(--display); text-transform: uppercase; color: var(--accent); }
 .pillar-name span { display: block; }
@@ -263,24 +282,33 @@ body::after {
 .person-picture picture { position: absolute; inset: 0; }
 .person-picture img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
 .person-mail { display: block; margin-top: 0.7em; font-size: var(--t-small); color: var(--ink); } /* on a phone, a line each side of the @ */
+/* The extended team: a few words in the cell beside their portraits, the
+   names leading to their own sites. */
+.team-more { align-self: start; margin: 0; font: 400 clamp(20px, 1.9vw, 30px) / 1.18 var(--serif); }
+.team-more a { text-decoration: underline var(--accent) 2px; text-underline-offset: 0.2em; }
 @media (max-width: 720px) {
   .team-text, .team-list { grid-column: 1 / -1; }
 }
 /* How we work: the heading as large as the studio's headline, then four
    steps side by side, each named in the titles' capitals, a few lines in the
-   serif, and under them, quieter, what the client has from it. Two by two on
+   serif ending on what the client has from it. Two by two on
    a tablet, one under the other on a phone. */
 .row.method { align-items: start; row-gap: clamp(32px, 4.4vw, 72px); }
 .method-head { grid-column: 1 / -1; margin: 0; font: 400 clamp(44px, 6.4vw, 104px) / 0.966 var(--display); text-transform: uppercase; color: var(--accent); }
-.method-steps { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(40px, 5vw, 80px) var(--gutter); margin: 0; padding: 0; list-style: none; }
+.method-story { grid-column: 1 / span 7; font: 400 clamp(22px, 2.4vw, 38px) / 1.18 var(--serif); }
+.method-story p { margin: 0; }
+.method-story p + p { margin-top: 0.8em; }
+.method-shop { grid-column: 9 / span 4; display: flex; flex-direction: column; gap: clamp(14px, 1.4vw, 22px); }
+.method-steps { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(40px, 5vw, 80px) var(--gutter); margin: clamp(16px, 3vw, 56px) 0 0; padding: 0; list-style: none; }
 .method-step { display: flex; flex-direction: column; gap: clamp(14px, 1.4vw, 22px); }
 .method-name { margin: 0; font: 400 clamp(30px, 2.8vw, 48px) / 0.92 var(--display); text-transform: uppercase; }
 .method-n { margin-right: 0.15em; color: var(--accent); }
 .method-text { margin: 0; font: 400 clamp(19px, 1.55vw, 25px) / 1.22 var(--serif); }
-.method-text a { text-decoration: underline var(--accent) 2px; text-underline-offset: 0.2em; }
-.method-get { margin: 0; max-width: 30ch; font-size: var(--t-body); line-height: 1.45; color: var(--muted); }
+:is(.method-text, .method-story) a { text-decoration: underline var(--accent) 2px; text-underline-offset: 0.2em; }
 @media (max-width: 1100px) {
   .method-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .method-story { grid-column: 1 / span 12; }
+  .method-shop { grid-column: 1 / span 8; }
 }
 @media (max-width: 720px) {
   .method-steps { grid-template-columns: minmax(0, 1fr); }
@@ -440,34 +468,28 @@ html::-webkit-scrollbar { display: none; }
    change comes slowly, so it is felt more than seen. */
 .project-page { --bg: color-mix(in oklab, var(--ground) 88%, var(--tint, var(--ground))); }
 .project-page, .project-page .project { transition: background-color 1.6s var(--ease); }
-.project-page .title-ground text { transition: fill 1.6s var(--ease); }
 
 /* Every project on the same ground, a line between each (they follow one
    another without end, feed.js). flow-root keeps a first child's margin on
    the ground (a project may start with its text). */
 .project { display: flow-root; background: var(--bg); padding-bottom: var(--row-gap); }
 
-/* A project opens on its hero picture, edge to edge, its title in the middle
-   of it; the landed picture on the landing carries its title the same way. */
+/* A project opens on its hero picture, its title in the titles' capitals. */
 .project-head { position: relative; }
 .project-head:not(.has-hero) { padding: clamp(48px, 8vw, 128px) var(--margin) clamp(24px, 3vw, 48px); }
-.project-title { margin: 0; font-size: var(--t-title); line-height: 1; letter-spacing: -0.025em; }
-/* With a hero, the title is cut out of it: its letters in the projects'
-   ground over the picture, stretched to the hero's edges (feed.js), so the
-   page shows through them and the picture all round. The words stay for
-   screen readers. (The picture only through the letters, as the work through
-   the mark on the landing, read less well: the first of the two SVGs, black
-   with the letters cut out and multiplied, is kept for that, hidden.) */
-.has-hero { isolation: isolate; padding: var(--hero-pad) var(--hero-pad) 0; }
-.title-mask { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.title-mask:not(.title-ground) { display: none; }
-.title-ground rect { fill: none; }
-.title-ground text { fill: var(--bg); }
-.has-hero .project-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-/* Pictures on their own, or two to a row, run edge to edge, as on
-   jonasjohansson.se; text, and pictures beside text, keep the margins. */
+.project-title { margin: 0; font: 400 clamp(48px, 7.4vw, 124px) / 0.92 var(--display); text-transform: uppercase; }
+.has-hero { position: relative; padding: var(--hero-pad) var(--hero-pad) 0; }
+.project { --hero-pad: 0px; } /* a project's hero edge to edge; an offering's keeps the margin round its mark */
+/* With a hero, the title stands in the middle of it, large and white, in the
+   SMASH typeface (typeface.njk): as wide as the picture allows on one line
+   (its capitals run at most 0.16 em a letter, --chars from project.njk), its
+   letters (0.7 em) never taller than the hero holds. */
+.has-hero .project-title { position: absolute; inset: var(--hero-pad) var(--hero-pad) 0; display: grid; place-items: center; padding: 0 4%; font: 400 min(calc(92vw / (var(--chars, 12) * 0.16)), 60svh, 42vw) / 0.9 "SMASH", var(--display); white-space: nowrap; text-align: center; text-wrap: balance; color: #fff; text-shadow: 0 2px 40px rgb(0 0 0 / 0.3); pointer-events: none; }
+/* The hero runs edge to edge; everything under it keeps the page's margin,
+   pictures on their own, two to a row and beside text alike, with the same
+   width again between them (the gutter is the margin). */
 .project-hero { position: relative; margin: 0; }
-.row-full, .row-group { padding-inline: 0; }
+.row-full, .row-group { padding-inline: var(--margin); }
 /* Half the screen, so the introduction shows under it; the SMASH mark (an
    offering's page) until main.js draws it to size. */
 .project-hero img, .project-hero video { height: 50svh; object-fit: cover; }
@@ -496,12 +518,16 @@ html::-webkit-scrollbar { display: none; }
 .cell-text .prose { max-width: 42ch; }
 .prose p + p { margin-top: 1em; }
 .prose a, .credits a, .lead a { text-decoration: underline var(--accent) 2px; text-underline-offset: 0.2em; }
-.row-section .prose, .row-split .prose { max-width: none; font: 400 clamp(23px, 2.7vw, 42px) / 1.16 var(--serif); }
+.project { --prose: clamp(23px, 2.7vw, 42px); }
+.row-section .prose, .row-split .prose { max-width: none; font: 400 var(--prose) / 1.16 var(--serif); }
 /* Where a text comes, the page opens up: twice the air before it and after
    it, so the story reads in chapters between the runs of pictures. */
-.project .project-lead + .row,
 .project :is(.row-section, .row-split),
 .project :is(.row-section, .row-split) + .row { margin-top: calc(var(--row-gap) * 2); }
+/* Texts one after another read as one, a paragraph's space apart. */
+.project .row-section + .row-section { margin-top: var(--prose); }
+/* The introduction with as much air under it as over it. */
+.project .project-lead, .project .project-lead + .row { margin-top: calc(var(--row-gap) * 1.6); }
 /* A text beside a picture of its own (compose.js), level with its top, in the
    next column, held off the picture by a little air of its own. */
 .row-split { align-items: start; }
@@ -521,32 +547,113 @@ html::-webkit-scrollbar { display: none; }
   color: var(--muted);
 }
 
-/* The wheel of every project (wheel.js): at the right while the page scrolls,
-   on a dark card with a shadow, the names on a drum turning the other way,
-   the one being read at the front. */
+/* The wheel of every project (wheel.js), made to be handled, as an old
+   instrument or the dials of the first phone apps were: a dark walnut dial at
+   the left edge, halfway down, its rim notched once for every project and a
+   brass knob at its hub with the arrow back. The knob is always there; with
+   the scrolling, or the pointer on it, the dial comes out of it and the names
+   stand round it on its spokes, engraved in the titles' capitals, the one
+   being read level by the brass mark, all turning the other way from the
+   page. */
 .wheel {
+  --hub: calc(max(var(--margin), env(safe-area-inset-left)) + 20px);
+  --size: clamp(22px, 2.2vw, 36px); /* a name's height */
+  --reach: calc(var(--size) * 3.6); /* from the hub to a name: spokes 18 degrees apart stay clear of each other */
+  --dial: calc(var(--reach) * 0.8); /* the dial's radius, the names just past its rim */
+  --fan: calc(var(--hub) + var(--reach) + var(--size) * 8);
+  --brass: radial-gradient(circle at 35% 28%, #fff4d2, #e0bb68 34%, #a37b32 70%, #5e4416);
   position: fixed;
   z-index: 30;
   top: 50%;
-  right: max(var(--margin), env(safe-area-inset-right));
-  width: clamp(180px, 19vw, 300px);
-  height: min(56svh, 480px);
-  overflow: hidden;
-  border-radius: var(--radius);
-  background: color-mix(in oklab, var(--bg) 88%, #000);
-  box-shadow: 0 24px 60px rgb(0 0 0 / 0.5), 0 4px 14px rgb(0 0 0 / 0.35);
-  perspective: 900px;
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(16px, -50%);
-  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+  left: 0;
+  width: 0;
+  height: 0;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: pan-y;
 }
-.wheel.is-shown, .wheel:hover { opacity: 1; pointer-events: auto; transform: translate(0, -50%); }
-.wheel-drum { position: absolute; inset: 0; transform-style: preserve-3d; -webkit-mask: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
-.wheel a { position: absolute; inset: 50% 0 auto; height: 34px; margin-top: -17px; padding-inline: 20px; display: flex; align-items: center; overflow: hidden; font: 400 clamp(15px, 1.2vw, 19px) / 1 var(--serif); color: var(--muted); white-space: nowrap; text-overflow: ellipsis; backface-visibility: hidden; }
-.wheel a[aria-current] { color: var(--ink); }
-.wheel a:hover { color: var(--accent); }
-@media (max-width: 720px) { .wheel { width: 52vw; height: 44svh; } }
+.wheel-dial {
+  position: absolute;
+  left: calc(var(--hub) - var(--dial));
+  top: calc(-1 * var(--dial));
+  width: calc(2 * var(--dial));
+  height: calc(2 * var(--dial));
+  border-radius: 50%;
+  box-shadow: 0 18px 44px rgb(0 0 0 / 0.55), 0 3px 8px rgb(0 0 0 / 0.4);
+  opacity: 0;
+  transform: scale(0.3);
+  transition: transform 0.5s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.3s var(--ease);
+  pointer-events: none;
+}
+/* Its face turns with the names (--turn, wheel.js): turned wood, a rim of
+   notches, and a bevel of light along its top. */
+.wheel-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transform: rotate(var(--turn, 0deg));
+  background:
+    repeating-radial-gradient(circle at 50% 50%, rgb(0 0 0 / 0) 0 3px, rgb(0 0 0 / 0.07) 3px 4px),
+    radial-gradient(circle at 50% 50%, #4a3527 0 40%, #3a281c 62%, #21160f 100%);
+  box-shadow: inset 0 2px 2px rgb(255 236 205 / 0.22), inset 0 -6px 14px rgb(0 0 0 / 0.65), inset 0 0 0 1px rgb(0 0 0 / 0.5);
+}
+.wheel-face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from -1.2deg, #e8c77c 0 2.4deg, transparent 2.4deg 18deg);
+  -webkit-mask: radial-gradient(circle closest-side, transparent 0 80%, #000 81% 93%, transparent 94%);
+  mask: radial-gradient(circle closest-side, transparent 0 80%, #000 81% 93%, transparent 94%);
+  opacity: 0.9;
+}
+/* The brass mark at the rim, level: where the project being read stands. */
+.wheel-dial::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  margin: -6px 0 0 2px;
+  border: 6px solid transparent;
+  border-left: 9px solid #e0bb68;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.6));
+}
+.wheel.is-shown .wheel-dial, .wheel.is-held .wheel-dial, .wheel:hover .wheel-dial { opacity: 1; transform: scale(1); }
+/* The knob at the hub, the arrow back pressed into its brass. */
+.wheel-back {
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--hub) - 20px);
+  top: -20px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #3b2a12;
+  background: var(--brass);
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.55), inset 0 1px 1px rgb(255 255 255 / 0.7), inset 0 -2px 4px rgb(0 0 0 / 0.35);
+  transition: transform 0.15s var(--ease);
+}
+.wheel-back:active { transform: scale(0.94); }
+.wheel-back svg { display: block; width: 56%; height: 56%; filter: drop-shadow(0 1px 0 rgb(255 248 225 / 0.55)); }
+.wheel-back:focus-visible { outline: 2px solid #e0bb68; outline-offset: 4px; }
+.wheel-ring { position: absolute; left: var(--hub); top: 0; opacity: 0; pointer-events: none; transition: opacity 0.5s var(--ease); }
+.wheel.is-shown .wheel-ring, .wheel.is-held .wheel-ring, .wheel:hover .wheel-ring { opacity: 1; pointer-events: auto; }
+/* The names, as if engraved: light, a dark line over them, a lit one under. */
+.wheel-ring a { position: absolute; left: 0; top: 0; height: 1em; margin-top: -0.5em; display: flex; align-items: center; transform-origin: 0 50%; white-space: nowrap; font: 400 var(--size) / 1 var(--display); text-transform: uppercase; color: #f4ecdd; text-shadow: 0 -1px 0 rgb(0 0 0 / 0.55), 0 1px 0 rgb(255 240 215 / 0.18), 0 3px 18px rgb(0 0 0 / 0.6); }
+.wheel-ring a[aria-current] { color: #f0d08a; }
+.wheel-ring a:not([aria-current]):hover { opacity: 1 !important; }
+/* Once the pointer has come to it (wheel.js), the whole fan takes it, the
+   gaps between the names too, so it turns wherever it is caught; while it
+   only shows with the scrolling, the page under it stays the page's. */
+.wheel-pad { position: absolute; left: 0; top: calc(-1 * var(--fan)); width: var(--fan); height: calc(2 * var(--fan)); border-radius: 0 50% 50% 0 / 0 50% 50% 0; pointer-events: none; }
+.wheel.is-held .wheel-pad { pointer-events: auto; cursor: grab; }
+.wheel.is-held:active .wheel-pad { cursor: grabbing; }
+/* A name picked whose project is not in the feed yet: the page fades out
+   while the feed starts over from it (main.js), and back in at its top. */
+.project-page main { transition: opacity 0.28s var(--ease); }
+.project-page.is-switching main { opacity: 0; }
 
 .next {
   margin-top: var(--row-gap);
@@ -579,6 +686,9 @@ html::-webkit-scrollbar { display: none; }
   .cta-title { grid-column: 1 / -1; }
   .cta-mail { font-size: 7.4vw; }
   .row.pillars { flex-direction: column; }
+  /* On a phone the cards stand one under the other, each a screen tall. */
+  .about-first { display: block; height: auto; min-height: 0; }
+  .about-first .pillar { flex: none; height: calc(100svh - 2 * var(--margin)); }
   .category-title, .category-nav, .category-projects .tile { grid-column: 1 / -1; }
   /* A project's hero keeps its shape on a phone. */
   .project-page .project-hero img, .project-page .project-hero video { height: auto; max-height: 80svh; }

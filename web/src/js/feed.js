@@ -54,11 +54,9 @@ function offeringHead(slug) {
   return opening.get(slug);
 }
 
-// The masks' typeface. Its stylesheet (main.css, data-info-font) has to be in
+// The titles' typeface. Its stylesheet (main.css, data-info-font) has to be in
 // before the typeface can be asked for, and WebKit runs this module before it
 // is: asked too soon, the answer is that there is no such typeface yet.
-// (A title mask is set in whatever its text is set in: Druk, unless the type
-// tester on the project pages, /typography/tester.js, sets it in another.)
 const FONT = 'Druk, "Druk Fill"'; // Anton for what Druk's trial lacks (main.css)
 const sheet = new Promise((resolve) => {
   const link = document.querySelector('link[data-info-font]');
@@ -67,50 +65,6 @@ const sheet = new Promise((resolve) => {
   link.addEventListener('error', resolve, { once: true });
 });
 export const typeface = (text, font = `100px ${FONT}`) => sheet.then(() => document.fonts.load(font, text)).catch(() => {});
-
-// The ink of `text` set at 100px (in `family`, at `weight`): left of and
-// right of the origin, above and below the baseline. Read from its pixels,
-// set large: WebKit's measureText gives the advance for the sides, not the ink.
-const LARGE = 200;
-const ruler = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-function ink(text, family = FONT, weight = 400) {
-  ruler.font = `${weight} ${LARGE}px ${family}`;
-  const pad = LARGE / 2, base = LARGE * 1.5;
-  const w = Math.ceil(ruler.measureText(text).width + 2 * pad), h = LARGE * 2;
-  Object.assign(ruler.canvas, { width: w, height: h }); // clears it, and its font
-  ruler.font = `${weight} ${LARGE}px ${family}`;
-  ruler.fillText(text, pad, base);
-  const px = ruler.getImageData(0, 0, w, h).data;
-  let x0 = w, x1 = -1, y0 = h, y1 = -1;
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      if (px[(y * w + x) * 4 + 3] < 128) continue;
-      if (x < x0) x0 = x;
-      if (x > x1) x1 = x;
-      if (y < y0) y0 = y;
-      y1 = y;
-    }
-  }
-  if (x1 < 0) return null;
-  const k = 100 / LARGE;
-  return { left: (pad - x0) * k, right: (x1 + 1 - pad) * k, up: (base - y0) * k, down: (y1 + 1 - base) * k };
-}
-
-// A project's title as the mask of its hero (project.njk): its letters sized
-// by their ink, so that stretched over the hero they meet its edges exactly,
-// accents and all. Until the typeface is in, a guess from the length stands.
-export async function fitTitle(svg) {
-  const text = svg?.querySelector('text');
-  const words = text?.textContent;
-  if (!words) return;
-  await sheet;
-  const { fontFamily, fontWeight } = getComputedStyle(text);
-  await typeface(words, `${fontWeight} 100px ${fontFamily}`);
-  if (text.textContent !== words || getComputedStyle(text).fontFamily !== fontFamily) return; // changed while the typeface loaded
-  const m = ink(words, fontFamily, fontWeight);
-  if (m) svg.setAttribute('viewBox', `${-m.left} ${-m.up} ${m.left + m.right} ${m.up + m.down}`);
-}
-export const fitTitles = (root) => root.querySelectorAll('.title-mask').forEach(fitTitle);
 
 // Videos play only while on screen: the feed only grows, and every copy left
 // playing above the reader would go on decoding.
@@ -130,7 +84,6 @@ export function createFeed(container, { end = null, onInsert } = {}) {
   const readable = () => container.querySelectorAll(':scope > .project, :scope > .offering');
   let feed = [...articles()].map((a) => a.dataset.slug);
   articles().forEach(watch);
-  articles().forEach(fitTitles);
   let feeding = false; // one on its way
   let missing = 0; // in a row without a page: all of them, and the feed stops
   let run = 0; // bumped whenever the feed starts over
@@ -177,7 +130,6 @@ export function createFeed(container, { end = null, onInsert } = {}) {
       const copy = article.cloneNode(true);
       container.insertBefore(copy, end);
       watch(copy);
-      fitTitles(copy);
       return true;
     });
   }

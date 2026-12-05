@@ -13,5 +13,11 @@
     "name": "Emile Pascoe",
     "email": "emile@smash.studio",
     "picture": "/team/emile-pascoe.jpg"
+  },
+  {
+    "name": "Jonas Johansson",
+    "site": "https://jonasjohansson.se",
+    "picture": "/team/jonas-johansson.jpg",
+    "extended": true
   }
 ]

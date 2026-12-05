@@ -31,15 +31,14 @@ const build = new URL(import.meta.url).search;
 const [
   { DEFAULTS, UNITS, buildMark, markShape, paintMark, paintInfo, diveFocus, toDataUrl, useOutline },
   { GLASS_DEFAULTS, createGlass },
-  { createFeed, typeface, fitTitles },
+  { createFeed, typeface },
 ] = await Promise.all([import(`./mark.js${build}`), import(`./glass.js${build}`), import(`./feed.js${build}`)]);
 
 // The type tester (/typography/tester.js), on every page: the typography
 // round's heading and body faces tried on the site's own text, an Aa button
-// (bottom left) for its panel, T and B to step through them. The heroes' title
-// masks are sized by their ink, so they are fitted again when the face changes.
+// (bottom left) for its panel, T and B to step through them.
 const tester = import(`/typography/tester.js${build}`)
-  .then((m) => m.start({ refit: () => document.querySelectorAll('main > .project').forEach(fitTitles) }))
+  .then((m) => m.start())
   .catch((e) => { console.error('[type tester]', e); return null; });
 
 // The site's mark: thinner slots, rounder bends, square ends set further in
@@ -995,6 +994,48 @@ for (const [type, on] of [['pointerover', true], ['pointerout', false]]) {
   });
 }
 
+// An offering's card on the landing: while the pointer is on it, its
+// projects' pictures go by in it, quickly (data-slides, eleventy.config.js),
+// each shown once it has loaded; off it, the card's own picture is back.
+const SLIDE = 320; // ms a picture stays: cut, no fade
+const slideshows = new WeakMap();
+const sliding = (pillar, on) => {
+  const list = (pillar.dataset.slides || '').split(' ').filter(Boolean);
+  if (!list.length) return;
+  let s = slideshows.get(pillar);
+  if (!s) {
+    const img = document.createElement('img');
+    img.className = 'pillar-slide';
+    img.alt = '';
+    pillar.querySelector('picture, img')?.after(img);
+    s = { img, at: -1, timer: 0, run: 0 };
+    slideshows.set(pillar, s);
+  }
+  clearTimeout(s.timer);
+  const run = ++s.run; // a leave, or a new visit, ends the one before
+  if (!on) { pillar.classList.remove('is-sliding'); return; }
+  const next = () => {
+    s.at = (s.at + 1) % list.length;
+    const pic = new Image();
+    pic.src = list[s.at];
+    pic.decode().catch(() => {}).then(() => {
+      if (run !== s.run) return;
+      s.img.src = pic.src;
+      pillar.classList.add('is-sliding');
+      s.timer = setTimeout(next, SLIDE);
+    });
+  };
+  next();
+};
+if (matchMedia('(hover: hover)').matches) {
+  for (const [type, on] of [['pointerover', true], ['pointerout', false]]) {
+    document.addEventListener(type, (e) => {
+      const pillar = e.target.closest?.('.pillar');
+      if (pillar && !pillar.contains(e.relatedTarget)) sliding(pillar, on);
+    });
+  }
+}
+
 // A project's own page is the start of the feed: it carries on into the next
 // project of its offering, round all of them, then into the other offerings'
 // projects, the footer and the next one's opening between one offering and
@@ -1006,12 +1047,13 @@ const own = !stage && document.querySelector('main > article.project');
 if (own) {
   own.querySelector('.next')?.remove();
   const end = document.querySelector('main > .cta');
-  const feed = createFeed(own.parentElement, { end, onInsert: (el) => drawMarks(el) });
+  const box = own.parentElement; // the feed's (own itself may go, when the feed starts over)
+  const feed = createFeed(box, { end, onInsert: (el) => drawMarks(el) });
   const path = location.pathname;
   let queued = false;
   // The ground takes on a little of the colour of the project being read
   // (main.css); an offering's opening between them leaves it as it was.
-  const readable = () => own.parentElement.querySelectorAll(':scope > .project, :scope > .offering');
+  const readable = () => box.querySelectorAll(':scope > .project, :scope > .offering');
   const tint = () => {
     let at = null;
     for (const el of readable()) {
@@ -1025,17 +1067,40 @@ if (own) {
   // as a place in the feed's round, the project being read and how far through.
   const round = JSON.parse(document.getElementById('titles')?.textContent || '[]');
   const { createWheel } = await import(`./wheel.js${build}`);
-  const wheel = round.length > 1 && createWheel(round, () => {
+  const reading = () => {
     let at = 0;
     for (const el of readable()) {
-      const box = el.getBoundingClientRect();
-      if (box.top > innerHeight / 2) break;
+      const r = el.getBoundingClientRect();
+      if (r.top > innerHeight / 2) break;
       const i = round.findIndex(([slug]) => slug === el.dataset.slug);
-      if (i >= 0) at = i + Math.min(1, (innerHeight / 2 - box.top) / box.height);
+      if (i >= 0) at = i + Math.min(1, (innerHeight / 2 - r.top) / r.height);
       else at = Math.ceil(at); // an offering's opening: the last one read, done
     }
     return at % round.length;
-  });
+  };
+  // A name picked on the wheel: its project glided to when the feed has it
+  // already; else the page fades, the feed starts over from it, and it fades
+  // back in at its top. Resolves once it is there.
+  const pick = async (slug) => {
+    const there = [...box.querySelectorAll(':scope > .project')].find((a) => a.dataset.slug === slug);
+    if (there) {
+      const ended = new Promise((resolve) => {
+        addEventListener('scrollend', resolve, { once: true });
+        setTimeout(resolve, 1600);
+      });
+      scrollTo({ top: there.getBoundingClientRect().top + scrollY, behavior: 'smooth' });
+      return ended;
+    }
+    document.body.classList.add('is-switching');
+    await new Promise((resolve) => setTimeout(resolve, 280));
+    if (!(await feed.start(slug))) { location.href = `/${slug}/`; return; }
+    scrollTo({ top: 0, behavior: 'instant' });
+    feed.address(slug);
+    tint();
+    soon();
+    document.body.classList.remove('is-switching');
+  };
+  const wheel = round.length > 1 && createWheel(round, reading, pick);
   const follow = () => {
     queued = false;
     feed.grow();

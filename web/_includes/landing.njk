@@ -39,6 +39,10 @@ layout: base.njk
      blended (main.css), as a project's title masks its hero. #}
   {# `is-plain`: tried instead, the headline in SMASH yellow on the
      ground, no film through it; without it, the knockout is back. #}
+  {# The intro and the three offerings share one screen, under the logo's
+     strip of film (main.css), so the cards are seen whole with the words
+     above them. #}
+  <div class="about-first">
   <div class="about-intro-wrap is-plain">
     <div class="grid about-intro about-knock" aria-hidden="true"><p class="about-head">SMASH is the experience design studio in Sweden</p></div>
     <div class="grid about-intro about-knock about-knock-ground" aria-hidden="true"><p class="about-head">SMASH is the experience design studio in Sweden</p></div>
@@ -59,7 +63,7 @@ layout: base.njk
      hovered widens. #}
   <div class="row pillars">
     {% for c in categories %}
-    <a class="pillar" href="/{{ c.slug }}/">
+    <a class="pillar" href="/{{ c.slug }}/" data-slides="{{ c.slides | join(' ') }}">
       {{ c.picture | safe }}
       <span class="pillar-text">
         <span class="pillar-name">{% for w in c.words %}<span>{{ w }}</span>{% if not loop.last %} {% endif %}{% endfor %}</span>
@@ -67,47 +71,57 @@ layout: base.njk
     </a>
     {% endfor %}
   </div>
+  </div>
   {# The people in the studio (team/team.json): a few words about the studio
      on the left, and a portrait each with their email under it. #}
   <section class="row grid team" aria-label="The studio">
     <p class="team-text">The studio on Åsögatan in Stockholm. Every project gets its own lead, with a senior creative and a senior technical lead beside them, and we bring in makers from our network as the work needs. We are looking for interns in production and design.</p>
     <ul class="team-list">
       {# The whole card writes to them. #}
-      {% for p in team %}{% set at = p.email.split('@') %}
-      <li><a class="person" href="mailto:{{ p.email }}">
+      {# The studio writes to; the extended team leads to their own sites. #}
+      {% for p in team %}
+      <li><a class="person" {% if p.email %}href="mailto:{{ p.email }}"{% else %}href="{{ p.site }}" target="_blank" rel="noopener"{% endif %}>
         <span class="person-picture">
           {{ p.picture | safe }}
         </span>
-        <span class="person-mail">{{ at[0] }}<wbr>@{{ at[1] }}</span>
+        {% if p.email %}{% set at = p.email.split('@') %}<span class="person-mail">{{ at[0] }}<wbr>@{{ at[1] }}</span>
+        {% else %}<span class="person-mail">{{ p.site | replace('https://', '') }}</span>{% endif %}
       </a></li>
       {% endfor %}
+      {# Beside them, who the extended team are. #}
+      <li class="team-more">Extended team: <a href="https://jonasjohansson.se" target="_blank" rel="noopener">Jonas Johansson</a>, technical direction and projection mapping, and <a href="https://rosehallgren.se" target="_blank" rel="noopener">Rose Hallgren</a>, architect, for scenography, models and builds.</li>
     </ul>
   </section>
-  {# How a project with the studio goes, and what the client has from each
-     step: four steps side by side. Written from the studio's own work; Ash
-     and Veronica to check it. #}
+  {# How the studio works: where it comes from and what it has to hand (its
+     workshop, each machine linked), then how a project goes and what the
+     client has from each step. From the studio's own brief and work; Ash and
+     Veronica to check it. #}
   <section class="row grid method" aria-labelledby="method-head">
     <h2 class="method-head" id="method-head">How we work</h2>
+    <div class="method-story">
+      <p>SMASH started as two, Ash and Veronica Reed, and grew to three with Emile Pascoe. A small team for big rooms: the work has taken us from Stockholm to Barcelona, San Francisco and New York.</p>
+      <p>Every project brings three things together: a story, a physical presence (motion capture, things to touch, models made by hand) and digital technology taken as far as the idea needs, from interactive systems to hardware and software we make ourselves. The tools change; the aim does not: people walk in and something shifts.</p>
+    </div>
+    <div class="method-shop">
+      <h3 class="method-name">The workshop</h3>
+      <p class="method-text">We build in house. We design the circuit boards for our installations ourselves, and mill, print and cut their housings, models and parts of the set in our own workshop: a <a href="https://www.shapertools.com/en-se/origin" target="_blank" rel="noopener">Shaper Origin</a> CNC router, a <a href="https://www.prusa3d.com/product/prusa-core-one-l/" target="_blank" rel="noopener">Prusa CORE One L</a> 3D printer and an <a href="https://omtech.com/products/omtech-polar-2-50w-desktop-rf-co2-laser-engraver-and-cutter" target="_blank" rel="noopener">OMTech Polar</a> laser cutter. An idea is held and tried here before it goes on site.</p>
+    </div>
     <ol class="method-steps">
       <li class="method-step">
         <h3 class="method-name"><span class="method-n">01</span> The place</h3>
-        <p class="method-text">We start where the work will stand, not with a technique. Who passes by, how long they stay, what the walls and the light allow: the idea grows out of the answers.</p>
-        <p class="method-get">You get a site survey and a 3D model of the space.</p>
+        <p class="method-text">We start where the work will stand, not with a technique. Who passes by, how long they stay, what the walls and the light allow: the idea grows out of the answers. You get a site survey and a 3D model of the space.</p>
       </li>
       <li class="method-step">
         <h3 class="method-name"><span class="method-n">02</span> The idea</h3>
-        <p class="method-text">You see the experience in its place before anything is built, and how people will take part in it. Changing course is cheap at this point, so this is where we spend time with you.</p>
-        <p class="method-get">You get a concept in sketches, storyboards and visuals of the space.</p>
+        <p class="method-text">You see the experience in its place before anything is built, and how people will take part in it. Changing course is cheap at this point, so this is where we spend time with you. You get a concept in sketches, storyboards and visuals of the space.</p>
       </li>
       <li class="method-step">
         <h3 class="method-name"><span class="method-n">03</span> The build</h3>
-        <p class="method-text">The people who designed the piece make it: the film, the software, the sensors and the rig. Interactive work is tried on people long before it opens.</p>
-        <p class="method-get">You get content, software and hardware from one team, tested as a whole.</p>
+        <p class="method-text">The people who designed the piece make it: the film, the software, the circuit boards and the rig. Interactive work is tried on people long before it opens. You get content, software and hardware from one team, tested as a whole.</p>
       </li>
       <li class="method-step">
         <h3 class="method-name"><span class="method-n">04</span> The run</h3>
-        <p class="method-text">We install, tune and open the work on site, then stay with it through the run or hand it to your crew with a guide they can follow. A piece can travel on: <a href="/resonance/">Resonance</a> began on Uppsala Town Hall and has since played in <a href="/resonance-blink/">Cincinnati</a>.</p>
-        <p class="method-get">You get the installation, the opening, and support or a handover for the run.</p>
+        <p class="method-text">We install, tune and open the work on site, then stay with it through the run or hand it to your crew with a guide they can follow. A piece can travel on: <a href="/resonance/">Resonance</a> began on Uppsala Town Hall and has since played in <a href="/resonance-blink/">Cincinnati</a>. You get the installation, the opening, and support or a handover for the run.</p>
       </li>
     </ol>
   </section>

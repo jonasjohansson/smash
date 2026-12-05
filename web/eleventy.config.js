@@ -133,6 +133,9 @@ export default function (config) {
           // Its first film, for its card to play while pointed at (main.js).
           preview: blocks.find((b) => b.type === 'video')?.src ?? null,
         })),
+        // Its projects' card pictures, to go by in its card on the landing
+        // while pointed at (main.js).
+        slides: await Promise.all(projects.filter((p) => p.category === c.slug && p.thumb).map((p) => imageSrc(p.thumb.src, 1280, 'webp'))),
         // Shared, its picture through the mark, as its page opens.
         description: summary(c.intro), og: await ogImage(block.src, { mark: true }),
       };
