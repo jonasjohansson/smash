@@ -9,8 +9,8 @@ layout: base.njk
   <div class="slide">
     <img src="{{ poster.src }}" alt="" fetchpriority="high" data-frame>
     <video class="reel" muted loop playsinline preload="none" aria-hidden="true" data-reel>
-      <source src="/reel/showreel-landing-av1.mp4" type='video/mp4; codecs="av01.0.08M.10"'>
-      <source src="/reel/showreel-landing.mp4" type="video/mp4">
+      {# Cut from every project film on the site at each deploy (scripts/reel.mjs). #}
+      <source src="/reel/cases.mp4" type="video/mp4">
     </video>
   </div>
 </a>

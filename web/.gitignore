@@ -8,3 +8,5 @@ dist/
 src/identity/directions/*/fonts/
 identity-dropped/*/fonts/
 
+# The landing's film, made from the project films at each deploy (scripts/reel.mjs).
+src/reel/cases.mp4

@@ -6,7 +6,8 @@
     "dev": "eleventy --serve",
     "test": "node --test test/*.test.js",
     "build": "eleventy",
-    "import": "node scripts/import-portfolio.mjs"
+    "import": "node scripts/import-portfolio.mjs",
+    "reel": "node scripts/reel.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.2",

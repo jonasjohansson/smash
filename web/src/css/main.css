@@ -26,7 +26,7 @@
   --line: rgb(243 239 232 / 0.14);
   --ground: var(--black); /* the projects' ground */
   --tile: #2c241e; /* a picture's place while it loads */
-  --accent: #fff; /* white, tried in place of SMASH yellow (#f7be04) */
+  --accent: #ece5d8; /* a soft warm white, tried in place of SMASH yellow (#f7be04) */
   --on-accent: #111; /* type on the accent */
   --hero-pad: var(--margin); /* round a hero, as round the mark on the landing */
   --radius: 6px; /* a card's corners: the offerings, the projects' thumbnails */
@@ -428,7 +428,9 @@ html::-webkit-scrollbar { display: none; }
 .category-projects { padding-bottom: var(--row-gap); }
 .category-tiles { row-gap: clamp(40px, 5vw, 80px); align-items: start; }
 .category-projects .tile { grid-column: span 4; display: flex; flex-direction: column; }
-.category-projects .tile .label { margin-bottom: 8px; }
+/* Over a card's name, where and when: small, on one line, cut short with an
+   ellipsis rather than wrapping, close over the name. */
+.category-projects .tile .label { margin-bottom: 4px; overflow: hidden; font-size: clamp(10px, 0.8vw, 12px); line-height: 1.2; white-space: nowrap; text-overflow: ellipsis; }
 .tile-title { margin-bottom: 14px; font: 400 clamp(18px, 1.5vw, 24px) / 1.2 var(--serif); }
 .category-projects .tile-media { position: relative; aspect-ratio: 1; border-radius: var(--radius); }
 /* A card's first film, over its picture while the pointer is on it (main.js). */
@@ -477,11 +479,11 @@ html::-webkit-scrollbar { display: none; }
 .project-title { margin: 0; font: 400 clamp(48px, 7.4vw, 124px) / 0.92 var(--display); text-transform: uppercase; }
 .has-hero { position: relative; padding: var(--hero-pad) var(--hero-pad) 0; }
 .project { --hero-pad: 0px; } /* a project's hero edge to edge; an offering's keeps the margin round its mark */
-/* With a hero, the title stands in the middle of it, large and white, in the
+/* With a hero, the title stands in the middle of it, large, in the accent and the
    SMASH typeface (typeface.njk): as wide as the picture allows on one line
    (its capitals run at most 0.16 em a letter, --chars from project.njk), its
    letters (0.7 em) never taller than the hero holds. */
-.has-hero .project-title { position: absolute; inset: var(--hero-pad) var(--hero-pad) 0; display: grid; place-items: center; padding: 0 4%; font: 400 min(calc(92vw / (var(--chars, 12) * 0.16)), 60svh, 42vw) / 0.9 "SMASH", var(--display); white-space: nowrap; text-align: center; text-wrap: balance; color: #fff; text-shadow: 0 2px 40px rgb(0 0 0 / 0.3); pointer-events: none; padding-bottom: 0.2em; }
+.has-hero .project-title { position: absolute; inset: var(--hero-pad) var(--hero-pad) 0; display: grid; place-items: center; padding: 0 4%; font: 400 min(calc(92vw / (var(--chars, 12) * 0.16)), 60svh, 42vw) / 0.9 "SMASH", var(--display); white-space: nowrap; text-align: center; text-wrap: balance; color: var(--accent); text-shadow: 0 2px 40px rgb(0 0 0 / 0.3); pointer-events: none; padding-bottom: 0.2em; }
 /* (The padding under it: its capitals in the middle of the hero, not its
    line, which has 0.1 em more below them than above in the SMASH typeface.) */
 /* The hero runs edge to edge; everything under it keeps the page's margin,
