@@ -13,6 +13,9 @@ blocks:
     content: >-
       A projection on three walls of the Royal Academy of Fine Arts in Stockholm, made for Nobel
       Week Lights 2024.
+  - type: image
+    src: /projects/love-at-first-sight/dancers.jpg
+    alt: "Dancing figures in orange light among floating pieces of wall, drawn over the facade."
   - type: text
     label: "The poem"
     fontSize: small
