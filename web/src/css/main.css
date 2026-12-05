@@ -484,14 +484,14 @@ html::-webkit-scrollbar { display: none; }
 .has-hero { position: relative; padding: var(--hero-pad) var(--hero-pad) 0; }
 .project { --hero-pad: 0px; } /* a project's hero edge to edge; an offering's keeps the margin round its mark */
 /* With a hero, the title stands over it, on the ground, the page's full
-   width: its capitals in the SMASH typeface (typeface.njk), in the accent,
-   stretched to fill the width at a set height (project.njk draws it as an
-   SVG cut to the capitals, so the air over and under them is even). */
+   width: its capitals in the SMASH typeface (typeface.njk), in the accent, at
+   a set height, the typeface's own width axis (--wdth, 70 to 175) set by
+   main.js so they fill the line; past either end of it, the size changed
+   (--fit). Never spaced out: that would undo the typeface's joined forms. Its box cut to the capitals, so the air
+   over and under them is even. */
 .project-page .has-hero { display: flex; flex-direction: column; }
-.has-hero .project-title { order: -1; padding: clamp(20px, 2.6vw, 44px) var(--margin); line-height: 0; }
-.title-fill { display: block; width: 100%; height: clamp(88px, 20svh, 240px); overflow: visible; }
-.title-fill text { font: 400 100px "SMASH", var(--display); fill: var(--accent); }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.has-hero .project-title { order: -1; padding: clamp(20px, 2.6vw, 44px) var(--margin); font: 400 calc(clamp(110px, 26svh, 320px) * var(--fit, 1)) / 0.9 "SMASH", var(--display); font-variation-settings: "wdth" var(--wdth, 100); text-align: center; text-transform: uppercase; white-space: nowrap; color: var(--accent); text-box: trim-both cap alphabetic; }
+.has-hero .project-title span { display: inline-block; }
 /* The hero runs edge to edge; everything under it keeps the page's margin,
    pictures on their own, two to a row and beside text alike, with the same
    width again between them (the gutter is the margin). */
@@ -531,8 +531,9 @@ html::-webkit-scrollbar { display: none; }
    it, so the story reads in chapters between the runs of pictures. */
 .project :is(.row-section, .row-split),
 .project :is(.row-section, .row-split) + .row { margin-top: calc(var(--row-gap) * 2); }
-/* Texts one after another read as one, a paragraph's space apart. */
-.project .row-section + .row-section { margin-top: var(--prose); }
+/* Texts one after another read as one, a paragraph's space apart, the
+   introduction and the text after it too. */
+.project .row-section + .row-section, .project .project-lead + .row-section { margin-top: var(--prose); }
 /* The introduction with as much air under it as over it. */
 .project .project-lead, .project .project-lead + .row { margin-top: calc(var(--row-gap) * 1.6); }
 /* A text beside a picture of its own (compose.js), level with its top, in the

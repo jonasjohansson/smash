@@ -33,14 +33,9 @@ eleventyComputed:
       {% endif %}
     </figure>
     {% endif %}
-    {# With a hero, the title over it drawn the page's full width, its
-       capitals stretched to fill it (textLength, preserveAspectRatio none);
-       the words themselves for screen readers. #}
-    {% if p.rows.hero %}{% set w = (p.title | length) * 16 %}
-    <h1 class="project-title"><svg class="title-fill" viewBox="0 -70 {{ w }} 70" preserveAspectRatio="none" aria-hidden="true"><text textLength="{{ w }}" lengthAdjust="spacingAndGlyphs">{{ p.title | upper }}</text></svg><span class="sr-only">{{ p.title }}</span></h1>
-    {% else %}
-    <h1 class="project-title">{{ p.title }}</h1>
-    {% endif %}
+    {# With a hero, the title over it the page's full width: main.js sets
+       the SMASH typeface's width axis so its capitals fill the line. #}
+    <h1 class="project-title">{% if p.rows.hero %}<span>{{ p.title }}</span>{% else %}{{ p.title }}{% endif %}</h1>
   </header>
 
   {# Over the introduction, where the project was (or who it was for) and when;

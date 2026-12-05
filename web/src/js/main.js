@@ -1036,6 +1036,49 @@ if (matchMedia('(hover: hover)').matches) {
   }
 }
 
+// A project's title over its hero, the page's full width (main.css): the
+// SMASH typeface's own width axis set so its capitals fill the line, found by
+// halving between its ends; past the widest, the size brought up (so far:
+// spacing the letters out would undo the typeface's joined forms), past the
+// narrowest, down. Every title in the feed, as it comes, and all again when
+// the window changes or the typeface arrives.
+const WIDTH_AXIS = [70, 175];
+const MAX_FIT = 1.6; // how much larger than set a short title may grow
+function fitTitle(h1) {
+  const words = h1.querySelector(':scope > span');
+  if (!words) return;
+  const style = h1.style;
+  style.removeProperty('--fit');
+  const pad = getComputedStyle(h1);
+  const room = h1.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight);
+  const at = (w) => { style.setProperty('--wdth', w); return words.getBoundingClientRect().width; };
+  let [lo, hi] = WIDTH_AXIS;
+  if (at(hi) <= room) {
+    style.setProperty('--fit', Math.min(MAX_FIT, room / at(hi)));
+    return;
+  }
+  if (at(lo) >= room) {
+    style.setProperty('--fit', room / at(lo));
+    return;
+  }
+  for (let i = 0; i < 12; i++) {
+    const mid = (lo + hi) / 2;
+    if (at(mid) > room) hi = mid; else lo = mid;
+  }
+  style.setProperty('--wdth', lo);
+}
+const fitTitles = (root = document) => root.querySelectorAll('.has-hero .project-title').forEach(fitTitle);
+if (document.querySelector('.has-hero .project-title')) {
+  document.fonts.load('100px SMASH', 'SMASH').then(() => fitTitles());
+  fitTitles();
+  let resized = 0;
+  addEventListener('resize', () => { cancelAnimationFrame(resized); resized = requestAnimationFrame(() => fitTitles()); });
+  // The feed's projects, as they come in.
+  new MutationObserver((changes) => {
+    for (const c of changes) c.addedNodes.forEach((n) => { if (n.nodeType === 1) fitTitles(n); });
+  }).observe(document.querySelector('main') ?? document.body, { childList: true });
+}
+
 // The index of every project (index.njk), on a project's page and an
 // offering's: opened by an Index button or the I key, closed by its × or Esc
 // or a click beside its cards. The page under it holds still while it is

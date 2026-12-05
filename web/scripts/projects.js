@@ -80,6 +80,7 @@ export async function readProjects(root) {
         title: data.title,
         caption: data.caption ?? null, // who it was for, or where: the small line over the introduction
         category: data.category ?? null, // which of the studio's offerings (categories/)
+        smash: Boolean(data.smash), // made by the studio: its page reads words first, then pictures (compose.js)
         // The picture on its card, if not its cover (`thumb: file` in data.md;
         // one of its images, so known by its name).
         thumb: (data.thumb && blocks.find((b) => b.type === 'image' && path.basename(b.src) === path.basename(data.thumb))) || cover,

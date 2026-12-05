@@ -4,9 +4,11 @@
  *
  * Authors write content in order and only place things when they care
  * (`size: half-left`, or `colStart`/`colSpan`). Everything unplaced is set by
- * rules, so pages vary without anyone laying them out by hand. A project reads
- * in sections: its hero, a large introduction, and then each further text,
- * large, in the middle of the page, over the pictures that follow it:
+ * rules, so pages vary without anyone laying them out by hand. A SMASH
+ * project reads its hero, then its words together (the introduction, then
+ * each further text, large, in the middle of the page), then its pictures
+ * together, so it holds as one piece (Jonas, 2026-12-05); a page from the
+ * portfolio keeps its texts among its pictures, each over those that follow:
  *
  *  - a text is a section of its own, six columns in the middle of the page;
  *  - two landscape images in a row stand side by side, one on its own takes
@@ -86,6 +88,8 @@ export function compose(project) {
   const hero = heroIndex >= 0 ? blocks.splice(heroIndex, 1)[0] : null;
   const leadIndex = blocks.findIndex((b) => b.type === 'text');
   const lead = leadIndex >= 0 ? blocks.splice(leadIndex, 1)[0] : null;
+  // The words before the pictures, each kept in its order (a stable sort).
+  if (project.smash) blocks.sort((a, b) => isMedia(a) - isMedia(b));
 
   const rows = [];
 
