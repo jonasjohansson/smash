@@ -1,5 +1,5 @@
 // The wheel: every project's name on a spoke of a dial whose hub is at the
-// left edge of the screen, halfway down, a brass knob with an arrow back at
+// left edge of the screen, halfway down, a knob with an arrow back at
 // it (its look: main.css). While
 // the page scrolls the names come out and the wheel turns the other way from
 // the page, the one being read level, pointing in; a moment after the
@@ -11,7 +11,7 @@
 // project's page only, in the order the feed goes round them (#titles).
 
 const STEP = 18; // degrees between spokes (main.css keeps the names clear at that)
-const REACH = 64; // degrees from level past which a name is hidden
+const REACH = 90; // degrees from level past which a name is hidden: the whole half circle shows
 const LINGER = 1400; // ms the names stay after the scrolling stops
 const GRACE = 700; // ms the pointer may stray off the names before they go
 const FLICK = 60; // px of mouse wheel per name
@@ -93,7 +93,8 @@ export function createWheel(list, position, pick) {
       const angle = -d * STEP;
       const away = Math.abs(angle);
       a.style.transform = `rotate(${angle}deg) translateX(var(--reach))`;
-      a.style.opacity = away > REACH ? 0 : Math.cos(away * Math.PI / 180) ** 2;
+      // The one level whole, the others fainter toward the ends of the arc.
+      a.style.opacity = away > REACH ? 0 : i === front ? 1 : 0.25 + 0.5 * Math.cos(away * Math.PI / 180);
       a.style.visibility = away > REACH ? 'hidden' : '';
       if ((i === front) !== a.hasAttribute('aria-current')) a.toggleAttribute('aria-current', i === front);
     });
