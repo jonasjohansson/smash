@@ -15,9 +15,18 @@ blocks:
     src: /projects/reitan/room.jpg
     alt: The whole hall from the back, with shelves, a coffee counter and lines of pink light running along the walls around the seated guests.
   - type: text
-    label: "The room"
-    fontSize: small
-    content: The guests sat at tables around a stage in the middle, and the pictures covered all four walls. When someone spoke about drinks, the room moved up to the drinks fridge. When the talk turned to bread, it went to the bakery. There were four acts, each opened by a song. The first was pink, then came yellow for Pressbyrån, green for 7-Eleven and all the colours at the end.
+    content: >-
+      Leverantörsträffen is Reitan Convenience's meeting with its suppliers, and in 2026 it took
+      them through Reitan's world in four acts. Each act had a colour of its own and opened with a
+      song: pink to welcome everyone, yellow for Pressbyrån, green for 7-Eleven, and all the colours
+      at the end, for the future. The year's supplier awards were handed out along the way, in gold.
+  - type: text
+    content: >-
+      The guests sat at tables around a stage in the middle, and the pictures covered all four
+      walls. When someone spoke about drinks, the room moved up to the drinks fridge. When the talk
+      turned to bread, it went to the bakery. Lines of light in the colour of the act ran along the
+      shelves, and while dinner was served between the acts, the walls held a quiet view of the
+      shop.
   - type: video
     src: /projects/reitan/walls.mp4
     poster: /projects/reitan/walls-poster.jpg
@@ -51,9 +60,9 @@ blocks:
     size: half-right
     alt: Guests at a table in the dark, with the 7-Eleven fridge and sign glowing green on the walls.
   - type: text
-    label: "From shop to wall"
-    fontSize: small
-    content: The shops are real. We scanned a Pressbyrån and a 7-Eleven in 3D and lit them again in Unreal Engine.
+    content: >-
+      The shops are real. We scanned a Pressbyrån and a 7-Eleven in 3D in June, lit them again in
+      Unreal Engine and travelled through them shelf by shelf.
   - type: video
     src: /projects/reitan/scan.mp4
     poster: /projects/reitan/scan-poster.jpg

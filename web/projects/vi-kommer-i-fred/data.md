@@ -18,17 +18,25 @@ blocks:
     src: /projects/vi-kommer-i-fred/01.jpg
     alt: A freestanding screen stands in front of the Royal Castle, showing an altered view of the square.
   - type: text
-    label: "The launch"
-    fontSize: small
-    content: For the launch of TV4's sci-fi drama "Vi kommer i fred", a single-camera totem stood in Kungsträdgården, facing the Royal Castle across the water, and dropped whoever walked by straight into the show's opening scene, a huge alien craft breaking through the clouds over the city.
+    content: >-
+      TV4's sci-fi drama Vi kommer i fred (We Come in Peace) opens with a huge alien craft breaking
+      through the clouds over Stockholm. For its launch in November 2025, we put that scene into
+      the real city, with the people walking past in it.
+  - type: text
+    content: >-
+      The screen stood in Kungsträdgården, with the Royal Castle across the water. A single camera
+      filmed the square, and whoever crossed its view appeared on the screen live, under the craft,
+      with the castle behind them. Passers-by stopped, pointed up at the sky and filmed the screen.
   - type: image
     src: /projects/vi-kommer-i-fred/03.jpg
   - type: image
     src: /projects/vi-kommer-i-fred/04.jpg
   - type: text
-    label: "How it works"
-    fontSize: small
-    content: Behind it, the whole invasion ran live in Resolume, mapped onto the live camera feed so anyone who stepped up landed inside the shot. Two versions of the scene, one for day and one for night, swapped on a timer to match the light, and it ran around the clock for two weeks.
+    content: >-
+      The whole invasion ran live in Resolume. We set the camera feed into the scene, mapped it to
+      the screen and calibrated it on site. There were two versions, one for day and one for night,
+      which swapped on a timer to match the light, and the screen ran around the clock for two
+      weeks.
   - type: image
     src: /projects/vi-kommer-i-fred/05.jpg
     colStart: 1

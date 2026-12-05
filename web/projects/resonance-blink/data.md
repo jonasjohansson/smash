@@ -20,16 +20,26 @@ blocks:
     ar: 1
     alt: The projection on its own, in the shape of the building. Purple, blue, orange and green waves start at the bottom and spread upwards around the windows.
   - type: text
-    label: "How it works"
-    fontSize: small
-    content: There were four pads, each with a colour of its own. A step on one sent a ripple of that colour over the facade and added a part to the music. When all four were active, the building reached a crescendo of light and sound.
+    content: >-
+      BLINK is the largest public art event in the US: more than 90 artists, spread across
+      Cincinnati and Northern Kentucky over four nights. Resonance played on the YWCA building
+      from 7 to 11 each evening.
+  - type: text
+    content: >-
+      There were four pads, each with a colour of its own. A step on one sent a ripple of that
+      colour over the facade and added a part to the music. When all four were active, the
+      building reached a crescendo of light and sound. The piece has no beginning and no end.
+      It plays for as long as people keep stepping, and the crescendo only comes when strangers
+      work together.
   - type: image
     src: /projects/resonance-blink/artists.jpg
     alt: Ashley Reed and Emile Pascoe with their arms around each other in front of the lit building, two of the glowing pads behind them.
   - type: text
-    label: "A new building"
-    fontSize: small
-    content: Resonance was first made for [Uppsala Town Hall](/resonance/) in 2024. For BLINK, a festival of light and art across Cincinnati and Northern Kentucky, we fitted it to the YWCA building, window by window. We also rebuilt the pads, with new frames and new lights.
+    content: >-
+      Resonance was first made for [Uppsala Town Hall](/resonance/) in 2024. For BLINK we
+      reworked the projection, the sound and the interaction for a new building, and fitted the
+      waves to the YWCA's facade window by window. The visuals run live in Unreal Engine, so
+      they answer each step at once. We also rebuilt the pads, with new frames and new neon.
   - type: image
     src: /projects/resonance-blink/neon.jpg
     alt: Someone kneels on a pad and fixes its glowing orange tube with a screwdriver.

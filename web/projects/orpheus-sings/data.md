@@ -17,9 +17,22 @@ blocks:
     ar: 1.777778
     alt: A golden tree grows up the facade at dusk and its branches fill with yellow, blue and purple leaves.
   - type: text
-    label: "The songs"
-    fontSize: small
-    content: The theme of the light festival Lights in Alingsås was Stories of Love, and we found ours in Ovid. Orpheus has lost Eurydice. He sits in the woods with his lyre and sings about love, and three of his songs played out on the facade. Pygmalion's statue comes alive. Ganymede is carried off by an eagle. Adonis, the hunter Venus loves, dies and turns into a flower.
+    content: >-
+      The theme of Lights in Alingsås 2026 was Stories of Love, love in all its forms, and we
+      found ours in Ovid. In Book X of the Metamorphoses, Orpheus has lost Eurydice. He sits in
+      the woods with his lyre and sings of love, devoted, strange and tragic, and three of his
+      songs played out on the facade.
+  - type: text
+    content: >-
+      Pygmalion carves his ideal woman, and Venus brings the statue to life. Ganymede is carried
+      off to Olympus by an eagle. Adonis, the hunter Venus loves, dies and becomes the anemone,
+      a flower that dies and returns with the seasons.
+  - type: text
+    content: >-
+      We painted it in layers, like a paper theatre, with brushstrokes after the Symbolist
+      painters, Odilon Redon and Gustave Moreau among them, and set it in an enchanted forest
+      not far from A Midsummer Night's Dream. Each scene takes its composition from an old
+      painting of the same myth.
   - type: image
     src: /projects/orpheus-sings/orpheus.jpg
     size: half-left
@@ -34,9 +47,11 @@ blocks:
     ar: 1.777778
     alt: A huge face, resting on a hand, appears on the castle and slowly breaks up into flowers that cover every wall.
   - type: text
-    label: "In the park"
-    fontSize: small
-    content: The piece was four minutes long. The lamps outside the castle changed colour with the stories, and at the end the lyre was drawn between the stars.
+    content: >-
+      The castle stands in Nolhaga Park, on the festival's 3.5-kilometre trail of light from the
+      town centre. The piece ran four minutes. The lamps outside the castle changed colour with
+      the stories, and at the end Orpheus's lyre was drawn among the stars, where the myth puts
+      it after his death.
   - type: video
     src: /projects/orpheus-sings/watching.mp4
     poster: /projects/orpheus-sings/watching-poster.jpg

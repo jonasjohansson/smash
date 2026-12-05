@@ -16,9 +16,29 @@ blocks:
   - type: image
     src: /projects/resonance/02.jpg
   - type: text
-    label: "How it works"
-    fontSize: small
-    content: Resonance was an interactive projection mapping piece on the facade of Uppsala Town Hall. Four weatherproofed touch pads with embedded lighting were placed in the main square, built to handle snow, rain, and countless jumps. They were built with [Arduino](https://www.arduino.cc/), feeding into the [Unreal Engine](https://www.unrealengine.com/) project over USB. Each pad triggered a colour ripple across the facade, animating an ocean scene on the building's surface. When all four pads were activated at once, a final sequence of light and music played out. We tested the projection on a laser-cut scale model, and the facade was drone-scanned to build a digital replica.
+    content: >-
+      We wanted a piece that the young and the old would both want to play. Resonance began
+      with the ocean, a fragile system shaped by countless small forces, our own among them.
+      One person can set a ripple going. When many act together, the waves grow into something
+      greater.
+  - type: text
+    content: >-
+      For Allt Ljus på Uppsala 2024, four touch pads stood in the main square in front of the
+      Town Hall, each with its own colour and its own part of the music. A step on a pad sent a
+      ripple of its colour across an ocean scene on the facade and brought its part in. Only
+      when all four were pressed at once did the final sequence of light and music play out, so
+      the people on the square had to do it together.
+  - type: text
+    content: >-
+      The pads were built to take snow, rain, frost and a great deal of jumping, with lights
+      inside and [Arduino](https://www.arduino.cc/) boards feeding the [Unreal
+      Engine](https://www.unrealengine.com/) project over USB. The facade was drone-scanned
+      for a digital replica, and we tested the projection on a laser-cut scale model of the
+      building.
+  - type: text
+    content: >-
+      In 2026 Resonance travelled to [BLINK](/resonance-blink/) in Cincinnati, refitted to a
+      new building.
   - type: image
     src: /projects/resonance/03.jpg
   - type: image

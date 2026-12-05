@@ -15,9 +15,23 @@ blocks:
   - type: image
     src: /projects/jagad/07.jpg
   - type: text
-    label: "The game"
-    fontSize: small
-    content: "To mark the launch of Kanal 5's show \"Jagad\", we rebuilt a classic top-down chase game onto the building itself: the windows became the blocks, the gaps between them became the streets. Players worked custom arcade controllers down on the pavement, hunting roaming celebrity avatars across the facade. Catch one and the whole road network flooded with your colour. High scores and player names were projected straight back onto the wall."
+    content: >-
+      Kanal 5's show "Jagad" sends Swedish celebrities into hiding while a team of
+      investigators hunts them down. To launch it, we handed the hunt to the people on the
+      street. We rebuilt a classic top-down chase game onto the building itself: the windows
+      became the blocks, and the gaps between them became the streets.
+  - type: text
+    content: >-
+      Up to four players stood at a table of glowing joysticks on the pavement, each steering
+      a car in a colour of their own. Four fugitives ran through the streets, wearing the faces
+      of the celebrities from the show. Catch one and the whole road network flooded with your
+      colour. A round lasted 90 seconds, and the quicker the catches, the higher the score. The
+      best scores and their players' names went straight up on the wall.
+  - type: text
+    content: >-
+      The fugitives ran on their own, dodging the hunters, so no two rounds played out the
+      same. The game ran live on the facade, and the crowd across the street followed every
+      chase as it happened.
   - type: video
     src: /projects/jagad/playing.mp4
     poster: /projects/jagad/playing-poster.jpg

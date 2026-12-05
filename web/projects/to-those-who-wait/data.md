@@ -17,12 +17,27 @@ blocks:
     src: /projects/to-those-who-wait/button.jpg
     alt: "Two people in winter clothes at the glowing blue button on the snowy square, with blue laser lines on the building in front of them."
   - type: text
-    label: "The game"
-    fontSize: small
     content: >-
-      The theme that year was courage and patience. The lasers and the music built up through the
-      levels, and to get to the next one you had to wait and press at the right moment. If someone
-      pressed too early, the lines turned red, fell apart and it started over.
+      The festival's theme that year was courage and patience, "Mod. Tålamod" in Swedish. We
+      made patience into a game: one building, one button, and a reward only for those who
+      wait. We wanted people to feel the theme rather than read about it.
+  - type: text
+    content: >-
+      The lasers and the music built up through the levels, and to get to the next one you had
+      to wait and press at the right moment. If someone pressed too early, the lines turned red,
+      fell apart and it started over. Anyone on the square could press, so the crowd had to hold
+      back together.
+  - type: text
+    content: >-
+      It began with vertical lines. Then two hands played the building like a piano, the facade
+      turned into a room in perspective, and in the last level stick figures danced until it
+      ended in fireworks.
+  - type: text
+    content: >-
+      Eight laser projectors stood in a container on the square and drew across the facade's
+      panels and windows. The button was a metre of truss with a spiral of neon inside and a
+      white dome on top to press, and it changed colour with the game. It was one of 13 works in
+      the festival, with support from Uppsala University and Akademiska Hus.
   - type: video
     src: /projects/to-those-who-wait/film.mp4
     poster: /projects/to-those-who-wait/film-poster.jpg
@@ -36,13 +51,6 @@ blocks:
     src: /projects/to-those-who-wait/reset.jpg
     alt: "The whole facade outlined in broken red lines after a press."
     size: half-right
-  - type: text
-    label: "The levels"
-    fontSize: small
-    content: >-
-      It began with vertical lines. Then two hands played the building like a piano, the facade
-      turned into a room in perspective, and in the last level stick figures danced until it ended
-      in fireworks.
   - type: video
     src: /projects/to-those-who-wait/room.mp4
     poster: /projects/to-those-who-wait/room-poster.jpg
@@ -61,12 +69,6 @@ blocks:
     src: /projects/to-those-who-wait/crowd.jpg
     alt: "People on the square in front of the facade, covered in blue laser lines."
     size: half-right
-  - type: text
-    label: "The button"
-    fontSize: small
-    content: >-
-      The button was a piece of truss with neon inside and a dome on top to press. It changed colour
-      with the game. The lasers stood in a container on the square.
   - type: image
     src: /projects/to-those-who-wait/beams.jpg
     alt: "Green beams cross inside the container and go up into the night sky."

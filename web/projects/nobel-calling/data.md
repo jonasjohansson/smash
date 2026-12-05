@@ -22,11 +22,17 @@ blocks:
     alt: "Guests talk in front of a projected cliff with burning golden trees."
     size: half-right
   - type: text
-    label: "The images"
-    fontSize: small
     content: >-
-      Golden particles flowed through rocks and nature, and took the shape of the prizes: a double
-      helix, a solar system, two hands that meet.
+      Nobel Calling is the Nobel Prize Museum's week around the announcement of the year's prizes.
+      In 2021 it ran from 4 to 11 October, at the museum on Stortorget in the Old Town and across the
+      city, with talks, panel discussions and lectures, and each announcement streamed live at the
+      museum.
+  - type: text
+    content: >-
+      We made the projections on the wall behind the speakers and the guests. Golden particles flowed
+      slowly through rocks and nature, through a cliff of burning trees and a field of stems with a
+      light at each tip, and took the shape of the prizes: a double helix, a solar system, two hands
+      that meet.
   - type: image
     src: /projects/nobel-calling/sun.jpg
     alt: "A glowing sphere in rings of gold, small lights around it."

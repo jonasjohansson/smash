@@ -17,13 +17,15 @@ blocks:
     src: /projects/love-at-first-sight/dancers.jpg
     alt: "Dancing figures in orange light among floating pieces of wall, drawn over the facade."
   - type: text
-    label: "The poem"
-    fontSize: small
     content: >-
-      It is based on the poem of the same name by Wisława Szymborska, who received the Nobel Prize
-      in Literature in 1996. Two lovers are pushed and pulled across the building by chance: they
-      pass each other in windows, lose each other over the rooftops and meet again. The dancers were
-      recorded with motion capture.
+      What web of coincidences brings us to where we are today? The piece is based on the poem of
+      the same name by Wisława Szymborska, who received the Nobel Prize in Literature in 1996. In it,
+      two people are sure a sudden passion brought them together, unaware that chance had been
+      playing with them for years.
+  - type: text
+    content: >-
+      For us the question was personal: Veronica and Ash, who run SMASH, first met on these steps
+      twelve years earlier.
   - type: video
     src: /projects/love-at-first-sight/steps.mp4
     poster: /projects/love-at-first-sight/steps-poster.jpg
@@ -35,9 +37,15 @@ blocks:
     alt: "Three people from the studio stand smiling in front of the projection."
     size: half-right
   - type: text
-    fontSize: small
     content: >-
-      Veronica and Ash, who run SMASH, first met at this building twelve years earlier.
+      On the building, two lovers are pushed and pulled by chance: they pass each other in windows,
+      lose each other over the rooftops and meet again, while pieces of the wall come loose and float
+      around them. People watched from the pavement and the steps during
+      [Nobel Week Lights](https://www.nobelprizemuseum.se/en/nobel-week-lights/previous-editions/festival-2024/love-at-first-sight/),
+      from 7 to 15 December 2024.
+  - type: text
+    content: >-
+      The dancers were recorded with motion capture, with Skellefteå Science City and Arctic Game.
   - type: text
     label: "Credits"
     fontSize: small

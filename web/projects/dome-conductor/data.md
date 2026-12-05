@@ -13,23 +13,36 @@ blocks:
   - type: text
     content: An orchestra follows your hands. Raise them, find a rhythm and conduct the music around you.
   - type: text
-    label: "The commission"
-    fontSize: small
-    content: We made Dome Conductor with [IVAR Studios](https://ivar.studio/sv/projects/dome-conductor/) for KTH Royal Institute of Technology. The interactive installation premiered at [Tekniska museet during the 2025 Baltic Sea Festival](https://www.tekniskamuseet.se/pa-gang/tekniska-pa-ostersjofestivalen/), bringing the Swedish Radio Symphony Orchestra into Wisdome Stockholm.
+    content: >-
+      Very few people ever get to lead a symphony orchestra. Dome Conductor lets anyone try, from a
+      child to a grandparent. We made it with [IVAR Studios](https://ivar.studio/sv/projects/dome-conductor/)
+      for KTH Royal Institute of Technology, and it premiered in Wisdome Stockholm at Tekniska museet
+      on 7 September 2025, during the
+      [Baltic Sea Festival](https://www.berwaldhallen.se/en/concert/conduct-with-ai-at-tekniska-museet).
   - type: image
     src: /projects/dome-conductor/young-conductor.jpg
     alt: A child raises both arms beneath the projected orchestra, facing a tracking camera mounted inside a ring light.
   - type: text
-    label: "How it works"
-    fontSize: small
-    content: "A camera tracks visitors' movements. KTH's machine learning model, trained on recordings of conductors, translates those gestures into tempo: move faster and the orchestra accelerates; pause and it waits. No suit or calibration is needed. KTH researchers Hedvig Kjellström and Mert Mermerci worked on the project, supported by WASP and SeRC."
+    content: >-
+      You stand in the middle of the dome, and the Swedish Radio Symphony Orchestra surrounds you on
+      its 180° screen, life-size, as a conductor sees it from the podium. Move faster and the music
+      speeds up; pause and the orchestra waits. Lose them and the musicians grow visibly unhappy. Bring
+      them home and they applaud.
   - type: image
     src: /projects/dome-conductor/development.jpg
     alt: A developer works at a laptop and a monitor showing the dome projection setup, with the orchestra projected in the background.
   - type: text
-    label: "The experience"
-    fontSize: small
-    content: "The experience uses the opening ninety seconds of Beethoven's Fifth Symphony, recorded with conductor Daniel Harding. A wide-angle camera captured the orchestra for the dome's 180° projection, while playback lets the visitor set the pace. The musicians also recorded reactions: conduct them successfully and they applaud."
+    content: >-
+      The music is the opening ninety seconds of Beethoven's Fifth, recorded with chief conductor
+      Daniel Harding and filmed with one wide-angle camera that took in the whole concert hall. KTH's
+      machine learning model, trained on conductors from professionals to students, turns gestures
+      into tempo, and a single camera reads the visitor's body: no suit, no calibration. With IVAR we
+      built the real-time chain from the visitor's hands to the playback in the dome. KTH researchers
+      Hedvig Kjellström and Mert Mermerci worked on the project, supported by WASP and SeRC.
+  - type: text
+    content: >-
+      Hundreds of visitors have conducted it so far, many of them children meeting a symphony
+      orchestra for the first time.
   - type: image
     src: /projects/dome-conductor/orchestra-recording.jpg
     alt: The orchestra gathers around a conductor during a recording session in the concert hall.

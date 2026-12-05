@@ -17,9 +17,19 @@ blocks:
     ar: 1.777778
     alt: A man stands in front of the wall and looks up at the pines, the projected water meeting the floor at his feet.
   - type: text
-    label: "The forest"
-    fontSize: small
-    content: "We made it for the Artbox. The walls join into one landscape of pines, bare rock and still water, like the archipelago outside. The sun is low, there is mist between the trees, and only the water, the branches and the light move. It was the backdrop for an opera singer, so it had to stay calm."
+    content: >-
+      We made it with Centas AB for the
+      [Artbox](https://artipelag.se/en/meetings-and-events/our-venues/artbox-event-hall/),
+      Artipelag's event hall, as the backdrop for an opera singer. The picture came from the
+      landscape outside: pine forest, bare rock and still water, like the archipelago around the
+      building. It had to feel real, with no floating lights or fantasy, and calm, so that the
+      singer stayed at the centre of it.
+  - type: text
+    content: >-
+      The sun is low, as at dawn or dusk, and there is mist between the trees. That darker light
+      kept the walls from drowning the singer in brightness. Only the water, the branches and the
+      light move. The four walls, each nearly 28 metres long and seven metres high, join into one
+      landscape that goes all the way around the room.
   - type: image
     src: /projects/forest/sunrise.jpg
     alt: A man in silhouette looks at the sun coming through the trees on the far wall.
@@ -41,9 +51,10 @@ blocks:
     size: full
     alt: The pictures for the four walls laid out in two rows, with the sunrise over the water on one and darker forest on the others.
   - type: text
-    label: "How it was made"
-    fontSize: small
-    content: "We built the forest in Unreal Engine to the measurements of the room, and placed every tree and rock in it. Each wall was rendered 7,000 pixels wide, so the whole forest is 28,000 pixels around."
+    content: >-
+      We built the forest in Unreal Engine to the measurements of the room, and placed every tree
+      and rock in it. Each wall was rendered 7,000 pixels wide, so the whole forest is 28,000 pixels
+      around.
   - type: video
     src: /projects/forest/tree.mp4
     poster: /projects/forest/tree-poster.jpg

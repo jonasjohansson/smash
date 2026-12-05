@@ -19,14 +19,18 @@ blocks:
     size: full
     alt: "Seen from the seats: butterflies circle under the roof while beams of light sweep across the hall."
   - type: text
-    label: "In the jungle"
-    fontSize: small
     content: >-
-      NextM is a marketing event, and in May 2026 it was called The Jungle
-      Edition. There was a forest on the screens, plants on the stage and
-      thousands of people in the hall. The butterflies became part of that
-      world. They flew under the roof, out over the seats and past the stage,
-      and people filmed them with their phones.
+      NextM Nordics is WPP Media's marketing event, and in May 2026 it was
+      called The Jungle Edition. More than 1,500 people came to Annexet in
+      Stockholm, with a forest on the screens, plants on the stage, and robots,
+      futurists and astronauts among the speakers.
+  - type: text
+    content: >-
+      Everything else in that jungle was on a screen. The butterflies were in
+      the room, and became part of that world. They flew under the roof, out
+      over the seats and past the stage, small moving lights in the dark hall
+      as the beams turned red, green and blue, and people filmed them with
+      their phones.
   - type: image
     src: /projects/butterflies/green.jpg
     size: half-left
@@ -42,12 +46,11 @@ blocks:
     size: full
     alt: "Butterflies fly under the trusses of the roof, their wings outlined in small lights."
   - type: text
-    label: "The wings"
-    fontSize: small
     content: >-
-      They fly by beating their wings, which are thin enough to see through and
-      have a row of small lights round the edge. They were flown by remote
-      control, and tested in the empty hall the day before.
+      They fly as real butterflies do, by beating their wings, which are thin
+      enough to see through and have a row of small lights round the edge.
+      They were flown by remote control, and tested in the empty hall the day
+      before.
   - type: image
     src: /projects/butterflies/wings.jpg
     size: half-left

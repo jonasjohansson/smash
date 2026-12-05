@@ -11,17 +11,27 @@ blocks:
     alt: "Someone in a hat looks up at a tall projection of red trees and a pale sun on a concrete tower."
   - type: text
     content: >-
-      A looping artwork projected on a brutalist tower in downtown San Francisco through the summer
-      of 2025.
+      A looping artwork projected on a brutalist tower in downtown San Francisco, every night from
+      July to October 2025.
   - type: image
     src: /projects/path-of-the-sun/tower.jpg
     alt: "The concrete tower at a street corner at night, with a strip of mountains and a pink sky running up its face."
   - type: text
-    label: "The images"
-    fontSize: small
     content: >-
       It follows the nature around San Francisco through passing time and the short warmth of
-      summer. The images come from our love of Japanese woodblock prints, made in Unreal Engine.
+      summer: mountains under a pink sky, red trees and a pale sun, a white bird among red leaves and
+      white flowers. The images come from our love of Japanese woodblock prints.
+  - type: text
+    content: >-
+      The tower is the PG&E substation on Folsom Street, a tall concrete block on a street corner in
+      the East Cut. Its walls are the canvas of East Cut Electric, San Francisco’s first nightly digital
+      projection, which brings a new artist to the building each season. Path of the Sun was the
+      summer piece: it was unveiled on 19 July 2025 and lit the building until October.
+  - type: text
+    content: >-
+      We made the images in Unreal Engine and composed them for the building itself: a narrow strip
+      that runs up its ribbed concrete face and reads from the corner below, where people stop to
+      look up and the traffic passes under a scene that turns from mountains to leaves.
   - type: image
     src: /projects/path-of-the-sun/detail.jpg
     alt: "A white bird among red leaves and white flowers, projected on ribbed concrete."

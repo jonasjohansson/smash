@@ -11,17 +11,30 @@ blocks:
     alt: "Two people in silhouette in front of a glowing paper-cut forest projected on a wall."
   - type: text
     content: >-
-      Paper Tails of San Francisco, a projected paper theatre beneath the redwoods at the
-      Transamerica Pyramid, shown for ten days during the light festival Let’s Glow SF in 2025.
+      Paper Tails of San Francisco, a projected paper theatre beneath the redwoods at the foot of the
+      Transamerica Pyramid, shown for ten nights during the light festival Let’s Glow SF in December
+      2025.
   - type: image
     src: /projects/paper-tails/stage.jpg
     alt: "A theatre stage built of cut paper, lit from within."
   - type: text
-    label: "The story"
-    fontSize: small
     content: >-
-      It tells of Bummer and Lazarus, two dogs who roamed San Francisco in the 1860s. Bummer
-      searches through time for his lost friend.
+      It tells of Bummer and Lazarus, two much-loved dogs who roamed San Francisco in the 1860s.
+      Bummer has lost his friend, and steps into an unfolding world of paper to look for him. As he
+      searches through time, the city changes around him, and so does the ground the Pyramid stands
+      on.
+  - type: text
+    content: >-
+      The story traces that ground back to the Monkey Block, the saloon and boarding house that stood
+      there in the 1800s. One scene takes us into that time, to a table where Mark Twain, Frida Kahlo
+      and Jack London sit together: the writers, artists and free thinkers the city has always drawn.
+      Everything is told in layered paper and shifting light, like a toy theatre lit from inside.
+  - type: text
+    content: >-
+      The Pyramid was a new site for the festival that year, and the piece played in its Redwood Park,
+      among the trees. People sat on the ground beneath them to watch. Let’s Glow SF is the largest
+      free holiday projection festival in the US; its fifth edition ran from 5 to 14 December 2025,
+      with work by 19 artists on buildings across downtown.
   - type: image
     src: /projects/paper-tails/city.jpg
     alt: "The skyline of San Francisco in cut paper, framed by arches, with the Transamerica Pyramid in the middle."

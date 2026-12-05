@@ -12,13 +12,32 @@ blocks:
     src: /projects/heroes/01.jpg
     alt: A monochrome projection of sculpted figures covers the Great Synagogue as visitors watch from the street.
   - type: text
-    content: Real-life statues, drone-scanned architecture, projected onto Stockholm's Great Synagogue.
+    content: >-
+      An eight-minute projection on Stockholm's Great Synagogue, in honour of Raoul Wallenberg and Dag
+      Hammarskjöld.
   - type: image
     src: /projects/heroes/02.jpg
   - type: text
-    label: "The tribute"
-    fontSize: small
-    content: Heroes was a projection mapped piece on the facade of [Stockholms Stora Synagoga](https://en.wikipedia.org/wiki/Great_Synagogue_(Stockholm)) in 2022. The work honoured [Raoul Wallenberg](https://en.wikipedia.org/wiki/Raoul_Wallenberg), who saved thousands of Jews in Budapest during the Holocaust, and [Dag Hammarskjöld](https://en.wikipedia.org/wiki/Dag_Hammarskj%C3%B6ld), 1961 Nobel Peace Prize laureate and UN Secretary-General. Real-life statues of both men were 3D scanned and the synagogue was captured by drone, giving us precise geometry to work with. Black and white, high contrast, with tight animation set to the building's ornate architecture.
+    content: >-
+      The World Jewish Congress and the Raoul Wallenberg Academy asked us for a tribute to two
+      humanitarians. [Raoul Wallenberg](https://en.wikipedia.org/wiki/Raoul_Wallenberg) saved
+      thousands of Jews in Budapest during the Holocaust.
+      [Dag Hammarskjöld](https://en.wikipedia.org/wiki/Dag_Hammarskj%C3%B6ld), Secretary-General of
+      the UN, was awarded the Nobel Peace Prize in 1961. Their words appear in the piece, with those
+      of Elie Wiesel, Peace Prize laureate in 1986.
+  - type: text
+    content: >-
+      It played on the facade of
+      [Stockholms Stora Synagoga](https://en.wikipedia.org/wiki/Great_Synagogue_(Stockholm)) during
+      [Nobel Week Lights](https://www.nobelprizemuseum.se/en/nobel-week-lights/previous-editions/festival-2022/heroes/),
+      from 3 to 11 December 2022, watched from the street below. Thousands of small points of light
+      move between abstract and ordered forms and join into something larger than themselves, to a
+      looping soundscape by Joseph Wilkinson.
+  - type: text
+    content: >-
+      Statues of both men were 3D scanned and the synagogue captured by drone, which gave us exact
+      geometry to work with. We kept it black and white and high in contrast, with the animation
+      fitted tight to the building's ornate architecture.
   - type: image
     src: /projects/heroes/above.jpg
     alt: The synagogue seen from above at night, its facade covered in a black and white projection.
