@@ -189,6 +189,18 @@ export function compose(project) {
     }
   }
 
+  // Each row of pictures knows its shapes (main.css): the sum of their
+  // proportions and how many, so it can narrow until it fits the screen's
+  // height.
+  for (const r of rows) {
+    if (r.kind !== 'full' && r.kind !== 'group') continue;
+    const media = r.cells.map((c) => c.block).filter(isMedia);
+    if (media.length && media.every((b) => b.ar)) {
+      r.sum = Number(media.reduce((t, b) => t + b.ar, 0).toFixed(4));
+      r.n = media.length;
+    }
+  }
+
   return { hero, lead, rows };
 }
 
