@@ -15,7 +15,7 @@ blocks:
   - type: text
     label: "The commission"
     fontSize: small
-    content: I worked on development and parts of the design for Dome Conductor, made with [IVAR Studios](https://ivar.studio/sv/projects/dome-conductor/) and [SMASH](https://www.smash.studio/) for KTH Royal Institute of Technology. The interactive installation premiered at [Tekniska museet during the 2025 Baltic Sea Festival](https://www.tekniskamuseet.se/pa-gang/tekniska-pa-ostersjofestivalen/), bringing the Swedish Radio Symphony Orchestra into Wisdome Stockholm.
+    content: We made Dome Conductor with [IVAR Studios](https://ivar.studio/sv/projects/dome-conductor/) for KTH Royal Institute of Technology. The interactive installation premiered at [Tekniska museet during the 2025 Baltic Sea Festival](https://www.tekniskamuseet.se/pa-gang/tekniska-pa-ostersjofestivalen/), bringing the Swedish Radio Symphony Orchestra into Wisdome Stockholm.
   - type: image
     src: /projects/dome-conductor/young-conductor.jpg
     alt: A child raises both arms beneath the projected orchestra, facing a tracking camera mounted inside a ring light.
@@ -42,5 +42,5 @@ blocks:
   - type: text
     label: "Credits"
     fontSize: small
-    content: Fredrik Edström produced the project, Oliver Akermo was the cinematographer, and Emile Pascoe and SMASH also worked on development. Images from [IVAR Studios](https://ivar.studio/sv/projects/dome-conductor/).
+    content: Fredrik Edström, producer. Oliver Akermo, cinematographer. Emile Pascoe and Jonas Johansson, development. Images from [IVAR Studios](https://ivar.studio/sv/projects/dome-conductor/).
 ---

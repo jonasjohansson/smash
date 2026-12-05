@@ -1,0 +1,56 @@
+---
+title: Forest
+date: 2026-05-28
+smash: true
+category: experience-design
+caption: "Artipelag"
+tags: []
+blocks:
+  - type: image
+    src: /projects/forest/forest.jpg
+    alt: A man walks along the corner of a dark room where two whole walls show tall pines, rocks and still water in morning light.
+  - type: text
+    content: A room at Artipelag became a forest by the water, projected across all four walls.
+  - type: video
+    src: /projects/forest/visitor.mp4
+    poster: /projects/forest/visitor-poster.jpg
+    ar: 1.777778
+    alt: A man stands in front of the wall and looks up at the pines, the projected water meeting the floor at his feet.
+  - type: text
+    label: "The forest"
+    fontSize: small
+    content: "We made it for the Artbox. The walls join into one landscape of pines, bare rock and still water, like the archipelago outside. The sun is low, there is mist between the trees, and only the water, the branches and the light move. It was the backdrop for an opera singer, so it had to stay calm."
+  - type: image
+    src: /projects/forest/sunrise.jpg
+    alt: A man in silhouette looks at the sun coming through the trees on the far wall.
+  - type: image
+    src: /projects/forest/rocks.jpg
+    alt: Rocks and tree trunks in golden light on the wall, reflected in the concrete floor below.
+  - type: video
+    src: /projects/forest/turn.mp4
+    poster: /projects/forest/turn-poster.jpg
+    ar: 0.5625
+    alt: A slow turn around the empty room, from the sunrise over the water to the dark side of the forest.
+  - type: video
+    src: /projects/forest/walk.mp4
+    poster: /projects/forest/walk-poster.jpg
+    ar: 1.777778
+    alt: A man walks the length of a wall of pines and boulders, small beside the trees.
+  - type: image
+    src: /projects/forest/walls.jpg
+    size: full
+    alt: The pictures for the four walls laid out in two rows, with the sunrise over the water on one and darker forest on the others.
+  - type: text
+    label: "How it was made"
+    fontSize: small
+    content: "We built the forest in Unreal Engine to the measurements of the room, and placed every tree and rock in it. Each wall was rendered 7,000 pixels wide, so the whole forest is 28,000 pixels around."
+  - type: video
+    src: /projects/forest/tree.mp4
+    poster: /projects/forest/tree-poster.jpg
+    ar: 0.8
+    alt: In Unreal Engine, a pine is lifted up and set down again on a small island in the water.
+  - type: text
+    label: "Credits"
+    fontSize: small
+    content: "Made with Centas AB. Photos and films by SMASH."
+---

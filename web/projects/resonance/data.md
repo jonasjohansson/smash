@@ -1,6 +1,6 @@
 ---
 title: Resonance
-date: 2024-01-01
+date: 2024-11-08
 smash: true
 category: originals
 caption: "Uppsala Town Hall"
@@ -18,7 +18,7 @@ blocks:
   - type: text
     label: "How it works"
     fontSize: small
-    content: Resonance was an interactive projection mapping piece on the facade of Uppsala Town Hall. Four weatherproofed touch pads with embedded lighting were placed in the main square, built to handle snow, rain, and countless jumps. I built them with [Arduino](https://www.arduino.cc/), feeding into the [Unreal Engine](https://www.unrealengine.com/) project over USB. Each pad triggered a colour ripple across the facade, animating an ocean scene on the building's surface. When all four pads were activated at once, a final sequence of light and music played out. I laser cut a scale model of the building for testing the projection, and the facade was drone-scanned to build a digital replica.
+    content: Resonance was an interactive projection mapping piece on the facade of Uppsala Town Hall. Four weatherproofed touch pads with embedded lighting were placed in the main square, built to handle snow, rain, and countless jumps. They were built with [Arduino](https://www.arduino.cc/), feeding into the [Unreal Engine](https://www.unrealengine.com/) project over USB. Each pad triggered a colour ripple across the facade, animating an ocean scene on the building's surface. When all four pads were activated at once, a final sequence of light and music played out. We tested the projection on a laser-cut scale model, and the facade was drone-scanned to build a digital replica.
   - type: image
     src: /projects/resonance/03.jpg
   - type: image
@@ -28,5 +28,5 @@ blocks:
   - type: text
     label: "Credits"
     fontSize: small
-    content: I built this with [Smash Studio](https://www.smash.studio/) and [Rose Hallgren](https://rosehallgren.se/), for [Allt Ljus på Uppsala](https://alltljuspauppsala.se/).
+    content: Veronica Reed, producer. Ash Reed, 3D. Emile Pascoe, Unreal Engine. Jonas Johansson, mapping. [Rose Hallgren](https://rosehallgren.se/) and Jonas Johansson, touch pads. [Joseph Wilkinson](https://www.josephwilkinson.com), music. Made for [Allt Ljus på Uppsala](https://alltljuspauppsala.se/).
 ---

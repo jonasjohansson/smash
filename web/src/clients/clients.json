@@ -1,11 +1,13 @@
 [
   {
     "name": "Netflix",
-    "logo": "/clients/netflix.svg"
+    "logo": "/clients/netflix.svg",
+    "project": "stranger-things"
   },
   {
     "name": "HBO",
-    "logo": "/clients/hbo.svg"
+    "logo": "/clients/hbo.svg",
+    "project": "it-welcome-to-derry"
   },
   {
     "name": "Spotify",

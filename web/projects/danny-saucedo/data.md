@@ -20,7 +20,7 @@ blocks:
   - type: text
     label: "The stage"
     fontSize: small
-    content: A long-held dream to bring something new to the [Melodifestivalen](https://en.wikipedia.org/wiki/Melodifestivalen) stage. The stage featured three 8 x 4.5m LED walls at 3200 x 1800 pixels each, a 7.9 x 9.1m LED floor at 1664 x 1920 pixels, and a physical Romanesque gate with staircase built for projection mapping.
+    content: The stage had three 8 x 4.5m LED walls at 3200 x 1800 pixels each, a 7.9 x 9.1m LED floor at 1664 x 1920 pixels, and a physical Romanesque gate with staircase built for projection mapping.
   - type: text
     label: "The visuals"
     fontSize: small
@@ -28,7 +28,7 @@ blocks:
   - type: text
     label: "The making"
     fontSize: small
-    content: We tested the visuals on a physical maquette, and I developed a custom [Unity](https://unity.com/) camera tool to lock a precise direction of photography across the scenes.
+    content: We tested the visuals on a physical maquette, and built a custom [Unity](https://unity.com/) camera tool to lock a precise direction of photography across the scenes.
   - type: image
     src: /projects/danny-saucedo/03.jpg
   - type: image
@@ -37,5 +37,5 @@ blocks:
   - type: text
     label: "Credits"
     fontSize: small
-    content: I was technical director and creative support, working with [Smash Studio](https://www.smash.studio/), who led the stage design, 3D modelling and animation. [Rose Hallgren](https://rosehallgren.se/) built the physical maquette we used for testing.
+    content: Ash Reed, 3D and creative direction. Veronica Reed, producer. Jonas Johansson, technical direction. Daniel Bladini and Robin Sällström, post-production. Erik Norrhede, 3D. [Rose Hallgren](https://rosehallgren.se/), maquette.
 ---

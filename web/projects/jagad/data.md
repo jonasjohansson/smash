@@ -49,5 +49,5 @@ blocks:
   - type: text
     label: "Credits"
     fontSize: small
-    content: Made with [Smash Studio](https://www.smash.studio/) and [Platon Marko](https://platon.design/). I handled the game and real-time visuals, designed and built the physical arcade controllers and their instruction panels, and built the [web version](https://jagad.jonasjohansson.se/) so anyone could play from a phone. Over three nights hundreds queued up, some to chase down their own avatar.
+    content: Over three nights hundreds queued up, some to chase down their own avatar. A [web version](https://jagad.jonasjohansson.se/) let anyone play from a phone. Jonas Johansson, game and real-time visuals. [Platon Marko](https://platon.design/), controllers. Made with Aspace and Centas for Warner Bros and Kanal 5.
 ---

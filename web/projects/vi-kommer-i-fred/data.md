@@ -50,5 +50,5 @@ blocks:
   - type: text
     label: "Credits"
     fontSize: small
-    content: Made with [Smash Studio](https://www.smash.studio/). I did the real-time integration and the on-site install, getting the live camera feed placed into the scene and mapped onto the totem, then calibrated on location.
+    content: Made with Ocean Outdoor for TV4. Jonas Johansson, real-time integration and installation. Bronze at the OBIE Awards, International OOH.
 ---
