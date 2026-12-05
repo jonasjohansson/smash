@@ -971,6 +971,22 @@ if (stage && framesEl) {
   });
 }
 
+// An offering's cards: a card's film plays while the pointer is on it, and
+// stops when it leaves; it loads only then. Delegated, so the offerings the
+// feed adds below have it too.
+const moving = (tile, on) => {
+  const film = tile.querySelector('.tile-video');
+  if (!film) return;
+  if (on) film.play().then(() => tile.classList.add('is-moving')).catch(() => {});
+  else { tile.classList.remove('is-moving'); film.pause(); }
+};
+for (const [type, on] of [['pointerover', true], ['pointerout', false]]) {
+  document.addEventListener(type, (e) => {
+    const tile = e.target.closest?.('.tile');
+    if (tile && !tile.contains(e.relatedTarget)) moving(tile, on);
+  });
+}
+
 // A project's own page is the start of the feed: it carries on into the next
 // project of its offering, round all of them, then into the other offerings'
 // projects, the footer and the next one's opening between one offering and

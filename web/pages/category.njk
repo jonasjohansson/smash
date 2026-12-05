@@ -43,7 +43,7 @@ eleventyComputed:
     <span class="label">{% if p.caption %}{{ p.caption }}, {% endif %}{{ p.year }}</span>
     <span class="tile-title">{{ p.title }}</span>
     {# Inline, not an include: async shortcodes render nothing inside includes. #}
-    <span class="tile-media">{% image p.cover.src, p.cover.alt, "(max-width: 720px) 180vw, 55vw" %}</span>
+    <span class="tile-media">{% image p.cover.src, p.cover.alt, "(max-width: 720px) 180vw, 55vw" %}{% if p.preview %}<video class="tile-video" src="{{ p.preview }}" muted loop playsinline preload="none" aria-hidden="true"></video>{% endif %}</span>
   </a>
   {% endfor %}
   </div>

@@ -43,6 +43,8 @@
   <header class="site-header grid">
     <a class="logo" href="/">{% include "logo.svg" %}</a>
   </header>
+  {# On a project's or an offering's page, the way back to the start. #}
+  {% if bodyClass == 'project-page' or bodyClass == 'category-page' %}<a class="corner-logo" href="/" aria-label="SMASH, back to the start">{% include "logo.svg" %}</a>{% endif %}
   <main>
 {{ content | safe }}
   </main>
