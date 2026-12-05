@@ -476,9 +476,6 @@ html::-webkit-scrollbar { display: none; }
    another without end, feed.js). flow-root keeps a first child's margin on
    the ground (a project may start with its text). */
 .project { display: flow-root; background: var(--bg); padding-bottom: calc(var(--row-gap) * 2); } /* to the next project as much air as round a text */
-/* Followed by another, that air is the next one's title's, which has as
-   much under it as over it. */
-.project:has(+ .project) { padding-bottom: 0; }
 
 /* A project opens on its hero picture, its title in the titles' capitals. */
 .project-head { position: relative; }
@@ -490,10 +487,11 @@ html::-webkit-scrollbar { display: none; }
    width: its capitals in the SMASH typeface (typeface.njk), in the accent, at
    a set height, the typeface's own width axis (--wdth, 70 to 175) set by
    main.js so they fill the line; past either end of it, the size changed
-   (--fit). Never spaced out: that would undo the typeface's joined forms. Its box cut to the capitals, so the air
+   (--fit). Never spaced out: that would undo the typeface's joined forms.
+   Wide air over it, so a new project reads as one; close to its hero under. Its box cut to the capitals, so the air
    over and under them is even. */
 .project-page .has-hero { display: flex; flex-direction: column; }
-.has-hero .project-title { order: -1; padding: calc(var(--row-gap) * 2) var(--margin); font: 400 calc(clamp(110px, 26svh, 320px) * var(--fit, 1)) / 0.9 "SMASH", var(--display); font-variation-settings: "wdth" var(--wdth, 100); text-align: center; text-transform: uppercase; white-space: nowrap; color: var(--accent); text-box: trim-both cap alphabetic; }
+.has-hero .project-title { order: -1; padding: calc(var(--row-gap) * 1.5) var(--margin) clamp(20px, 2.6vw, 44px); font: 400 calc(clamp(110px, 26svh, 320px) * var(--fit, 1)) / 0.9 "SMASH", var(--display); font-variation-settings: "wdth" var(--wdth, 100); text-align: center; text-transform: uppercase; white-space: nowrap; color: var(--accent); text-box: trim-both cap alphabetic; }
 .has-hero .project-title span { display: inline-block; }
 /* The hero runs edge to edge; everything under it keeps the page's margin,
    pictures on their own, two to a row and beside text alike, with the same
