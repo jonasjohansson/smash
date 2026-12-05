@@ -382,6 +382,11 @@ html:has(.home.can-dive)::-webkit-scrollbar { display: none; }
 .category-projects .tile .label { margin-bottom: 8px; }
 .tile-title { margin-bottom: 14px; font: 400 clamp(18px, 1.5vw, 24px) / 1.2 var(--serif); }
 .category-projects .tile-media { aspect-ratio: 1; border-radius: var(--radius); }
+/* The picture through the mark at half the project pages' height, so the
+   projects' cards show on the first screen; the introduction flush with the
+   name, at the left margin. */
+.category-page .project-hero img { height: 40svh; }
+.category-page .lead { grid-column-start: 1; }
 
 /* ---- work index -------------------------------------------------------- */
 
