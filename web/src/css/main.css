@@ -483,16 +483,19 @@ html::-webkit-scrollbar { display: none; }
 .project-title { margin: 0; font: 400 clamp(48px, 7.4vw, 124px) / 0.92 var(--display); text-transform: uppercase; }
 .has-hero { position: relative; padding: var(--hero-pad) var(--hero-pad) 0; }
 .project { --hero-pad: 0px; } /* a project's hero edge to edge; an offering's keeps the margin round its mark */
-/* With a hero, the title stands over it, on the ground, the page's full
-   width: its capitals in the SMASH typeface (typeface.njk), in the accent, at
-   a set height, the typeface's own width axis (--wdth, 70 to 175) set by
-   main.js so they fill the line; past either end of it, the size changed
-   (--fit). Never spaced out: that would undo the typeface's joined forms.
-   Wide air over it, so a new project reads as one; close to its hero under. Its box cut to the capitals, so the air
-   over and under them is even. */
+/* A project opens on its title, the page's full width, its capitals cut out
+   of its hero picture: the picture shows through the letters only, on the
+   ground (as the work shows through the mark on the landing), and whole
+   among the pictures below. In the SMASH typeface (typeface.njk), tall, the
+   typeface's own width axis (--wdth, 70 to 175) set by main.js so they fill
+   the line; past either end of it, the size changed (--fit). Never spaced
+   out: that would undo the typeface's joined forms. Its box cut to the
+   capitals; wide air over it, so a new project reads as one, less under. */
 .project-page .has-hero { display: flex; flex-direction: column; }
-.has-hero .project-title { order: -1; padding: calc(var(--row-gap) * 1.5) var(--margin) clamp(20px, 2.6vw, 44px); font: 400 calc(clamp(110px, 26svh, 320px) * var(--fit, 1)) / 0.9 "SMASH", var(--display); font-variation-settings: "wdth" var(--wdth, 100); text-align: center; text-transform: uppercase; white-space: nowrap; color: var(--accent); text-box: trim-both cap alphabetic; }
-.has-hero .project-title span { display: inline-block; }
+.has-hero .project-title { padding: calc(var(--row-gap) * 1.5) var(--margin) 0; font: 400 calc(clamp(150px, 46svh, 520px) * var(--fit, 1)) / 0.9 "SMASH", var(--display); font-variation-settings: "wdth" var(--wdth, 100); text-align: center; text-transform: uppercase; white-space: nowrap; text-box: trim-both cap alphabetic; }
+/* The picture's darks lifted (screened over a warm grey), so the letters
+   read against the ground even where the picture is night. */
+.has-hero .project-title span { display: inline-block; color: transparent; background: var(--fill) center / cover no-repeat, #3b332d; background-blend-mode: screen; -webkit-background-clip: text; background-clip: text; }
 /* The hero runs edge to edge; everything under it keeps the page's margin,
    pictures on their own, two to a row and beside text alike, with the same
    width again between them (the gutter is the margin). */
@@ -508,6 +511,13 @@ html::-webkit-scrollbar { display: none; }
    middle of the page, narrow, set flush left. */
 .project-lead { margin-top: var(--row-gap); }
 .lead { grid-column: 3 / span 8; font: 400 clamp(27px, 3.6vw, 48px) / 1.12 var(--serif); } /* capped on large screens */
+/* On a project's page, the words flush with the left margin, as an
+   offering's introduction is. */
+.project .lead { grid-column: 1 / span 8; }
+/* Its words after the introduction, when they run long (compose.js), in two
+   columns across the page, a little smaller. */
+.row-two .prose { columns: 2; column-gap: calc(var(--gutter) * 3); font-size: calc(var(--prose) * 0.86); }
+@media (max-width: 900px) { .row-two .prose { columns: 1; max-width: 34em; font-size: var(--prose); } }
 /* A small line in capitals over a text, as on gentilhomme.com. */
 .label { margin: 0 0 clamp(14px, 1.7vw, 26px); font: 400 clamp(11px, 1.04vw, 15px) / 1 var(--font); text-transform: uppercase; }
 .lead p + p { margin-top: 0.8em; }
@@ -537,6 +547,7 @@ html::-webkit-scrollbar { display: none; }
 .project .row-section + .row-section, .project .project-lead + .row-section { margin-top: var(--prose); }
 /* The introduction with as much air under it as over it. */
 .project .project-lead, .project .project-lead + .row { margin-top: calc(var(--row-gap) * 1.6); }
+.project .project-lead + .row.row-section { margin-top: var(--prose); } /* the words after it read on from it */
 /* A text beside a picture of its own (compose.js), level with its top, in the
    next column, held off the picture by a little air of its own. */
 .row-split { align-items: start; }

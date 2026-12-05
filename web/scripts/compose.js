@@ -39,7 +39,10 @@ export const SIZES = {
   'small-right': [8, 5],
 };
 
-const SECTION = [3, 8]; // as wide as the introduction, its type being larger now
+const SECTION = [1, 8]; // as wide as the introduction, and like it flush with the left margin
+// A SMASH project's words after its introduction, this long or longer, run in
+// two columns across the page; shorter, in one.
+const TWO_COLUMNS = 420; // characters
 // A text and a picture side by side: the text in five columns, the picture
 // in six, the text first if it came first.
 const BESIDE = { after: [[1, 6], [7, 6]], before: [[1, 6], [7, 6]] };
@@ -88,8 +91,13 @@ export function compose(project) {
   const hero = heroIndex >= 0 ? blocks.splice(heroIndex, 1)[0] : null;
   const leadIndex = blocks.findIndex((b) => b.type === 'text');
   const lead = leadIndex >= 0 ? blocks.splice(leadIndex, 1)[0] : null;
-  // The words before the pictures, each kept in its order (a stable sort).
-  if (project.smash) blocks.sort((a, b) => isMedia(a) - isMedia(b));
+  // The words before the pictures, each kept in its order (a stable sort);
+  // the hero, whose picture fills the title's letters (project.njk), also
+  // the first of the pictures, where it shows whole.
+  if (project.smash) {
+    if (hero) blocks.unshift(hero);
+    blocks.sort((a, b) => isMedia(a) - isMedia(b));
+  }
 
   const rows = [];
 
@@ -171,6 +179,19 @@ export function compose(project) {
       rows.splice(i, 2, { kind: 'split', cells: [cell(b, p), cell(next.cells[0].block, t)] });
     } else {
       rows[i] = { kind: 'full', cells: [cell(b, [1, 12])] };
+    }
+  }
+
+  // A SMASH project's words after its introduction (all together, above):
+  // one text of them, its parts as paragraphs, in two columns across the page
+  // when they run long.
+  if (project.smash) {
+    const words = rows.filter((r) => text(r));
+    if (words.length) {
+      const content = words.map((r) => r.cells[0].block.content.trim()).join('\n\n');
+      const two = content.length >= TWO_COLUMNS;
+      const merged = { kind: 'section', two, cells: [cell({ type: 'text', content }, two ? [1, 12] : SECTION)] };
+      rows.splice(rows.indexOf(words[0]), words.length, merged);
     }
   }
 

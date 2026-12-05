@@ -39,6 +39,13 @@ async function imageSrc(src, width = 640, format = 'jpeg') {
   return (sizes.filter((s) => s.width <= width).at(-1) ?? sizes[0]).url;
 }
 
+/** The picture a project's title is filled with: its hero's, or the poster of its hero film, else its cover. */
+async function heroFill(p) {
+  const hero = p.rows.hero;
+  const src = hero?.type === 'video' ? (hero.poster ?? p.cover?.src) : (hero?.src ?? p.cover?.src);
+  return src ? imageSrc(src, 2000, 'webp') : null;
+}
+
 export default function (config) {
   config.addPassthroughCopy({ 'src/css': 'css', 'src/fonts': 'fonts', 'src/js': 'js', 'src/CNAME': 'CNAME', 'src/brand': 'brand', 'src/reel': 'reel', 'src/clients': 'clients', 'src/typeface': 'typeface', 'src/identity': 'identity', 'src/identity-cm': 'identity-cm', 'src/typography': 'typography' });
   // The videos of the projects on the site, and their poster frames.
@@ -84,6 +91,9 @@ export default function (config) {
       const next = round[1] ?? null;
       return {
         ...p, tile: index[i], round: round.map(({ slug, title, category }) => ({ slug, title, category, ...thumbs[slug] })), next,
+        // The hero's picture (a film's poster frame), large, to fill the
+        // letters of the title (project.njk).
+        fill: await heroFill(p),
         description: summary(p.rows.lead?.content), og: await ogImage((p.thumb ?? p.cover).src),
       };
     }));
