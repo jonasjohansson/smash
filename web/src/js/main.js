@@ -1036,6 +1036,39 @@ if (matchMedia('(hover: hover)').matches) {
   }
 }
 
+// The index of every project (index.njk), on a project's page and an
+// offering's: opened by an Index button or the I key, closed by its × or Esc
+// or a click beside its cards. The page under it holds still while it is
+// open. On a project's page a card goes there as the strip does (`picking`,
+// set below); elsewhere it is a link.
+let picking = null;
+const sheet = document.getElementById('index');
+if (sheet) {
+  const open = () => {
+    if (sheet.open) return;
+    document.documentElement.classList.add('has-index');
+    sheet.showModal();
+    sheet.scrollTop = 0;
+  };
+  const close = () => { if (sheet.open) sheet.close(); };
+  sheet.addEventListener('close', () => document.documentElement.classList.remove('has-index'));
+  document.addEventListener('click', (e) => {
+    if (e.target.closest?.('[data-index-open]')) open();
+    else if (e.target.closest?.('[data-index-close]') || e.target === sheet) close();
+  });
+  addEventListener('keydown', (e) => {
+    if (e.key.toLowerCase() !== 'i' || e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input, textarea, [contenteditable]')) return;
+    if (sheet.open) close(); else open();
+  });
+  sheet.addEventListener('click', (e) => {
+    const card = e.target.closest('.index-card');
+    if (!card || !picking || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    close();
+    picking(card.dataset.slug);
+  });
+}
+
 // A project's own page is the start of the feed: it carries on into the next
 // project of its offering, round all of them, then into the other offerings'
 // projects, the footer and the next one's opening between one offering and
@@ -1063,10 +1096,10 @@ if (own) {
     const color = (at || own).dataset.color;
     if (color) document.body.style.setProperty('--tint', color);
   };
-  // The wheel of every project at the side (wheel.js): where the reading is,
+  // The strip of every project at the foot (strip.js): where the reading is,
   // as a place in the feed's round, the project being read and how far through.
   const round = JSON.parse(document.getElementById('titles')?.textContent || '[]');
-  const { createWheel } = await import(`./wheel.js${build}`);
+  const { createStrip } = await import(`./strip.js${build}`);
   const reading = () => {
     let at = 0;
     for (const el of readable()) {
@@ -1078,7 +1111,7 @@ if (own) {
     }
     return at % round.length;
   };
-  // A name picked on the wheel: its project glided to when the feed has it
+  // A project picked on the strip or in the index: glided to when the feed has it
   // already; else the page fades, the feed starts over from it, and it fades
   // back in at its top. Resolves once it is there.
   const pick = async (slug) => {
@@ -1100,7 +1133,8 @@ if (own) {
     soon();
     document.body.classList.remove('is-switching');
   };
-  const wheel = round.length > 1 && createWheel(round, reading, pick);
+  const strip = round.length > 1 && createStrip(round, reading, pick);
+  picking = pick;
   const follow = () => {
     queued = false;
     feed.grow();
@@ -1114,9 +1148,9 @@ if (own) {
   addEventListener('scroll', soon, { passive: true });
   addEventListener('resize', soon);
   soon();
-  if (wheel) {
-    wheel.jump();
-    addEventListener('scroll', () => wheel.scrolled(), { passive: true });
+  if (strip) {
+    strip.jump();
+    addEventListener('scroll', () => strip.scrolled(), { passive: true });
   }
 }
 
@@ -1190,7 +1224,7 @@ if (!stage) {
       const path = `/${reading.dataset.slug}/`;
       if (location.pathname !== path) {
         history.replaceState(history.state, '', path + location.search);
-        document.title = `${reading.dataset.title} — SMASH`;
+        document.title = `SMASH — ${reading.dataset.title}`;
       }
       // Moved on to another offering, a reload opens that one from its top.
       if ('scrollRestoration' in history) history.scrollRestoration = location.pathname === home ? 'auto' : 'manual';

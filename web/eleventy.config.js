@@ -71,13 +71,19 @@ export default function (config) {
     const offerings = readCategories('categories').map((c) => c.slug);
     const of = (slug) => projects.filter((q) => q.category === slug);
     const from = (list, p) => { const i = list.indexOf(p); return [...list.slice(i), ...list.slice(0, i)]; };
+    // For the strip of every project at the foot of a project's page
+    // (strip.js): its card's picture, small, and its first film.
+    const thumbs = Object.fromEntries(await Promise.all(projects.map(async (p) => [p.slug, {
+      thumb: (p.thumb ?? p.cover) ? await imageSrc((p.thumb ?? p.cover).src, 640, 'webp') : null,
+      film: p.blocks.find((b) => b.type === 'video')?.src ?? null,
+    }])));
     return Promise.all(projects.map(async (p, i) => {
       const at = offerings.indexOf(p.category);
       const round = at < 0 ? from(projects, p)
         : [...from(of(p.category), p), ...[...offerings.slice(at + 1), ...offerings.slice(0, at)].flatMap(of)];
       const next = round[1] ?? null;
       return {
-        ...p, tile: index[i], round: round.map(({ slug, title, category }) => ({ slug, title, category })), next,
+        ...p, tile: index[i], round: round.map(({ slug, title, category }) => ({ slug, title, category, ...thumbs[slug] })), next,
         description: summary(p.rows.lead?.content), og: await ogImage((p.thumb ?? p.cover).src),
       };
     }));
@@ -128,11 +134,14 @@ export default function (config) {
         words: c.name.split(' '),
         hero: { src: block.src, alt: block.alt ?? '' },
         picture: await image(block.src, block.alt ?? '', `(max-width: 720px) ${Math.ceil(125 * ar)}vw, ${Math.ceil(100 * ar)}vh`),
-        projects: projects.filter((p) => p.category === c.slug).map(({ slug, title, caption, year, thumb, blocks }) => ({
+        projects: await Promise.all(projects.filter((p) => p.category === c.slug).map(async ({ slug, title, caption, year, thumb, blocks }) => ({
           slug, title, caption, year, cover: thumb,
           // Its first film, for its card to play while pointed at (main.js).
           preview: blocks.find((b) => b.type === 'video')?.src ?? null,
-        })),
+          // Its card in the index of every project (index.njk), made here:
+          // async shortcodes render nothing inside includes.
+          card: thumb ? await image(thumb.src, thumb.alt ?? '', '(max-width: 720px) 50vw, 17vw') : '',
+        }))),
         // Its projects' card pictures, to go by in its card on the landing
         // while pointed at (main.js).
         slides: await Promise.all(projects.filter((p) => p.category === c.slug && p.thumb).map((p) => imageSrc(p.thumb.src, 1280, 'webp'))),

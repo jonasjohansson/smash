@@ -1,0 +1,22 @@
+{# The index: every project at once, by offering, each a card with its name
+   over the foot of its picture (its film plays while pointed at, main.js).
+   Opened by the Index button (the strip on a project's page, the corner of
+   an offering's) or the I key; closed by its × or Esc. On a project's page a
+   card goes there as a name on the strip does (main.js). #}
+<dialog class="index-sheet" id="index" aria-label="All projects">
+  <button class="index-close" type="button" data-index-close aria-label="Close">×</button>
+  {% for c in categories %}
+  <section class="index-group">
+    <h2 class="index-name"><a href="/{{ c.slug }}/">{{ c.name }}</a></h2>
+    <div class="index-cards">
+      {% for p in c.projects %}
+      <a class="tile index-card" href="/{{ p.slug }}/" data-slug="{{ p.slug }}">
+        <span class="tile-media">{{ p.card | safe }}{% if p.preview %}<video class="tile-video" src="{{ p.preview }}" muted loop playsinline preload="none" aria-hidden="true"></video>{% endif %}
+          <span class="tile-text"><span class="tile-title">{{ p.title }}</span></span>
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</dialog>
