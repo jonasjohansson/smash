@@ -274,6 +274,7 @@ if (stage && framesEl) {
   const mask = glass ? null : document.createElement('canvas');
   const mctx = mask?.getContext('2d');
   const dives = stage.dataset.renderer !== 'glass'; // v2 stays one screen, even without WebGL 2
+  let studio = () => {}; // to the studio, under the logo (below)
   if (glass) {
     slide.classList.add('is-glass');
     poster.decode().then(() => { if (!current) glass.setImage(poster); }).catch(() => {});
@@ -804,14 +805,19 @@ if (stage && framesEl) {
     // or as the footer leaves, the mark is inert and the click falls through
     // to the track or the tail beneath, and from the tail it glides on round
     // the loop.
+    const settled = () => {
+      if (!landedLogo || !intro) return diveEnd() + innerHeight * 0.2;
+      const box = intro.getBoundingClientRect();
+      return Math.max(diveEnd(), box.top + scrollY - (2 * landedLogo.offsetTop + landedLogo.offsetHeight));
+    };
+    // The logo on a project's or an offering's page leads here (/#studio):
+    // straight to where a click would have dived to, the studio and its
+    // offerings under the logo.
+    studio = () => { scrollTo({ top: Math.ceil(settled()), behavior: 'instant' }); track(); };
     document.addEventListener('click', (e) => {
       if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !trackEl) return;
       if (!e.target.closest?.('[data-stage], [data-track], [data-loop]')) return;
-      let to = diveEnd() + innerHeight * 0.2;
-      if (landedLogo && intro) {
-        const box = intro.getBoundingClientRect();
-        to = Math.max(diveEnd(), box.top + scrollY - (2 * landedLogo.offsetTop + landedLogo.offsetHeight));
-      }
+      const to = settled();
       const at = loopEl ? loopEl.getBoundingClientRect().top + scrollY : Infinity;
       const tail = scrollY + innerHeight > at;
       if (!tail && scrollY >= to - 1) return;
@@ -857,6 +863,7 @@ if (stage && framesEl) {
   addEventListener('resize', fit);
   loadMedia();
   requestAnimationFrame(tick);
+  if (location.hash === '#studio') requestAnimationFrame(() => studio());
 
   // ---- the tweak panel (H) -------------------------------------------------
 
