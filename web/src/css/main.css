@@ -146,11 +146,6 @@ body::after {
 .home .site-header { display: none; }
 /* A project page opens on its hero; no header. */
 :is(.project-page, .category-page, .typeface-page) .site-header { display: none; }
-/* Instead, the logo in the top left corner, where and as the landing has it,
-   leading back to the studio and its offerings there (/#studio, main.js); it
-   stays as the page scrolls. */
-.corner-logo { position: fixed; z-index: 20; top: max(16px, var(--margin), env(safe-area-inset-top)); left: max(var(--margin), env(safe-area-inset-left)); width: clamp(56px, 7vw, 108px); color: var(--accent); }
-.corner-logo svg { display: block; width: 100%; height: auto; }
 
 .stage { position: fixed; inset: 0; display: block; }
 /* Above the film but before the studio in paint order: the page covers it. */
