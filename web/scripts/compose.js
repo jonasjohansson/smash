@@ -79,10 +79,12 @@ function authoredRow(blocks, i) {
   return column === 13 ? n : 0;
 }
 
-// Credits stay in data.md, for the CMS and the record, but the pages leave them out.
+// Credits: a list (`type: credits`) or a text labelled "Credits". On a SMASH
+// project's page they close its words, before the pictures (below).
 const credits = (b) => b.type === 'credits' || (b.type === 'text' && /^credits$/i.test(b.label ?? ''));
 
 export function compose(project) {
+  const credited = project.blocks.filter(credits);
   const blocks = project.blocks.filter((b) => !credits(b));
   const heroIndex = blocks.findIndex(isMedia);
   const hero = heroIndex >= 0 ? blocks.splice(heroIndex, 1)[0] : null;
@@ -186,6 +188,11 @@ export function compose(project) {
     if (words.length) {
       const content = words.map((r) => r.cells[0].block.content.trim()).join('\n\n');
       rows.splice(rows.indexOf(words[0]), words.length, { kind: 'section', cells: [cell({ type: 'text', content }, SECTION)] });
+    }
+    // The credits after the words (or first, when there are none).
+    if (credited.length) {
+      const at = rows.findIndex((r) => r.kind === 'section') + 1;
+      rows.splice(at, 0, { kind: 'credits', cells: credited.map((b) => cell(b, SECTION)) });
     }
   }
 

@@ -46,7 +46,9 @@ eleventyComputed:
   <div class="row row-{{ row.kind }}{% if row.keeps %} row-keeps{% endif %} grid"{% if row.sum %} style="--sum: {{ row.sum }}; --n: {{ row.n }}"{% endif %}>
     {% for c in row.cells %}
     <div class="cell cell-{{ c.block.type }}" style="{% if c.vw %}--ar: {{ c.block.ar }}{% else %}--start: {{ c.start }}; --span: {{ c.span }}{% endif %}">
-      {% if c.block.type == 'text' %}
+      {% if row.kind == 'credits' and c.block.type == 'text' %}
+      <div class="credits">{{ c.block.content | md | safe }}</div>
+      {% elif c.block.type == 'text' %}
       <div class="prose">{{ c.block.content | md | safe }}</div>
       {% elif c.block.type == 'credits' %}
       <ul class="credits">{% for line in c.block.credits %}<li>{{ line | mdInline | safe }}</li>{% endfor %}</ul>
