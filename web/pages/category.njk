@@ -22,11 +22,10 @@ eleventyComputed:
   <figure class="project-hero" data-mark>{% image c.hero.src, c.hero.alt, "100vw", "eager" %}</figure>
 </div>
 
-<header class="grid category-head">
+{# Its name alone (the other offerings follow it down the page, main.js, in
+   the order data-order gives). #}
+<header class="grid category-head" data-order="{% for o in categories %}{{ o.slug }}{% if not loop.last %} {% endif %}{% endfor %}">
   <h1 class="category-title">{% for w in c.words %}<span>{{ w }}</span>{% if not loop.last %} {% endif %}{% endfor %}</h1>
-  <nav class="category-nav" aria-label="What we do">
-    {% for o in categories %}<a href="/{{ o.slug }}/"{% if o.slug == c.slug %} aria-current="page"{% endif %}>{{ o.name }}</a>{% endfor %}
-  </nav>
 </header>
 
 <div class="grid project-lead">

@@ -1234,13 +1234,13 @@ if (!stage) {
   addEventListener('resize', draw);
 
   // An offering's page runs on past its footer into the next offering's, in
-  // the order they are named under its title, round them without end, and
+  // the order the site gives them (data-order), round them without end, and
   // the address follows the one being read. Each is fetched once; a copy goes
   // in each time round.
   const offering = document.querySelector('main > .offering');
   if (offering) {
     const main = offering.parentElement;
-    const order = [...offering.querySelectorAll('.category-nav a')].map((a) => a.pathname.split('/').at(-2));
+    const order = (offering.querySelector('[data-order]')?.dataset.order ?? '').split(' ').filter(Boolean);
     const home = location.pathname;
     const fetched = new Map();
     const get = (slug) => {

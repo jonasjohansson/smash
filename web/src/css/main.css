@@ -375,7 +375,7 @@ body::after {
 .cta-social { display: flex; gap: 16px; }
 .cta-social svg { display: block; width: 22px; height: 22px; }
 /* Links in a list, each big enough to hit (24px). */
-.cta-links > *, .typeface-files a, .category-nav a { min-height: 24px; }
+.cta-links > *, .typeface-files a { min-height: 24px; }
 .typeface-files a { display: block; }
 .cta-mail { grid-column: 1 / -1; font: 400 clamp(32px, 7.4vw, 124px) / 1 var(--display); text-transform: uppercase; white-space: nowrap; }
 
@@ -421,10 +421,6 @@ html::-webkit-scrollbar { display: none; }
 .category-head { margin-top: clamp(32px, 4vw, 64px); align-items: start; row-gap: 24px; }
 .category-title { grid-column: 1 / span 6; margin: 0; font: 400 clamp(48px, 7.4vw, 124px) / 0.92 var(--display); text-transform: uppercase; } /* as the footer's "Let's work together" */
 .category-title span { display: block; }
-.category-nav { grid-column: 7 / span 6; display: flex; flex-direction: column; align-items: start; font: 400 clamp(20px, 2.22vw, 32px) / 1.18 var(--serif); }
-.category-nav a { color: var(--muted); }
-.category-nav [aria-current] { color: var(--ink); }
-.category-nav [aria-current] { text-decoration: underline var(--accent) 3px; text-underline-offset: 0.18em; }
 .category-projects { padding-bottom: var(--row-gap); }
 .category-tiles { row-gap: var(--gutter); align-items: start; } /* the words are on the pictures: as far apart down as across */
 .category-projects .tile { grid-column: span 4; display: flex; flex-direction: column; }
@@ -494,7 +490,11 @@ html::-webkit-scrollbar { display: none; }
    spaced out: that would undo the typeface's joined forms. Its box cut to the
    capitals; wide air over it, so a new project reads as one, less under. */
 .project-page .has-hero { display: flex; flex-direction: column; }
-.has-hero .project-title { padding: calc(var(--row-gap) * 1.5) var(--margin) 0; font: 400 calc(clamp(150px, 46svh, 520px) * var(--fit, 1)) / 0.9 "SMASH", var(--display); font-variation-settings: "wght" 720, "wdth" var(--wdth, 100), "HGHT" var(--hght, 471); text-align: center; text-transform: uppercase; white-space: nowrap; text-box: trim-both cap alphabetic; }
+.has-hero .project-title { padding: var(--margin) var(--margin) 0; font: 400 calc(clamp(150px, 57.14svh, 740px) * var(--fit, 1)) / 0.9 "SMASH", var(--display); font-variation-settings: "wght" 720, "wdth" var(--wdth, 100), "HGHT" var(--hght, 471); text-align: center; text-transform: uppercase; white-space: nowrap; text-box: trim-both cap alphabetic; }
+/* Placed and as tall as an offering's picture through the mark: from the
+   page's margin at the top, its capitals 40svh (0.7 of the size above). In
+   the feed, a project after another has wide air over its title still. */
+main > .project ~ .project .has-hero .project-title { padding-top: calc(var(--row-gap) * 1.5); }
 /* The box is cut to the capitals at HGHT 471 (0.7 em) whatever HGHT is:
    what they stand shorter or taller than that, taken back over them. */
 @supports (text-box: trim-both cap alphabetic) {
@@ -670,7 +670,7 @@ html::-webkit-scrollbar { display: none; }
   /* On a phone the cards stand one under the other, each a screen tall. */
   .about-first { display: block; height: auto; min-height: 0; }
   .about-first .pillar { flex: none; height: calc(100svh - 2 * var(--margin)); }
-  .category-title, .category-nav, .category-projects .tile { grid-column: 1 / -1; }
+  .category-title, .category-projects .tile { grid-column: 1 / -1; }
   /* A project's hero keeps its shape on a phone. */
   .project-page .project-hero img, .project-page .project-hero video { height: auto; max-height: 80svh; }
   .pillar { flex: none; height: auto; aspect-ratio: 4 / 5; }
