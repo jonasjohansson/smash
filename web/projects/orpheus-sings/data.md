@@ -51,7 +51,9 @@ blocks:
       The castle stands in Nolhaga Park, on the festival's 3.5-kilometre trail of light from the
       town centre. The piece ran four minutes. The lamps outside the castle changed colour with
       the stories, and at the end Orpheus's lyre was drawn among the stars, where the myth puts
-      it after his death.
+      it after his death. It was our third piece for the festival, after two on the wall of
+      Alingsås Museum: [Mythology](/mythology/) in 2024 and [Movies in Lights](/movies-in-lights/)
+      in 2025.
   - type: video
     src: /projects/orpheus-sings/watching.mp4
     poster: /projects/orpheus-sings/watching-poster.jpg

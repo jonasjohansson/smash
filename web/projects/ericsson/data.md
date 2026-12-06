@@ -13,11 +13,19 @@ blocks:
     content: >-
       A wide screen of networks in light for Ericsson’s stand at Mobile World Congress in Barcelona,
       2024.
+  - type: image
+    src: /projects/ericsson/network-wide.jpg
+    alt: "The whole width of the screen: a wireframe landscape of blue light under a black sky, a line of light running over a hill."
   - type: video
-    src: /projects/ericsson/network.mp4
-    poster: /projects/ericsson/network-poster.jpg
-    ar: 0.668151
-    alt: "Lines of blue light travel over a wireframe landscape."
+    src: /projects/ericsson/network-screen.mp4
+    poster: /projects/ericsson/network-screen-poster.jpg
+    ar: 1.777778
+    alt: "Lines of blue light travel over a wireframe landscape, close up, on one of the three screens."
+  - type: video
+    src: /projects/ericsson/network-wide.mp4
+    poster: /projects/ericsson/network-wide-poster.jpg
+    ar: 5.333333
+    alt: "Across all three screens, the wireframe hills roll slowly and points of light run along the lines between them."
   - type: text
     content: >-
       The question behind it was simple: a new network is being rolled out, so what will it

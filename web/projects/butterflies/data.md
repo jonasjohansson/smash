@@ -26,6 +26,8 @@ blocks:
       futurists and astronauts among the speakers.
   - type: text
     content: >-
+      WPP Media's brief to us asked for the organic and the artificial side by
+      side, for a sense of wonder and discovery, playful but never childish.
       Everything else in that jungle was on a screen. The butterflies were in
       the room, and became part of that world. They flew under the roof, out
       over the seats and past the stage, small moving lights in the dark hall

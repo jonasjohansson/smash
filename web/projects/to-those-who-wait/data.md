@@ -37,7 +37,8 @@ blocks:
       Eight laser projectors stood in a container on the square and drew across the facade's
       panels and windows. The button was a metre of truss with a spiral of neon inside and a
       white dome on top to press, and it changed colour with the game. It was one of 13 works in
-      the festival, with support from Uppsala University and Akademiska Hus.
+      the festival, made in collaboration with Uppsala Konsert & Kongress, with support from
+      Uppsala University and Akademiska Hus.
   - type: video
     src: /projects/to-those-who-wait/film.mp4
     poster: /projects/to-those-who-wait/film-poster.jpg
@@ -61,6 +62,19 @@ blocks:
     poster: /projects/to-those-who-wait/dancers-poster.jpg
     ar: 1.777778
     alt: "Stick figures dance on the facade with their upside-down reflections below, and it ends in bursts of lines like fireworks."
+  - type: video
+    src: /projects/to-those-who-wait/press.mp4
+    poster: /projects/to-those-who-wait/press-poster.jpg
+    ar: 0.5625
+    alt: "The button glows white on the square while purple lines build a room on the facade behind it, and a man steps up to press."
+  - type: image
+    src: /projects/to-those-who-wait/smiles.jpg
+    alt: "Two men smile with their hands on the glowing white dome while a woman crouches beside the button."
+    size: half-left
+  - type: image
+    src: /projects/to-those-who-wait/girl.jpg
+    alt: "A girl reaches up and rests her hand on the warm white dome, the neon spiral glowing inside the truss."
+    size: half-right
   - type: image
     src: /projects/to-those-who-wait/button-snow.jpg
     alt: "The button covered in snow, its dome and the neon in the truss glowing orange."

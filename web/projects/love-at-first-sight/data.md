@@ -14,18 +14,69 @@ blocks:
       A projection on three walls of the Royal Academy of Fine Arts in Stockholm, made for Nobel
       Week Lights 2024.
   - type: image
-    src: /projects/love-at-first-sight/dancers.jpg
-    alt: "Dancing figures in orange light among floating pieces of wall, drawn over the facade."
+    src: /projects/love-at-first-sight/water.jpg
+    alt: "Across the dark water, the lit facade of the Academy shines white between its neighbours, with people along the quay."
   - type: text
     content: >-
       What web of coincidences brings us to where we are today? The piece is based on the poem of
       the same name by Wisława Szymborska, who received the Nobel Prize in Literature in 1996. In it,
       two people are sure a sudden passion brought them together, unaware that chance had been
       playing with them for years.
+  - type: image
+    src: /projects/love-at-first-sight/crowd.jpg
+    alt: "A crowd gathers on the pavement beside the Academy, its facade covered in projected white stone and figures."
   - type: text
     content: >-
       For us the question was personal: Veronica and Ash, who run SMASH, first met on these steps
       twelve years earlier.
+  - type: video
+    src: /projects/love-at-first-sight/crowd.mp4
+    poster: /projects/love-at-first-sight/crowd-poster.jpg
+    ar: 1.777778
+    alt: "People in winter coats stand in front of the facade while small orange figures appear in its windows."
+  - type: text
+    content: >-
+      On the building, two lovers are pushed and pulled by chance: they pass each other in windows,
+      lose each other over the rooftops and meet again, while pieces of the wall come loose and float
+      around them. People watched from the pavement and the steps during
+      [Nobel Week Lights](https://www.nobelprizemuseum.se/en/nobel-week-lights/previous-editions/festival-2024/love-at-first-sight/),
+      from 7 to 15 December 2024.
+  - type: image
+    src: /projects/love-at-first-sight/stairs.jpg
+    alt: "Seen from the side, white staircases drawn over the facade climb between the windows of the Academy."
+  - type: text
+    content: >-
+      The piece follows the poem through a street, staircases and doors where the two almost brush
+      past each other, a mirror world, and a dream they share. The building stays mostly black and
+      white; the two dancers move through it in warm orange.
+  - type: image
+    src: /projects/love-at-first-sight/dancers.jpg
+    alt: "Dancing figures in orange light among floating pieces of wall, drawn over the facade."
+  - type: text
+    content: >-
+      The dancers were recorded with motion capture, with Skellefteå Science City and Arctic Game.
+  - type: image
+    src: /projects/love-at-first-sight/portal.jpg
+    alt: "At the top of the steps, the Academy's doorway framed in glowing orange, with fiery shapes on the walls either side."
+  - type: video
+    src: /projects/love-at-first-sight/faces.mp4
+    poster: /projects/love-at-first-sight/faces-poster.jpg
+    ar: 1.777778
+    alt: "A group of people stand close together in the dark, looking up at the projection."
+  - type: image
+    src: /projects/love-at-first-sight/child.jpg
+    alt: "A child in a red snowsuit and a woman crouching beside her look up at the facade."
+    size: half-left
+  - type: image
+    src: /projects/love-at-first-sight/onlooker.jpg
+    alt: "A woman in a winter coat, seen from behind, watches the lit facade across the street."
+    size: half-right
+  - type: image
+    src: /projects/love-at-first-sight/climb.jpg
+    alt: "Someone walks up the wide steps of the Academy under the pale, projected facade."
+  - type: image
+    src: /projects/love-at-first-sight/couple.jpg
+    alt: "Two people stand in the empty street at the foot of the steps, the facade lit above them."
   - type: video
     src: /projects/love-at-first-sight/steps.mp4
     poster: /projects/love-at-first-sight/steps-poster.jpg
@@ -37,21 +88,12 @@ blocks:
     alt: "Three people from the studio stand smiling in front of the projection."
     size: half-right
   - type: text
-    content: >-
-      On the building, two lovers are pushed and pulled by chance: they pass each other in windows,
-      lose each other over the rooftops and meet again, while pieces of the wall come loose and float
-      around them. People watched from the pavement and the steps during
-      [Nobel Week Lights](https://www.nobelprizemuseum.se/en/nobel-week-lights/previous-editions/festival-2024/love-at-first-sight/),
-      from 7 to 15 December 2024.
-  - type: text
-    content: >-
-      The dancers were recorded with motion capture, with Skellefteå Science City and Arctic Game.
-  - type: text
     label: "Credits"
     fontSize: small
     content: >-
       Ash Reed, creative direction and 3D. Veronica Reed, producer and 3D. Emile Pascoe, technical
       artist. Jonas Johansson, technical assistance and scale model. Daniel Bladini,
-      post-production. Joseph Wilkinson, sound. Motion capture with Skellefteå Science City and
-      Arctic Game.
+      post-production. Joseph Wilkinson, sound. Sigrid Sjöholm and Robin Tumpum, motion capture
+      performers. Videoforce, mapping and hardware. Double Up Studio, 3D modelling support. Motion
+      capture with Skellefteå Science City and Arctic Game.
 ---

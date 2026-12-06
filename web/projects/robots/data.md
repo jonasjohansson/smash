@@ -7,43 +7,67 @@ caption: "Mobile World Congress, Barcelona"
 tags: []
 blocks:
   - type: image
-    src: /projects/robots/waving.jpg
-    alt: "A white robot with a round black face and glowing eyes waves a hand."
+    src: /projects/robots/booth-knee.jpg
+    alt: "A man lifts a knee and raises his hands in a wooden booth, and the robot on the tall screen beside him does the same."
   - type: text
     content: >-
       Visitors to Mobile World Congress in Barcelona stepped up to a screen and became a robot that
       copied every movement.
-  - type: image
-    src: /projects/robots/dancing.jpg
-    alt: "A small square robot dances with its arms out."
-    size: half-left
-  - type: image
-    src: /projects/robots/tall.jpg
-    alt: "A tall robot with a screen for a face and long thin legs."
-    size: half-right
+  - type: video
+    src: /projects/robots/moving.mp4
+    poster: /projects/robots/moving-poster.jpg
+    ar: 1.897233
+    alt: "Visitors stretch, kick and wave in front of the screens, and each robot copies them, between close views of the robots."
   - type: text
     content: >-
       Mobile World Capital Barcelona, the foundation that hosts the congress, wanted its stand to
       show how robots are coming into everyday life: in hospitals, in care for the elderly, in
       security and in classrooms. With Gracias Grecia, we turned that into something visitors could
       do with their whole body.
+  - type: image
+    src: /projects/robots/booth-stand.jpg
+    alt: "A robot booth on the stand: a tall screen in an oval wooden frame, under a timber roof, with the congress hall behind."
   - type: text
     content: >-
-      There were four robots, one each for health, assistance, security and education, each with a
-      character of its own: among them a round-faced one with glowing eyes, a small square one, and
-      a tall one with a screen for a face and long thin legs. You picked one and moved, and it moved
-      with you, arms, legs and all. Beside it, the screen told you in Spanish what robots do in that
-      field, such as robot-assisted surgery, a market expected to pass 14 billion dollars by 2026.
+      There were four robots, one each for health, assistance, security and education, and we built
+      each of them in 3D with a character of its own: a round-faced one with glowing eyes for
+      assistance, a tall one with a screen for a face and long thin legs for health, a round one with
+      a single camera for an eye for security, and a small square one for education. You picked one
+      and moved, and it moved with you, arms, legs and all. Beside it, the screen told you in Spanish
+      what robots do in that field: robot-assisted surgery, a market expected to pass 14 billion
+      dollars by 2026, or robots that defuse explosives from a safe distance.
+  - type: image
+    src: /projects/robots/visitor-security.jpg
+    alt: "A woman stands at the screen, where the round robot with a camera for an eye floats on a pattern of blue and yellow circles."
+  - type: image
+    src: /projects/robots/assistance-screen.jpg
+    alt: "The round-faced robot with glowing eyes on a screen of green and purple circles, framed in curved plywood."
   - type: text
     content: >-
       The movements were read live with skeleton tracking, so you only had to step up and move. It
       was one of five interactive experiences on the stand, over the four days of the congress, 3
       to 6 March 2025.
-  - type: video
-    src: /projects/robots/visitor.mp4
-    poster: /projects/robots/visitor-poster.jpg
-    ar: 0.666667
-    alt: "A visitor lifts arms and legs in front of the screen, and the robot does the same."
+  - type: image
+    src: /projects/robots/assistance-arms.jpg
+    alt: "A man stretches up beside the screen in the booth, and the round-faced robot on it stretches with him."
+  - type: image
+    src: /projects/robots/health-kick.jpg
+    alt: "A man kicks a leg high beside the booth, and the tall robot on the screen lifts its leg with him."
+  - type: image
+    src: /projects/robots/health-screen.jpg
+    alt: "Close to the screen, the tall robot with a screen for a face, over a line in Spanish about trousers that help people walk."
+  - type: image
+    src: /projects/robots/waving.jpg
+    alt: "A white robot with a round black face and glowing eyes waves a hand."
+  - type: image
+    src: /projects/robots/dancing.jpg
+    alt: "A small square robot dances with its arms out."
+  - type: image
+    src: /projects/robots/tall.jpg
+    alt: "A tall robot with a screen for a face and long thin legs."
+  - type: image
+    src: /projects/robots/security.jpg
+    alt: "A round white robot with a single camera lens for an eye, on thin legs, its arms out."
   - type: text
     label: "Credits"
     fontSize: small

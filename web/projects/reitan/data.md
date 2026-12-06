@@ -59,6 +59,10 @@ blocks:
     src: /projects/reitan/green.jpg
     size: half-right
     alt: Guests at a table in the dark, with the 7-Eleven fridge and sign glowing green on the walls.
+  - type: image
+    src: /projects/reitan/shelves-colours.jpg
+    size: full
+    alt: A frame for one wall in the last act, a snack shelf, a fruit stand and a long drinks fridge, with lines of pink, yellow and turquoise light running through them.
   - type: text
     content: >-
       The shops are real. We scanned a Pressbyrån and a 7-Eleven in 3D in June, lit them again in
