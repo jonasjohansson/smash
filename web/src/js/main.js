@@ -231,7 +231,7 @@ function stored(key) {
 paintGround(stored('smash-mark'));
 
 // The logo (logos.js): the site's own mark, or one of the newer ones from
-// /identity/, picked with ?logo=<key> and kept for the pages after, as the
+// the identity page (identity.smash.studio), picked with ?logo=<key> and kept for the pages after, as the
 // palette is (?logo=original goes back); the H panel lists them too. A newer
 // one is drawn as letter outlines in the mark's place, and its wordmark goes
 // in the header and the landed logo.

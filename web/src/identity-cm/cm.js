@@ -129,7 +129,7 @@ function controls() {
 
 const page = document.getElementById('page');
 page.innerHTML = `
-  <header class="top"><span>SMASH, after CM.SUPPLY's round 4, with a capital A</span><a href="/identity/">Identity</a></header>
+  <header class="top"><span>SMASH, after CM.SUPPLY's round 4, with a capital A</span><a href="https://identity.smash.studio/">Identity</a></header>
   <section class="sec" id="controls"></section>
   <div id="marks" style="display:grid;gap:clamp(48px,8vw,120px)"></div>`;
 const $controls = page.querySelector('#controls'), $marks = page.querySelector('#marks');

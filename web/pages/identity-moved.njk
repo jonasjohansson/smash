@@ -1,0 +1,25 @@
+---
+pagination:
+  data: moved
+  size: 1
+  alias: m
+moved:
+  - ""
+  - "sequence/"
+  - "deck.html"
+permalink: "/identity/{{ m }}"
+eleventyExcludeFromCollections: true
+---
+{# The identity moved to a repo of its own, at identity.smash.studio, on 2026-12-06 (Jonas): its old addresses go there. #}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SMASH identity</title>
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url=https://identity.smash.studio/{{ m }}">
+  <link rel="canonical" href="https://identity.smash.studio/{{ m }}">
+  <script>location.replace('https://identity.smash.studio/{{ m }}' + location.search + location.hash);</script>
+</head>
+<body></body>
+</html>

@@ -1,6 +1,6 @@
-// The newer marks, from /identity/ (Jonas, 2026-10-14: "can we try with a
+// The newer marks, from the identity page (identity.smash.studio, its own repo since 2026-12-06; Jonas, 2026-10-14: "can we try with a
 // newer version of the logo? ... use the ones we have created"): Slant's best
-// presets (../identity/slant-best.js), each drawn by the identity page's own
+// presets (slant-best.js there), each drawn by the identity page's own
 // code with its S level, as letter outlines. The landing and the heroes then
 // show their pictures through the letters, in place of the site's slotted
 // block, and the header and the landed logo carry its wordmark, at its own
@@ -12,7 +12,7 @@
 // asks, its width, stems, slots, slants and rounds as they are, so only the
 // letters grow taller or shorter.
 
-import { PRESETS, LEVEL, drawWith, wordmark } from '../identity/directions/slant.js';
+import { PRESETS, LEVEL, drawWith, wordmark } from 'https://identity.smash.studio/directions/slant.js';
 
 // [key, name]: the site's own mark first, then the best-of's, in its order.
 export const LOGOS = [

@@ -1,4 +1,4 @@
-// identity-cm (2026-10-22): CM.SUPPLY's round 4 wordmark (identity/references/cm-supply-2026-10-08/), drawn as
+// identity-cm (2026-10-22): CM.SUPPLY's round 4 wordmark (smash-identity: files/references/cm-supply-2026-10-08/), drawn as
 // code, with a capital A in their a's place (Jonas: "identical to the CM supply except with a capital A") and a
 // bridge for the S and the H ("we want the bridge for the s and the H"). Measured off their tall wordmark
 // (logo-tall-1880.png), in its pixels: the block 541 tall, stems 139 (the M's middle one 147), slots 36, 30 to 36

@@ -2,18 +2,20 @@
 
 ## Context
 
-This repository is the SMASH website and identity, live at https://smash.studio. It is public: no client
+This repository is the SMASH website, live at https://smash.studio. It is public: no client
 papers, budgets, unreleased work or private notes in it.
 
 - `web/`: the site (Eleventy; `npm run dev`). A push to `main` deploys it.
 - `web/projects/<slug>/data.md`: one project with its pictures beside it. Only `smash: true` projects are on the site.
   The rest came from Jonas Johansson's portfolio, so their texts are in his first person; a SMASH project is told by the studio.
 - `.pages.yml`: the same content, editable in Pages CMS. A new field needs adding there, or the CMS drops it.
-- `identity/` and `web/src/identity/`: the marks and the identity page.
+- The identity (the marks, the identity page, its files) is its own repo, `jonasjohansson/smash-identity` (cloned beside
+  this one), at https://identity.smash.studio. It loads the mark's code, the lock, the fonts, the SMASH typeface and
+  the logo from this site, so those change here; `logos.js` (?logo=) loads Slant from there.
 
 Brand, as decided:
 
-- The original mark stays, unchanged. What it says and how a version is judged: `identity/brief.md`.
+- The original mark stays, unchanged. What it says and how a version is judged: `files/brief.md` in smash-identity.
 - Black and white; the mark's live version carries the variation.
 - The site: warm brown and SMASH yellow, with the mark over the film (`web/src/css/main.css`).
 - Titles and headings in Druk, licensed (Jonas, 2026-12-06: "we have it all"): Heavy from the trial's outlines, what
