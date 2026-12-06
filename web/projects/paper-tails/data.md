@@ -19,7 +19,7 @@ credits:
   - role: "Technical design"
     names: "Emile Pascoe"
   - role: "Documentation"
-    names: "@expiredchickensoup"
+    names: "[expiredchickensoup](https://www.instagram.com/expiredchickensoup/)"
 blocks:
   - type: image
     src: /projects/paper-tails/library.jpg
