@@ -2,7 +2,7 @@
 title: Jagad
 date: 2026-02-26
 smash: true
-category: buildings
+category: [immersive-architecture, live-and-brand-experiences]
 caption: "Kanal 5, Stockholm"
 tags:
   - mapping

@@ -2,7 +2,7 @@
 title: "Path of the Sun"
 date: 2025-07-19
 smash: true
-category: buildings
+category: immersive-architecture
 caption: "The East Cut, San Francisco"
 tags: []
 credits:

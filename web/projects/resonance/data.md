@@ -2,7 +2,7 @@
 title: Resonance
 date: 2024-11-08
 smash: true
-category: buildings
+category: immersive-architecture
 caption: "Uppsala Town Hall"
 color: '#4f0396'
 tags:

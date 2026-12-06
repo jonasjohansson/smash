@@ -3,7 +3,7 @@ title: LEGO
 date: 2026-03-01
 smash: true
 unlisted: true
-category: spaces
+category: live-and-brand-experiences
 caption: "LEGO stores, for Motion Mapping"
 tags: []
 credits:

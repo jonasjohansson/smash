@@ -2,7 +2,7 @@
 title: Knicks
 date: 2026-05-04
 smash: true
-category: screens
+category: [live-and-brand-experiences, screens]
 caption: "Madison Square Garden, New York"
 tags: []
 credits:

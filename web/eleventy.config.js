@@ -68,14 +68,14 @@ async function clientNames(slug) {
 }
 
 /** A project as a card: in its offering's list, and in the index of every project (index.njk). */
-async function cardOf({ slug, title, caption, year, thumb, blocks, tags, category, credits: team = [] }) {
+async function cardOf({ slug, title, caption, year, thumb, blocks, tags, categories = [], credits: team = [] }) {
   const credits = blocks.filter((b) => b.type === 'credits' || (b.type === 'text' && /^credits$/i.test(b.label ?? '')));
   const lead = blocks.find((b) => b.type === 'text' && !/^credits$/i.test(b.label ?? ''));
   return {
     slug, title, caption, year, cover: thumb,
     // What the index's search looks through: its name, where and for whom,
     // the year, its clients, the names in its credits and its introduction.
-    search: plain([title, caption, year, category, ...(tags ?? []), ...(await clientNames(slug)), ...team.map((c) => `${c.role} ${c.names}`),
+    search: plain([title, caption, year, ...categories, ...(tags ?? []), ...(await clientNames(slug)), ...team.map((c) => `${c.role} ${c.names}`),
       ...credits.map((b) => (typeof b.content === 'string' ? b.content : JSON.stringify(b.items ?? b.content ?? ''))),
       lead?.content].join(' ').replace(/https?:\S+|[[\]()*_#<>"&]/g, ' ')),
     // Its first film, for its card to play while pointed at (main.js).
@@ -203,7 +203,7 @@ export default function (config) {
     const projects = (await readProjects('projects')).filter(listedHere);
     const categories = readCategories('categories');
     for (const p of projects) {
-      if (p.category && !categories.some((c) => c.slug === p.category)) console.warn(`[smash] ${p.slug}'s category '${p.category}' is no offering, so it is under More work`);
+      for (const k of p.categories) if (!categories.some((c) => c.slug === k)) console.warn(`[smash] ${p.slug}'s category '${k}' is no offering`);
     }
     return Promise.all(categories.map(async (c) => {
       // `project/file`, or its path on the site (/projects/project/file).
@@ -218,10 +218,10 @@ export default function (config) {
         words: c.name.split(' '),
         hero: { src: block.src, alt: block.alt ?? '' },
         picture: await image(block.src, block.alt ?? '', `(max-width: 720px) ${Math.ceil(125 * ar)}vw, ${Math.ceil(100 * ar)}vh`),
-        projects: await Promise.all(projects.filter((p) => p.category === c.slug).map(cardOf)),
+        projects: await Promise.all(projects.filter((p) => p.categories.includes(c.slug)).map(cardOf)),
         // Its projects' card pictures, to go by in its card on the landing
         // while pointed at (main.js).
-        slides: await Promise.all(projects.filter((p) => p.category === c.slug && p.thumb && !p.unlisted).map((p) => imageSrc(p.thumb.src, 1280, 'webp'))),
+        slides: await Promise.all(projects.filter((p) => p.categories.includes(c.slug) && p.thumb && !p.unlisted).map((p) => imageSrc(p.thumb.src, 1280, 'webp'))),
         // Shared, its picture through the mark, as its page opens.
         description: summary(c.intro), og: await ogImage(block.src, { mark: true }),
       };
@@ -235,7 +235,7 @@ export default function (config) {
   config.addGlobalData('more', async () => {
     const projects = (await readProjects('projects')).filter(listedHere);
     const offerings = readCategories('categories').map((c) => c.slug);
-    return Promise.all(projects.filter((p) => !offerings.includes(p.category)).map(cardOf));
+    return Promise.all(projects.filter((p) => !p.categories.some((k) => offerings.includes(k))).map(cardOf));
   });
   // The people in the studio (team/team.json), each with a portrait from
   // team/, in black and white (main.css).

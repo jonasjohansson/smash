@@ -2,7 +2,7 @@
 title: "Ocean Labs"
 date: 2025-04-10
 smash: true
-category: screens
+category: [live-and-brand-experiences, screens]
 caption: "NextM, Stockholm"
 tags: []
 credits:

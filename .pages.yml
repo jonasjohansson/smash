@@ -59,17 +59,20 @@ content:
         type: boolean
         description: On its own address, to show in meetings, but listed nowhere (offerings, index, landing) and not indexed. For work not to be public yet.
       - name: category
-        label: Offering
+        label: Offerings
         type: select
-        description: Its offering's page lists it; left empty, the index lists it under More work. A new offering needs adding here too.
+        description: One or several; each offering's page lists it, and its project-to-project round follows the first. Left empty, the index lists it under More work. A new offering needs adding here too.
         options:
+          multiple: true
           values:
+            - name: immersive-architecture
+              label: Immersive Architecture
+            - name: live-and-brand-experiences
+              label: Live & Brand Experiences
+            - name: museums-and-exhibitions
+              label: Museums & Exhibitions
             - name: screens
               label: Screens
-            - name: buildings
-              label: Buildings
-            - name: spaces
-              label: Spaces
       - name: caption
         label: Caption
         type: string

@@ -2,7 +2,7 @@
 title: Heroes
 date: 2022-12-03
 smash: true
-category: buildings
+category: immersive-architecture
 caption: "Great Synagogue, Stockholm"
 color: '#727171'
 tags:

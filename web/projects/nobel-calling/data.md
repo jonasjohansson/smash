@@ -2,7 +2,7 @@
 title: "Nobel Calling"
 date: 2021-10-04
 smash: true
-category: spaces
+category: museums-and-exhibitions
 caption: "Nobel Prize Museum, Stockholm"
 tags: []
 credits:

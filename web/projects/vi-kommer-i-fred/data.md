@@ -2,7 +2,7 @@
 title: Vi kommer i fred
 date: 2025-11-05
 smash: true
-category: screens
+category: [screens, live-and-brand-experiences]
 caption: "Kungsträdgården, Stockholm"
 tags:
   - mixed reality

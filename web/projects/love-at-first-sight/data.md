@@ -2,7 +2,7 @@
 title: "Love at First Sight"
 date: 2024-12-07
 smash: true
-category: buildings
+category: immersive-architecture
 caption: "Royal Academy of Fine Arts, Stockholm"
 tags: []
 credits:

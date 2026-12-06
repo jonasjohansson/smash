@@ -2,7 +2,7 @@
 title: "Ericsson"
 date: 2024-02-26
 smash: true
-category: spaces
+category: live-and-brand-experiences
 caption: "Mobile World Congress, Barcelona"
 tags: []
 credits:

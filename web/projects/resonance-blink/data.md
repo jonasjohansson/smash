@@ -2,7 +2,7 @@
 title: "Resonance, BLINK"
 date: 2026-10-08
 smash: true
-category: buildings
+category: immersive-architecture
 caption: "YWCA building, Cincinnati"
 tags: []
 credits:

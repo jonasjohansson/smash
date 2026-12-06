@@ -2,7 +2,7 @@
 title: "SJD Hospital"
 date: 2022-06-15
 smash: true
-category: spaces
+category: museums-and-exhibitions
 caption: "Pediatric Cancer Center, Barcelona"
 tags: []
 credits:

@@ -2,7 +2,7 @@
 title: Elemental
 date: 2026-09-12
 smash: true
-category: spaces
+category: live-and-brand-experiences
 caption: "LUMA Projection Arts Festival, Binghamton"
 tags: []
 credits:

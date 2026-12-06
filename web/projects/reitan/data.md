@@ -2,7 +2,7 @@
 title: Reitan
 date: 2026-09-11
 smash: true
-category: spaces
+category: live-and-brand-experiences
 caption: "Artipelag, Värmdö"
 tags: []
 credits:

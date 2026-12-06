@@ -2,7 +2,7 @@
 title: Forest
 date: 2026-05-28
 smash: true
-category: spaces
+category: [live-and-brand-experiences, museums-and-exhibitions]
 caption: "Artipelag"
 tags: []
 credits:
