@@ -24,7 +24,7 @@
 
 export const UNITS = { w: 552, h: 472 };
 
-// Another mark in this one's place (logos.js, ?logo=): letter outlines
+// Another mark in this one's place (?logo= drew Slant's here until 2026-12-06): letter outlines
 // { w, h, d, gaps, stems } in their own units, filled where the block was.
 // Given as a function of the block's aspect, it is drawn again to fill it, as
 // the slotted block stretches; as an outline, it is scaled alike both ways and

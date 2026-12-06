@@ -29,7 +29,7 @@
 // the build's stamp (base.njk), and so do theirs.
 const build = new URL(import.meta.url).search;
 const [
-  { DEFAULTS, UNITS, buildMark, markShape, paintMark, paintInfo, diveFocus, toDataUrl, useOutline },
+  { DEFAULTS, UNITS, buildMark, markShape, paintMark, paintInfo, diveFocus, toDataUrl },
   { GLASS_DEFAULTS, createGlass },
   { createFeed, typeface },
 ] = await Promise.all([import(`./mark.js${build}`), import(`./glass.js${build}`), import(`./feed.js${build}`)]);
@@ -230,33 +230,6 @@ function stored(key) {
 }
 paintGround(stored('smash-mark'));
 
-// The logo (logos.js): the site's own mark, or one of the newer ones from
-// the identity page (identity.smash.studio), picked with ?logo=<key> and kept for the pages after, as the
-// palette is (?logo=original goes back); the H panel lists them too. A newer
-// one is drawn as letter outlines in the mark's place, and its wordmark goes
-// in the header and the landed logo.
-const logoKey = (() => {
-  const s = stored('smash-mark'), name = new URLSearchParams(location.search).get('logo');
-  if (name) {
-    if (name === 'original') delete s.logo; else s.logo = name;
-    try { localStorage.setItem('smash-mark', JSON.stringify(s)); } catch {}
-  }
-  return s.logo || 'original';
-})();
-const logos = logoKey === 'original' ? null : await import(`./logos.js${build}`).catch((e) => { console.error('[logo]', e); return null; });
-if (logos) {
-  useOutline((aspect) => logos.outlineFor(logoKey, aspect));
-  const word = logos.wordmarkSVG(logoKey);
-  if (word) document.querySelectorAll('.logo, .landed-logo').forEach((a) => { a.querySelector('svg')?.remove(); a.insertAdjacentHTML('afterbegin', word); a.classList.add('is-newer'); });
-}
-// The Logo folder: picking one reloads the page with it.
-async function addLogo(pane) {
-  const { LOGOS } = logos ?? await import(`./logos.js${build}`);
-  const f = pane.addFolder({ title: 'Logo' });
-  f.addBinding({ logo: logoKey }, 'logo', { label: 'logo', options: Object.fromEntries(LOGOS.map(([k, name]) => [name, k])) })
-    .on('change', (e) => { const u = new URL(location.href); u.searchParams.set('logo', e.value); location.href = u.href; });
-}
-
 // The Palette folder, in both panels: a palette picked from the list sets the
 // three colours, and changing one of them makes them the viewer's own
 // ('custom'), which Keep adds to the list. `changed` paints and saves.
@@ -409,12 +382,12 @@ if (stage && framesEl) {
   //   2. open (all the way, from the first step: Jonas wants to see the
   //      stems thin as it zooms): the block grows to the screen's edges as
   //      its slots widen until they meet, and nothing of the ground is left.
-  // Not with a newer logo (?logo=) or the glass: those dive as before.
+  // Not with the glass: it dives as before.
   const PITCH = 52; // slot centre to slot centre, of the block's 552 units
   const REST = PITCH / 2; // the slots' width at rest: as wide as the stems
   const MET = PITCH + 2; // and when they meet
   const APERTURE_LENGTH = 1.5; // screens of scrolling
-  const aperture = () => dives && !glass && !logos && params.aperture;
+  const aperture = () => dives && !glass && params.aperture;
   let ap = null; // the mark's place at rest
   const probe = document.createElement('div');
   probe.style.cssText = 'position:absolute;visibility:hidden;height:0';
@@ -1131,7 +1104,6 @@ if (stage && framesEl) {
     }
 
     relist = addPalette(pane, params, () => { paintGround(params); save(); });
-    addLogo(pane);
     const grain = pane.addFolder({ title: 'Grain' });
     grain.addBinding(params, 'grain', { label: 'grain (mark)', min: 0, max: 0.3, step: 0.005 }).on('change', () => paintGround(params));
     grain.addBinding(params, 'grainGround', { label: 'grain (ground)', min: 0, max: 0.3, step: 0.005 }).on('change', () => paintGround(params));
@@ -1515,7 +1487,6 @@ if (!stage) {
       tester?.then((t) => t?.reset());
     });
     relist = addPalette(pane, params, () => { paintGround(params); save(); });
-    addLogo(pane);
     const grain = pane.addFolder({ title: 'Grain' });
     grain.addBinding(params, 'grain', { label: 'grain (mark)', min: 0, max: 0.3, step: 0.005 });
     grain.addBinding(params, 'grainGround', { label: 'grain (ground)', min: 0, max: 0.3, step: 0.005 });

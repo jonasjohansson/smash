@@ -181,10 +181,6 @@ body::after {
   pointer-events: none;
 }
 .landed-logo svg { display: block; width: 100%; height: auto; }
-/* A newer logo (?logo=, logos.js): its wordmark, as tall as the block mark's
-   stems read, as wide as it is. */
-.landed-logo.is-newer { width: auto; }
-.landed-logo.is-newer svg { width: auto; height: clamp(22px, 2.6vw, 40px); }
 /* Off for now (Jonas, 2026-12-06): the logo stays hidden, never shown with the studio; it still keeps its room,
    so the studio settles where it did. To bring it back: .landed-logo.is-visible { visibility: visible; pointer-events: auto; } */
 .landed-logo:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }

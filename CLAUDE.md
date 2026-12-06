@@ -11,7 +11,7 @@ papers, budgets, unreleased work or private notes in it.
 - `.pages.yml`: the same content, editable in Pages CMS. A new field needs adding there, or the CMS drops it.
 - The identity (the marks, the identity page, its files) is its own repo, `jonasjohansson/smash-identity` (cloned beside
   this one), at https://identity.smash.studio. It loads the mark's code, the lock, the fonts, the SMASH typeface and
-  the logo from this site, so those change here; `logos.js` (?logo=) loads Slant from there.
+  the logo from this site, so those change here. CM.SUPPLY's material is out of both (2026-12-06).
 
 Brand, as decided:
 

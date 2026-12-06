@@ -4,22 +4,24 @@ pagination:
   size: 1
   alias: m
 moved:
-  - ""
-  - "sequence/"
-  - "deck.html"
-permalink: "/identity/{{ m }}"
+  - { from: "identity/", to: "" }
+  - { from: "identity/sequence/", to: "sequence/" }
+  - { from: "identity/deck.html", to: "" }
+  - { from: "identity-cm/", to: "" }
+permalink: "/{{ m.from }}"
 eleventyExcludeFromCollections: true
 ---
-{# The identity moved to a repo of its own, at identity.smash.studio, on 2026-12-06 (Jonas): its old addresses go there. #}
+{# The identity moved to a repo of its own, at identity.smash.studio, on 2026-12-06 (Jonas): its old addresses go there
+   (the deck and CM.SUPPLY's wordmark, taken out the same day, to its start). #}
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <title>SMASH identity</title>
   <meta name="robots" content="noindex">
-  <meta http-equiv="refresh" content="0; url=https://identity.smash.studio/{{ m }}">
-  <link rel="canonical" href="https://identity.smash.studio/{{ m }}">
-  <script>location.replace('https://identity.smash.studio/{{ m }}' + location.search + location.hash);</script>
+  <meta http-equiv="refresh" content="0; url=https://identity.smash.studio/{{ m.to }}">
+  <link rel="canonical" href="https://identity.smash.studio/{{ m.to }}">
+  <script>location.replace('https://identity.smash.studio/{{ m.to }}' + location.search + location.hash);</script>
 </head>
 <body></body>
 </html>
