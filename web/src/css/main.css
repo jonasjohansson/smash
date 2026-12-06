@@ -298,7 +298,6 @@ body::after {
 .method-story { grid-column: 1 / span 7; font: 400 clamp(22px, 2.4vw, 38px) / 1.18 var(--serif); }
 .method-story p { margin: 0; }
 .method-story p + p { margin-top: 0.8em; }
-.method-shop { grid-column: 9 / span 4; display: flex; flex-direction: column; gap: clamp(14px, 1.4vw, 22px); }
 .method-steps { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(40px, 5vw, 80px) var(--gutter); margin: clamp(16px, 3vw, 56px) 0 0; padding: 0; list-style: none; }
 .method-step { display: flex; flex-direction: column; gap: clamp(14px, 1.4vw, 22px); }
 .method-name { margin: 0; font: 400 clamp(30px, 2.8vw, 48px) / 0.92 var(--display); text-transform: uppercase; }
@@ -308,7 +307,6 @@ body::after {
 @media (max-width: 1100px) {
   .method-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .method-story { grid-column: 1 / span 12; }
-  .method-shop { grid-column: 1 / span 8; }
 }
 @media (max-width: 720px) {
   .method-steps { grid-template-columns: minmax(0, 1fr); }

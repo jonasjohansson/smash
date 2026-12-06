@@ -54,9 +54,13 @@ const HOLD = 3000; // ms per image just before the dive lands
 const AT_REST = 1700; // ms a picture stays with the page still at the mark
 const FADE = 800; // ms a picture takes to fade in at rest; none once a cut is this quick or quicker:
 const CUT_FROM = 260;
+// Without auto: the dive cuts through every hero by the scroll, a picture a
+// stretch, the same ones back as it comes out; past this much of the dive,
+// the last one stays, to land on.
+const SCRUB_END = 0.85;
 
 const DIVE_DEFAULTS = {
-  auto: false, // the pictures change by themselves (the tempo below); off, one picture, still: a project's hero, picked at random as the page opens (landing.njk) (Jonas, 2026-12-06)
+  auto: false, // the pictures change by themselves (the tempo below); off, still at rest, a project's hero picked at random as the page opens (landing.njk), and the scroll cuts through the others as it dives in (scrub) (Jonas, 2026-12-06)
   film: false, // the reel (cut from the project films) behind the mark at all; off, the fast cut of every picture runs all the way
   videoFromStart: true, // with the film on: play it behind the mark from the start instead of the opening slideshow
   aperture: false, // on: the opening of /next/ in the dive's place (below), the mark on the grid, opened, not flown into
@@ -589,8 +593,28 @@ if (stage && framesEl) {
   let onScreen = ''; // and its project
   let sharpened = -1; // the frame last swapped for a bigger size
 
+  let wanted = 0; // without auto: the frame the dive is at (scrub)
+  const order = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, -1, -2, -3];
   const load = () => {
     if (videoAtStart()) return;
+    if (!params.auto) {
+      // The ones around it, mostly ahead; the rest let go (all decoded at
+      // once would hold a few hundred MB).
+      for (const [i, b] of decoded) if ((i < wanted - 5 || i > wanted + 14) && b !== current) { b.close(); decoded.delete(i); }
+      for (const k of order) {
+        if (pending.size >= PARALLEL) break;
+        const i = wanted + k;
+        if (i < 0 || i >= frames.length || decoded.has(i) || pending.has(i) || broken.has(i)) continue;
+        pending.add(i);
+        fetch(frames[i][size])
+          .then((r) => r.blob())
+          .then((blob) => createImageBitmap(blob))
+          .then((bitmap) => decoded.set(i, bitmap))
+          .catch(() => broken.add(i))
+          .finally(() => { pending.delete(i); load(); });
+      }
+      return;
+    }
     for (let k = 0; k < (params.auto ? AHEAD : 1) && pending.size < PARALLEL; k++) {
       const i = (next + k) % frames.length;
       if (decoded.has(i) || pending.has(i) || broken.has(i)) continue;
@@ -612,7 +636,7 @@ if (stage && framesEl) {
     if (current !== picture) {
       if (fading) fading.from?.close?.();
       fading = current && fadeFor > 0 && !glass ? { from: current, start: performance.now(), dur: fadeFor } : null;
-      if (!fading) current?.close?.();
+      if (!fading && ![...decoded.values()].includes(current)) current?.close?.(); // kept ones stay open
     }
     current = picture;
     shown = i;
@@ -799,7 +823,16 @@ if (stage && framesEl) {
     const landed = dives && params.land && target >= 1;
     const hold = landed ? 1 : dives && params.land ? view.e : 0;
     const every = Math.max(1, Math.round((base * Math.pow(Math.max(1, HOLD / base), hold)) / refresh));
-    if (!document.hidden && !params.paused && !landed && !under && !onReel && !videoAtStart() && (params.auto || shown < 0) && ++ticks >= every) {
+    if (!params.auto && !document.hidden && !under && !onReel && !videoAtStart()) {
+      // The dive's own picture: a hard cut when the scroll reaches the next.
+      const want = Math.min(frames.length - 1, Math.floor(Math.min(1, view.t / SCRUB_END) * frames.length));
+      if (want !== wanted) { wanted = want; load(); }
+      const bitmap = want !== shown && decoded.get(want);
+      if (bitmap) {
+        show(bitmap, want, frames[want].slug);
+        if (poster.isConnected) poster.remove();
+      }
+    } else if (params.auto && !document.hidden && !params.paused && !landed && !under && !onReel && !videoAtStart() && ++ticks >= every) {
       if (broken.has(next)) next = (next + 1) % frames.length;
       const bitmap = decoded.get(next);
       if (bitmap) {
