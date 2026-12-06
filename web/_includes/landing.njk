@@ -137,14 +137,15 @@ layout: base.njk
   </section>
   {# The team (team/team.json, its portraits in team/, main.css .team) was
      here until 2026-12-06: off the landing for now (Jonas). #}
-  {# Who SMASH has made work for, each logo once, with a link to the work
-     where it is on the site (_data/clients.json). #}
+  {# Who SMASH has made work for, each logo once, not linked (Jonas,
+     2026-12-06; `project` in src/clients/clients.json still lets the index's
+     search find a project by its client). #}
   <section class="row clients" aria-label="Clients">
     <ul class="clients-grid">
       {% for c in clients %}{% if c.logo %}
       <li>
         {% set logo %}<img src="{{ c.logo }}" alt="{{ c.name }}" width="{{ c.width }}" height="{{ c.height }}" style="--ratio: {{ (c.width / c.height) | round(3) }}">{% endset %}
-        {% if c.project %}<a class="client" href="/{{ c.project }}/">{{ logo | safe }}</a>{% else %}<span class="client">{{ logo | safe }}</span>{% endif %}
+        <span class="client">{{ logo | safe }}</span>
       </li>
       {% endif %}{% endfor %}
     </ul>
