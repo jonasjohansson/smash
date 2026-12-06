@@ -97,7 +97,7 @@ const DIVE_DEFAULTS = {
 // lavender, coral, lime or blue-gray, and a light concrete ground.
 const SOFT_BLACK = '#26272a';
 const BLUE_GRAY = '#b5bec6';
-const SMASH_COLOURS = { ground: '#1f1915', ink: '#f3efe8', accent: '#f7be04' };
+const SMASH_COLOURS = { ground: '#251a12', ink: '#f3efe8', accent: '#f7be04' };
 const PALETTES = {
   smash: { name: 'Brown · Yellow', ...SMASH_COLOURS },
   'gray-lavender': { name: 'Gray · Lavender', ground: SOFT_BLACK, ink: '#e6e8ea', accent: '#a68bfa' },

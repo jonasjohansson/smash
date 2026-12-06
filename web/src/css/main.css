@@ -20,13 +20,13 @@
      landing. The gray and lavender of October 2026, after CM.SUPPLY's round 4,
      are kept as ?palette=gray-lavender. */
   color-scheme: dark;
-  --black: #1f1915;
+  --black: #251a12; /* a richer brown than the greyish #1f1915 (Jonas, 2026-12-06) */
   --bg: var(--black);
   --ink: #f3efe8;
   --muted: rgb(243 239 232 / 0.55);
   --line: rgb(243 239 232 / 0.14);
   --ground: var(--black); /* the projects' ground */
-  --tile: #2c241e; /* a picture's place while it loads */
+  --tile: #31231a; /* a picture's place while it loads */
   --accent: #ece5d8; /* a soft warm white, tried in place of SMASH yellow (#f7be04) */
   --on-accent: #111; /* type on the accent */
   --hero-pad: var(--margin); /* round a hero, as round the mark on the landing */
@@ -507,7 +507,7 @@ html::-webkit-scrollbar { display: none; }
 /* Tinted a little with the colour of the project being read (its data.md's,
    or its cover's), which main.js sets as --tint while the feed scrolls; the
    change comes slowly, so it is felt more than seen. */
-.project-page { --bg: color-mix(in oklab, #141010 94%, var(--tint, #141010)); } /* darker than the landing's brown, and only a breath of the tint, so the title's picture stands out */
+.project-page { --bg: color-mix(in oklab, #1a110b 94%, var(--tint, #1a110b)); } /* darker than the landing's brown, and only a breath of the tint, so the title's picture stands out */
 .project-page, .project-page .project { transition: background-color 1.6s var(--ease); }
 
 /* Every project on the same ground, a line between each (they follow one
