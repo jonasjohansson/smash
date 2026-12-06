@@ -17,16 +17,26 @@ const WIDTHS = {
   'JAGAD at its widest': 1.345, // width 175 (and height 720: the letters 1.07 em tall)
 };
 
-/** The wordmark, and SMASH typed in the face at its defaults, as tall: one drawing, two ways. */
+/**
+ * The wordmark, SMASH typed in the face, and the two over each other, as tall: one drawing, three ways. The
+ * typed SMASH follows the tester's sliders and switches; at the mark's settings it lies exactly on the
+ * wordmark's outline (its first stem moved back by the S's left side, 15 of 1000), and off them it is the
+ * mark varied by the typeface's own axes.
+ */
 function typed() {
   const d = original.wordmark().match(/ d="([^"]+)"/)[1];
   const size = 472 / METRICS.smash.cap; // letters as tall as the block
   const x = 552 + 104; // two pitches on
-  const w = x + WIDTHS['SMASH at its defaults'] * size;
-  return `<svg class="tf-typed" viewBox="-104 -104 ${f(w + 208)} ${472 + 208}" aria-label="The wordmark, and SMASH typed in the face">`
+  const over = 2 * x; // and two more
+  const w = over + 552;
+  const side = (15 / 1000) * size; // the S's left side
+  const text = (at, cls = '') => `<text class="tf-live ${cls}" x="${f(at - side)}" y="472" font-family="SMASH" font-size="${f(size)}" fill="currentColor">SMASH</text>`;
+  return `<svg class="tf-typed" viewBox="-104 -104 ${f(w + 208)} ${472 + 208}" aria-label="The wordmark, SMASH typed in the face, and the two over each other">`
     + `<path d="${d}" fill="currentColor" fill-rule="evenodd"/>`
-    + `<text x="${x}" y="472" font-family="SMASH" font-size="${f(size)}" style="font-variation-settings:${settings(SMASH_DEFAULTS)}" fill="currentColor">SMASH</text>`
-    + `<text class="tf-svg-label" x="0" y="532">The wordmark</text><text class="tf-svg-label" x="${x}" y="532">SMASH, typed in the face at its defaults</text></svg>`;
+    + text(x)
+    + text(over, 'tf-under')
+    + `<path class="tf-outline" transform="translate(${over} 0)" d="${d}" fill="none" fill-rule="evenodd"/>`
+    + `<text class="tf-svg-label" x="0" y="532">The wordmark</text><text class="tf-svg-label" x="${x}" y="532">SMASH, typed in the face</text><text class="tf-svg-label" x="${over}" y="532">Over each other</text></svg>`;
 }
 
 /** A word as wide as the measure (860 of 1000) at the given axes; its letters as tall as the height axis makes them. */
@@ -42,9 +52,11 @@ const AXES_HTML = `<div class="ty-art ty-axes">${AXES.map(([name, tag, vals]) =>
       </div>`;
 
 const STYLE = `
-#typeface { --wght: 500; --wdth: 100; --CRSB: 50; --ROND: 100; --HGHT: 471; }
+#typeface { --wght: 500; --wdth: 100; --CRSB: 50; --ROND: 100; --HGHT: 471; --ss01: 0; --calt: 1; }
 #typeface .tf-tester { display: grid; gap: calc(var(--gap) * 2); margin-bottom: calc(var(--gap) * 3); }
-#typeface .tf-axes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) auto; gap: 14px 28px; align-items: end; }
+#typeface .tf-axes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) auto auto auto; gap: 14px 28px; align-items: end; }
+#typeface .tf-switch { display: flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); white-space: nowrap; cursor: pointer; }
+#typeface .tf-switch input { margin: 0; accent-color: #fff; }
 @media (max-width: 760px) { #typeface .tf-axes { grid-template-columns: 1fr 1fr; } }
 #typeface .tf-axis { display: grid; grid-template-columns: 1fr auto; gap: 8px 10px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
 #typeface .tf-axis input { grid-column: 1 / -1; width: 100%; margin: 0; accent-color: #fff; }
@@ -55,7 +67,12 @@ const STYLE = `
   margin: 0; outline: none; overflow-wrap: anywhere; font-family: "SMASH"; font-size: clamp(64px, 12vw, 200px);
   line-height: calc(var(--HGHT) * 0.7em / 471 + 0.18em); /* as tall as the height axis makes the letters */
   font-variation-settings: "wght" var(--wght), "wdth" var(--wdth), "CRSB" var(--CRSB), "ROND" var(--ROND), "HGHT" var(--HGHT);
+  font-feature-settings: "ss01" var(--ss01), "calt" var(--calt);
 }
+/* SMASH typed under the wordmark: the tester's axes and switches; dimmed where it lies under the outline. */
+#typeface .tf-live { font-variation-settings: "wght" var(--wght), "wdth" var(--wdth), "CRSB" var(--CRSB), "ROND" var(--ROND), "HGHT" var(--HGHT); font-feature-settings: "ss01" var(--ss01), "calt" var(--calt); }
+#typeface .tf-under { opacity: 0.5; }
+#typeface .tf-outline { stroke: currentColor; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
 #typeface .tf-alts { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 48px; color: var(--dim); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
 #typeface .tf-alts span { display: block; margin-top: 8px; color: var(--text); font-family: "SMASH"; font-size: clamp(40px, 5vw, 80px); line-height: 1; letter-spacing: 0.1em; font-variation-settings: "wght" 500; }
 #typeface .tf-alts .ss01 { font-feature-settings: "ss01"; }
@@ -76,6 +93,8 @@ export const HTML = `
     <div class="tf-tester">
       <div class="tf-axes">
         ${AXES.map(([name, tag, vals]) => `<label class="tf-axis"><span>${name}</span><output>${SMASH_DEFAULTS[tag]}</output><input type="range" data-axis="${tag}" min="${vals[0]}" max="${vals.at(-1)}" step="1" value="${SMASH_DEFAULTS[tag]}"></label>`).join('')}
+        <label class="tf-switch"><input type="checkbox" data-feature="ss01">Alternates</label>
+        <label class="tf-switch"><input type="checkbox" data-feature="calt" checked>Joins</label>
         <button type="button" class="tf-reset">The mark's</button>
       </div>
       <p class="tf-sample" contenteditable="true" spellcheck="false" aria-label="Type to try the typeface">Immersive experience studio</p>
@@ -118,8 +137,14 @@ export function mount(section) {
     section.style.setProperty(`--${input.dataset.axis}`, input.value);
     input.previousElementSibling.value = input.value;
   };
-  const onInput = (e) => { if (e.target.dataset?.axis) set(e.target); };
-  const reset = () => { for (const input of inputs) { input.value = input.defaultValue; set(input); } };
+  // The switches: the stylistic set and the joins, on or off.
+  const switches = [...section.querySelectorAll('[data-feature]')];
+  const feature = (box) => section.style.setProperty(`--${box.dataset.feature}`, box.checked ? 1 : 0);
+  const onInput = (e) => { if (e.target.dataset?.axis) set(e.target); else if (e.target.dataset?.feature) feature(e.target); };
+  const reset = () => {
+    for (const input of inputs) { input.value = input.defaultValue; set(input); }
+    for (const box of switches) { box.checked = box.defaultChecked; feature(box); }
+  };
   section.addEventListener('input', onInput);
   section.querySelector('.tf-reset').addEventListener('click', reset);
   const draw = () => {

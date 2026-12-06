@@ -311,13 +311,15 @@ function live(d, section) {
 const EXTRAS = [
   { id: 'modular', name: 'The modular mark', load: async () => { const m = await import('./modular.js'); return { html: m.HTML, mount: m.mount }; } },
   { id: 'lab', name: 'The live mark', load: async () => { const m = await import('./lab.js'); return { html: m.LAB_HTML, mount: m.mountLab }; } },
+  // SMASH's own typeface, a section of its own (Jonas, 2026-10-01), open beside the marks it makes and is made from,
+  // every axis and feature on its sliders (Jonas, 2026-12-06: "the typeface should pretty much be able to create the
+  // logo and vice versa").
+  { id: 'typeface', name: 'The SMASH typeface', load: async () => { const m = await import('./typeface.js'); return { html: m.HTML, mount: m.mount }; } },
   // At the end of the page, after every chapter (Jonas, 2026-09-29).
   { id: 'sequence', name: 'Sequence', last: true, load: async () => { const m = await import('./sequence/section.js'); return { html: m.HTML, mount: m.mount }; } },
   // The type chosen, Druk (Anton until 2026-10-03), Neue Montreal and Season Mix, at work with the marks (Jonas, 2026-09-30).
-  // It and the typeface folded to a line each, loaded when opened (Jonas, 2026-10-14).
+  // Folded to a line, loaded when opened (Jonas, 2026-10-14).
   { id: 'type', name: 'Typography', last: true, folded: true, load: async () => { const m = await import('./type.js'); return { html: m.HTML, mount: m.mount }; } },
-  // SMASH's own typeface, for very special occasions: a section of its own (Jonas, 2026-10-01).
-  { id: 'typeface', name: 'The SMASH typeface', last: true, folded: true, load: async () => { const m = await import('./typeface.js'); return { html: m.HTML, mount: m.mount }; } },
   // The palette at the very bottom, after the sequence (Jonas, 2026-09-30).
   { id: 'colour', name: 'Colour', last: true, load: async () => { const m = await import('./colour.js'); return { html: m.HTML, mount: m.mount }; } },
   // The kit, after the colour (Jonas, 2026-10-14): business cards and email signatures, at their real size.
