@@ -54,9 +54,11 @@ const HOLD = 3000; // ms per image just before the dive lands
 const AT_REST = 1700; // ms a picture stays with the page still at the mark
 const FADE = 800; // ms a picture takes to fade in at rest; none once a cut is this quick or quicker:
 const CUT_FROM = 260;
-// Without auto: the dive cuts through every hero by the scroll, a picture a
-// stretch, the same ones back as it comes out; past this much of the dive,
-// the last one stays, to land on.
+// Without auto: the dive cuts through the heroes by the scroll, a picture
+// every SCRUB_PX of it (60 was too quick: Jonas, 2026-12-06), the same ones
+// back as it comes out; past SCRUB_END of the dive, the last one stays, to
+// land on.
+const SCRUB_PX = 140;
 const SCRUB_END = 0.85;
 
 const DIVE_DEFAULTS = {
@@ -494,6 +496,7 @@ if (stage && framesEl) {
   // Where the dive is through: `overlap` screens past the end of the track,
   // so the page below has begun to scroll up while the mark is still passing.
   const diveEnd = () => trackEl.offsetHeight - innerHeight + params.overlap * innerHeight;
+  let diveLength = 0; // px, as track() last measured it
 
   function track() {
     if (!trackEl) return;
@@ -507,6 +510,7 @@ if (stage && framesEl) {
     const tail = scrollY + innerHeight > at;
     const max = trackEl.offsetHeight - innerHeight;
     const end = diveEnd();
+    diveLength = end;
     // At fractional zoom innerHeight is rounded, and the real end can fall a
     // pixel short: the last pixel counts as the end.
     target = tail || end <= 0 ? 0 : scrollY >= end - 1 ? 1 : Math.max(0, scrollY / end);
@@ -825,7 +829,7 @@ if (stage && framesEl) {
     const every = Math.max(1, Math.round((base * Math.pow(Math.max(1, HOLD / base), hold)) / refresh));
     if (!params.auto && !document.hidden && !under && !onReel && !videoAtStart()) {
       // The dive's own picture: a hard cut when the scroll reaches the next.
-      const want = Math.min(frames.length - 1, Math.floor(Math.min(1, view.t / SCRUB_END) * frames.length));
+      const want = Math.min(frames.length - 1, Math.floor((Math.min(view.t, SCRUB_END) * diveLength) / SCRUB_PX));
       if (want !== wanted) { wanted = want; load(); }
       const bitmap = want !== shown && decoded.get(want);
       if (bitmap) {
