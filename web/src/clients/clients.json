@@ -29,7 +29,8 @@
   {
     "name": "Klarna",
     "logo": "/clients/klarna.svg",
-    "project": "klarna-bubbles"
+    "project": "klarna-bubbles",
+    "hidden": true
   },
   {
     "name": "Ericsson",

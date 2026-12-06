@@ -47,10 +47,11 @@ function heroSrc(p) {
   return hero?.type === 'video' ? (hero.poster ?? p.cover?.src) : (hero?.src ?? p.cover?.src);
 }
 
-// For now the unlisted projects are in the index and their offerings' pages
-// too, so the confidential ones can be seen (Jonas, 2026-12-06); still kept
-// off the landing and out of the search engines. False hides them again.
-const LIST_UNLISTED = true;
+// True puts the unlisted projects in the index and their offerings' pages
+// too (still off the landing and out of the search engines). False since
+// 2026-12-06: Unlisted (in Pages CMS) hides a project everywhere, LEGO and
+// Klarna Bubbles for now.
+const LIST_UNLISTED = false;
 const listedHere = (p) => !p.unlisted || LIST_UNLISTED;
 
 /** Words to find a project by in the index (main.js): lower case, no accents. */
