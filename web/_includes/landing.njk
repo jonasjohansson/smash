@@ -110,24 +110,8 @@ layout: base.njk
       </li>
     </ol>
   </section>
-  {# The people in the studio (team/team.json), under their heading: a
-     portrait each with their email under it. #}
-  <section class="row grid team" aria-labelledby="team-head">
-    <h2 class="team-head" id="team-head">Team</h2>
-    <ul class="team-list">
-      {# The whole card writes to them. #}
-      {# The studio writes to; the extended team leads to their own sites. #}
-      {% for p in team %}
-      <li><a class="person" {% if p.email %}href="mailto:{{ p.email }}"{% else %}href="{{ p.site }}" target="_blank" rel="noopener"{% endif %}>
-        <span class="person-picture">
-          {% if p.picture %}{{ p.picture | safe }}{% else %}<span class="person-initials" role="img" aria-label="{{ p.name }}">{{ p.initials }}</span>{% endif %}
-        </span>
-        {% if p.email %}{% set at = p.email.split('@') %}<span class="person-mail">{{ at[0] }}<wbr>@{{ at[1] }}</span>
-        {% else %}<span class="person-mail">{{ p.site | replace('https://', '') }}</span>{% endif %}
-      </a></li>
-      {% endfor %}
-    </ul>
-  </section>
+  {# The team (team/team.json, its portraits in team/, main.css .team) was
+     here until 2026-12-06: off the landing for now (Jonas). #}
   {# Who SMASH has made work for, each logo once, with a link to the work
      where it is on the site (_data/clients.json). #}
   <section class="row clients" aria-label="Clients">
