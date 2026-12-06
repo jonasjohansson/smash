@@ -31,7 +31,6 @@ eleventyComputed:
 {# What the offering is, under its name (back on 2026-12-06). #}
 <div class="grid project-lead">
   <div class="lead">
-    {% if c.label %}<p class="label">{{ c.label }}</p>{% endif %}{# its tagline (Jonas, 2026-12-06) #}
     <div class="lead-text">{{ c.intro | md | safe }}</div>
   </div>
 </div>
@@ -39,13 +38,12 @@ eleventyComputed:
 <section class="row category-projects" aria-label="Projects">
   <div class="grid category-tiles">
   {% for p in c.projects %}
-  {# Its name and where and when over the foot of its picture, as the
-     offerings' cards on the landing. Inline, not an include: async
+  {# Its name over the foot of its picture, as the offerings' cards on the
+     landing (no small line of place and year over it: Jonas, 2026-12-06). Inline, not an include: async
      shortcodes render nothing inside includes. #}
   <a class="tile" href="/{{ p.slug }}/">
     <span class="tile-media">{% image p.cover.src, p.cover.alt, "(max-width: 720px) 180vw, 55vw" %}{% if p.preview %}<video class="tile-video" src="{{ p.preview }}" muted loop playsinline preload="none" aria-hidden="true"></video>{% endif %}
       <span class="tile-text">
-        <span class="label">{% if p.caption %}{{ p.caption }}, {% endif %}{{ p.year }}</span>
         <span class="tile-title">{{ p.title }}</span>
       </span>
     </span>

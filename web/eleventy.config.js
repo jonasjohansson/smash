@@ -215,7 +215,9 @@ export default function (config) {
       const ar = Math.max(1, block.ar);
       return {
         ...c,
-        words: c.name.split(' '),
+        // Its words, one to a line in a title; an ampersand keeps to the word
+        // after it ("& Exhibitions", never "&" alone: Jonas, 2026-12-06).
+        words: c.name.replace(/ & /g, ' &\u00a0').split(' '),
         hero: { src: block.src, alt: block.alt ?? '' },
         picture: await image(block.src, block.alt ?? '', `(max-width: 720px) ${Math.ceil(125 * ar)}vw, ${Math.ceil(100 * ar)}vh`),
         projects: await Promise.all(projects.filter((p) => p.categories.includes(c.slug)).map(cardOf)),
