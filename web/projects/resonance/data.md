@@ -17,7 +17,9 @@ credits:
   - role: "3D"
     names: "Ash Reed"
   - role: "Technical design"
-    names: "Emile Pascoe, [Jonas Johansson](https://jonasjohansson.se), [Rose Hallgren](https://rosehallgren.se/)"
+    names: "Emile Pascoe"
+  - role: "Build"
+    names: "[Jonas Johansson](https://jonasjohansson.se), [Rose Hallgren](https://rosehallgren.se/)"
   - role: "Music"
     names: "[Joseph Wilkinson](https://www.josephwilkinson.com)"
 blocks:

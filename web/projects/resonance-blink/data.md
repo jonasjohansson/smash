@@ -16,8 +16,8 @@ credits:
     names: "Ash Reed"
   - role: "Technical design"
     names: "Emile Pascoe"
-  - role: "Technical direction"
-    names: "[Jonas Johansson](https://jonasjohansson.se)"
+  - role: "Build"
+    names: "[Jonas Johansson](https://jonasjohansson.se), [Rose Hallgren](https://rosehallgren.se/)"
 blocks:
   - type: image
     src: /projects/resonance-blink/facade.jpg

@@ -18,6 +18,8 @@ credits:
     names: "Ash Reed"
   - role: "Technical design"
     names: "Emile Pascoe"
+  - role: "Animation"
+    names: "Harry Clarke"
   - role: "Photography and film"
     names: "[Lights in Alingsås](https://www.lightsinalingsas.se/en/), SMASH"
 blocks:

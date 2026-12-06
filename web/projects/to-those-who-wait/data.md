@@ -17,7 +17,7 @@ credits:
   - role: "Music"
     names: "[Alexander Wallin](https://alexanderwallin.com/)"
   - role: "Photography and film"
-    names: "[Martynas Justinevicius (Glidephotos)](https://glidephotos.com/), Ash Reed and others"
+    names: "[Glidephotos](https://glidephotos.com/), Ash Reed and others"
 blocks:
   - type: image
     src: /projects/to-those-who-wait/facade.jpg
