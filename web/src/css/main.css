@@ -268,11 +268,10 @@ body::after {
 .pillar-text { position: absolute; z-index: 1; inset: auto 0 0; padding: clamp(14px, 1.3vw, 24px); }
 .pillar-name { font: 400 clamp(32px, 3.4vw, 60px) / 0.92 var(--display); text-transform: uppercase; color: var(--accent); }
 .pillar-name span { display: block; }
-/* Cut (landing.njk): the whole picture, and the name in the ground's colour
-   over it, as if cut through the card to the page behind (Jonas,
-   2026-12-06); no shade under it. */
+/* The whole picture, no shade under the name (landing.njk, is-cut), the
+   name in the light accent over it (Jonas, 2026-12-06). */
 .pillars.is-cut .pillar::after { display: none; }
-.pillars.is-cut .pillar-name { color: var(--ground); }
+.pillars.is-cut .pillar-name { color: var(--accent); } /* light again: dark names vanished on dark pictures (Jonas, 2026-12-06) */
 @media (hover: hover) {
   .pillar:hover { flex-grow: 1.45; }
 }
