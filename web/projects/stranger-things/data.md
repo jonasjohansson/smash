@@ -14,6 +14,8 @@ credits:
     names: "Ash Reed"
   - role: "Producer"
     names: "Veronica Reed"
+  - role: "3D and animation"
+    names: "Ash Reed"
 blocks:
   - type: image
     src: /projects/stranger-things/sveavagen.jpg
@@ -67,4 +69,13 @@ blocks:
   - type: image
     src: /projects/stranger-things/camera.jpg
     alt: "A man in a woollen hat films with a phone on a handheld stabiliser, people passing behind him."
+  - type: image
+    src: /projects/stranger-things/shadow.jpg
+    alt: "A creature's shadow and the Netflix N on the end wall of a tower, the moon above and lit office blocks beside it."
+  - type: image
+    src: /projects/stranger-things/passer-by.jpg
+    alt: "A hooded passer-by under the street lamps, with blue and red vines of light on the towers above."
+  - type: image
+    src: /projects/stranger-things/looking-up.jpg
+    alt: "Someone in a hood looks up at the tower marked 4, its end wall covered in vines and the Netflix N, behind bare branches."
 ---

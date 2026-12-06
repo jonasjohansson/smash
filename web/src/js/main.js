@@ -1222,17 +1222,17 @@ if (sheet) {
   };
   // Finding a project (index.njk): every word typed must be in a card's
   // words (name, place, client, year, credits, introduction), and its year
-  // the one picked, if one is; offerings left empty go, and a line says so
-  // when nothing matches.
+  // one of those picked, if any are (several at once: Jonas, 2026-12-06);
+  // offerings left empty go, and a line says so when nothing matches.
   const plain = (s) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
-  let year = '';
+  const years = new Set();
   const filter = () => {
     const words = plain(search?.value ?? '').split(/\s+/).filter(Boolean);
     let any = false;
     for (const group of sheet.querySelectorAll('.index-group')) {
       let shown = 0;
       for (const card of group.querySelectorAll('.index-card')) {
-        const ok = (!year || card.dataset.year === year) && words.every((w) => card.dataset.search.includes(w));
+        const ok = (!years.size || years.has(card.dataset.year)) && words.every((w) => card.dataset.search.includes(w));
         card.hidden = !ok;
         if (ok) shown++;
       }
@@ -1242,11 +1242,15 @@ if (sheet) {
     sheet.querySelector('.index-none').hidden = any;
   };
   search?.addEventListener('input', filter);
+  // The years' dropdown closes on a click anywhere else.
+  const when = sheet.querySelector('.index-when');
+  sheet.addEventListener('click', (e) => { if (when?.open && !when.contains(e.target)) when.open = false; });
   sheet.querySelector('.index-years')?.addEventListener('click', (e) => {
     const b = e.target.closest('.index-year');
     if (!b) return;
-    year = year === b.dataset.year ? '' : b.dataset.year;
-    for (const y of sheet.querySelectorAll('.index-year')) y.setAttribute('aria-pressed', String(y.dataset.year === year));
+    if (!years.delete(b.dataset.year)) years.add(b.dataset.year);
+    b.setAttribute('aria-pressed', String(years.has(b.dataset.year)));
+    when.querySelector('summary').textContent = years.size ? [...years].sort((x, y) => y - x).join(', ') : 'All years';
     filter();
   });
   const close = () => { if (sheet.open) sheet.close(); };

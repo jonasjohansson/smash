@@ -647,9 +647,16 @@ main > .project ~ .project .has-hero .project-title { padding-top: calc(var(--ro
 .index-search::placeholder { color: var(--muted); }
 .index-search:focus { border-bottom-color: var(--accent); }
 .index-search::-webkit-search-cancel-button { -webkit-appearance: none; }
-.index-years { display: flex; flex-wrap: wrap; gap: 8px; }
+.index-when { position: relative; }
+.index-when-label { display: inline-flex; align-items: center; gap: 0.5em; padding: 0.4em 0.85em 0.32em; border: 1.5px solid color-mix(in oklab, var(--accent) 45%, transparent); border-radius: 999px; color: var(--accent); font: 400 clamp(15px, 1.1vw, 18px) / 1 var(--font); cursor: pointer; list-style: none; -webkit-user-select: none; user-select: none; }
+.index-when-label::-webkit-details-marker { display: none; }
+.index-when-label::after { content: ""; width: 0.45em; height: 0.45em; margin-top: -0.25em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); transition: transform 0.2s; }
+.index-when[open] .index-when-label::after { margin-top: 0.15em; transform: rotate(-135deg); }
+.index-when-label:focus { outline: none; }
+.index-years { position: absolute; z-index: 4; top: calc(100% + 8px); left: 0; display: grid; grid-template-columns: repeat(2, max-content); gap: 8px; padding: 12px; border-radius: var(--radius); background: var(--ground); box-shadow: 0 12px 32px rgb(0 0 0 / 0.45); }
 .index-year { padding: 0.4em 0.75em 0.32em; border: 1.5px solid color-mix(in oklab, var(--accent) 45%, transparent); border-radius: 999px; background: none; color: var(--accent); font: 400 clamp(15px, 1.1vw, 18px) / 1 var(--font); cursor: pointer; }
 .index-year:hover { border-color: var(--accent); }
+.index-year:focus { outline: none; } /* no blue ring: pressed shows in its fill */
 .index-year[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--ground); }
 .index-filter .index-close { margin-left: auto; }
 .index-none { margin: var(--gutter) 0; font: 400 clamp(20px, 1.8vw, 28px) / 1.2 var(--serif); color: var(--muted); }

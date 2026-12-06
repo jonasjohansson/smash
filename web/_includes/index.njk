@@ -18,9 +18,13 @@
      the cards scroll; the × beside them (main.js filters). #}
   <div class="index-filter">
     <input class="index-search" type="search" placeholder="Search by name, client, place or year" aria-label="Search the work" autocomplete="off" spellcheck="false">
-    <div class="index-years" role="group" aria-label="Years">
-      {% for y in years %}<button class="index-year" type="button" data-year="{{ y }}" aria-pressed="false">{{ y }}</button>{% endfor %}
-    </div>
+    {# The years in a dropdown, several at once (main.js). #}
+    <details class="index-when">
+      <summary class="index-when-label">All years</summary>
+      <div class="index-years" role="group" aria-label="Years">
+        {% for y in years %}<button class="index-year" type="button" data-year="{{ y }}" aria-pressed="false">{{ y }}</button>{% endfor %}
+      </div>
+    </details>
     <button class="index-close" type="button" data-index-close aria-label="Close">×</button>
   </div>
   <p class="index-none" hidden>Nothing matches. Try a client, a place or a year.</p>
