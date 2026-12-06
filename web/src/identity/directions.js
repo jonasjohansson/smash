@@ -11,6 +11,8 @@
 export const SLUGS = ['original', 'slant', 'settled'];
 // Hidden (Jonas, 2026-10-14): off the page and its bar, still there alone at ?d=<slug>.
 export const HIDDEN = ['settled'];
+// Folded to a line, drawn only when opened (Jonas, 2026-12-06, the original mark decided): still whole alone at ?d=<slug>.
+export const FOLDED = ['slant'];
 
 export async function loadDirections(only) {
   const slugs = only ? SLUGS.filter((s) => s === only) : SLUGS.filter((s) => !HIDDEN.includes(s));

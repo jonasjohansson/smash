@@ -100,7 +100,11 @@ also draws the favicons, on whole pixels). The stills, the motion and its MP4, a
   that copies as HTML; its S M is `kit/smash-sm.png`, linked from the live site (mail drops SVG).
   `python3 web/scripts/identity-kit.py [treatment ...]` prints the cards as vector PDFs, front and back, 91 × 61 mm
   (3 mm of bleed), into `identity/kit/`.
-- `slant-best.js` (its own section at the bottom of the page; Jonas, 2026-10-14: "like a best-of"): Slant's best presets side by
+- `directions/slant.js` (the chapter after the typeface; 2026-10-11, after CM.SUPPLY's round 4): the original with its
+  curves cut, every measure a control, its presets round by round. Folded to a line since 2026-12-06, the original mark
+  being decided (Jonas): its chapter is drawn the first time it is opened (`FOLDED` in `directions.js`), whole alone at
+  `?d=slant`.
+- `slant-best.js` (its own section at the bottom of the page, folded with Slant since 2026-12-06; Jonas, 2026-10-14: "like a best-of"): Slant's best presets side by
   side, each its wordmark and Down, drawn by the chapter from its defaults (`drawWith`, so the chapter's own controls
   stay as they are), every one with its S level (`LEVEL`: whole, no blade; Jonas did not like the S split along a
   diagonal), each card only its name (the chapter opens a preset level with `?s=level`). One colour switch for them all, from the palette: Ink,

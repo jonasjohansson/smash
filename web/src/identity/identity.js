@@ -2,7 +2,7 @@
 // ?d=<slug> shows one chapter; ?t=0.5 seeks every motion there and pauses it.
 
 import { IMAGES } from './lib.js';
-import { loadDirections, attempt, errorHTML, loadFonts, settle } from './directions.js';
+import { loadDirections, attempt, errorHTML, loadFonts, settle, FOLDED } from './directions.js';
 import { SIZES_HINT } from './video.js';
 import { withGrid } from './grid.js';
 
@@ -328,8 +328,9 @@ const EXTRAS = [
   { id: 'mapping', name: 'Mapping', last: true, folded: true, load: async () => { const m = await import('./mapping.js'); return { html: m.HTML, mount: m.mount }; } },
   // Hidden since 2026-10-14 (Jonas): off the page and its bar, still there alone at ?d=sculpture.
   { id: 'sculpture', name: 'Sculpture', last: true, hidden: true, load: async () => { const m = await import('./sculpture.js'); return { html: m.HTML, mount: m.mount }; } },
-  // Slant's best presets, in the palette's colours: a section of its own at the bottom of the page (Jonas, 2026-10-14).
-  { id: 'slant-best', name: 'Slant, best of', last: true, load: async () => { const m = await import('./slant-best.js'); return { html: m.HTML, mount: m.mount }; } },
+  // Slant's best presets, in the palette's colours: a section of its own at the bottom of the page (Jonas, 2026-10-14);
+  // folded with Slant since the original mark was decided (Jonas, 2026-12-06).
+  { id: 'slant-best', name: 'Slant, best of', last: true, folded: true, load: async () => { const m = await import('./slant-best.js'); return { html: m.HTML, mount: m.mount }; } },
 ];
 const extras = {};
 async function addExtra(page, x) {
@@ -415,10 +416,18 @@ async function main() {
   const lives = [];
   const bySlug = {};
   for (const d of directions) {
-    const section = chapter(d);
-    page.appendChild(section);
-    lives.push(bySlug[d.slug] = d.live = live(d, section));
-    knobs(d, section);
+    const add = (into) => {
+      const section = chapter(d);
+      into.appendChild(section);
+      lives.push(bySlug[d.slug] = d.live = live(d, section));
+      knobs(d, section);
+    };
+    if (FOLDED.includes(d.slug) && !ONLY) {
+      // A line, its chapter drawn the first time it is opened (FOLDED, directions.js).
+      const fold = h(`<details class="fold" id="fold-${d.slug}"><summary class="fold-head"><span class="fold-name">${esc(d.info.name)}</span><span class="fold-state"></span></summary></details>`);
+      page.appendChild(fold);
+      fold.addEventListener('toggle', () => { if (fold.open && !bySlug[d.slug]) add(fold); });
+    } else add(page);
     if (d.slug === 'original' && !ONLY) for (const x of EXTRAS.filter((x) => !x.last)) await addExtra(page, x);
   }
   if (!ONLY) for (const x of EXTRAS.filter((x) => x.last && !x.hidden)) await (x.folded ? addFolded(page, x) : addExtra(page, x));

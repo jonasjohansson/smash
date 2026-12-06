@@ -244,3 +244,5 @@ h1, h2 { font-weight: 400; margin: 0; }
 .fold-head:hover .fold-state::after { color: var(--text); }
 .fold > .lab { padding-top: 0; }
 .fold > .lab > .ch-head { display: none; }
+.fold > .chapter { padding-top: 0; }
+.fold > .chapter > .ch-head { display: none; }

@@ -114,7 +114,7 @@ export const HTML = `
       ${fig(sheet({
         name: 'SMASH', face: 'smash', word: 'Resonance', cols: 7,
         measure: { lines: ['cap', 'base', 'desc'], labels: { cap: 'Cap height 700 · one case' }, settings: settings(SMASH_DEFAULTS) },
-        by: 'Our own, drawn from the mark · variable: weight, width, crossbar, roundness, height · version 0.000',
+        by: 'Our own, drawn from the mark · variable: weight, width, crossbar, roundness, height · version 1.000',
         role: 'Every project\'s title, its picture through the letters · and occasions · always in capitals · its defaults the mark\'s',
         set: CAPS + FIGURES + MARKS_,
       }), 'Specimen · the SMASH typeface at its defaults')}
