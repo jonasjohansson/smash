@@ -16,7 +16,7 @@ credits:
     names: "Veronica Reed"
   - role: "3D"
     names: "Ash Reed"
-  - role: "Unreal Engine"
+  - role: "Technical design"
     names: "Emile Pascoe"
   - role: "Film"
     names: "A3 Visual"

@@ -17,10 +17,8 @@ credits:
     names: "Veronica Reed"
   - role: "3D"
     names: "Ash Reed"
-  - role: "Unreal Engine"
-    names: "Emile Pascoe"
-  - role: "Real-time integration and installation"
-    names: "Jonas Johansson"
+  - role: "Technical design"
+    names: "Emile Pascoe, Jonas Johansson"
   - role: "Award"
     names: "Bronze, OBIE Awards, International OOH"
 blocks:

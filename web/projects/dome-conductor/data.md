@@ -11,7 +11,7 @@ credits:
     names: "Tekniska museet, KTH"
   - role: "Creative direction"
     names: "Ash Reed"
-  - role: "Development"
+  - role: "Technical design"
     names: "Emile Pascoe, Jonas Johansson"
   - role: "Producer"
     names: "Fredrik Edström"

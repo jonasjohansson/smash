@@ -14,7 +14,7 @@ credits:
     names: "Ash Reed"
   - role: "Producer"
     names: "Veronica Reed"
-  - role: "Interaction development"
+  - role: "Technical design"
     names: "Emile Pascoe"
 blocks:
   - type: image

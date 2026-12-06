@@ -16,7 +16,7 @@ credits:
     names: "Veronica Reed"
   - role: "3D and animation"
     names: "Ash Reed"
-  - role: "Projection mapping"
+  - role: "Technical design"
     names: "Jonas Johansson"
   - role: "Music"
     names: "[Joseph Wilkinson](https://www.josephwilkinson.com)"

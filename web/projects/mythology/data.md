@@ -14,7 +14,7 @@ credits:
     names: "Veronica Reed"
   - role: "3D"
     names: "Ash Reed"
-  - role: "Unreal Engine"
+  - role: "Technical design"
     names: "Emile Pascoe"
   - role: "Photography and film of the wall"
     names: "Patrik Gunnar Helin"

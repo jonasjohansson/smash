@@ -12,7 +12,7 @@ credits:
     names: "Ash Reed"
   - role: "Producer"
     names: "Veronica Reed"
-  - role: "Laser show and button"
+  - role: "Technical design"
     names: "Jonas Johansson"
   - role: "Music"
     names: "Alexander Wallin"

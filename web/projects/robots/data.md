@@ -14,7 +14,7 @@ credits:
     names: "Veronica Reed"
   - role: "3D"
     names: "Ash Reed"
-  - role: "Interaction development"
+  - role: "Technical design"
     names: "Emile Pascoe"
   - role: "Screen graphics"
     names: "Thru Motion"

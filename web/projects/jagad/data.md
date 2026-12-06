@@ -17,7 +17,7 @@ credits:
     names: "Veronica Reed"
   - role: "3D"
     names: "Ash Reed"
-  - role: "Game and real-time visuals"
+  - role: "Technical design"
     names: "Jonas Johansson"
   - role: "Controllers"
     names: "[Platon Marko](https://platon.design/)"

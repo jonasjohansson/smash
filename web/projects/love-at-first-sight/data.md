@@ -12,7 +12,7 @@ credits:
     names: "Veronica Reed"
   - role: "3D"
     names: "Ash Reed, Veronica Reed"
-  - role: "Technical art"
+  - role: "Technical design"
     names: "Emile Pascoe"
   - role: "Technical assistance and scale model"
     names: "Jonas Johansson"
