@@ -75,7 +75,7 @@ layout: base.njk
   {# The people in the studio (team/team.json): a few words about the studio
      on the left, and a portrait each with their email under it. #}
   <section class="row grid team" aria-label="The studio">
-    <p class="team-text">The studio on Åsögatan in Stockholm. Every project gets its own lead, with a senior creative and a senior technical lead beside them, and we bring in makers from our network as the work needs. We are looking for interns in production and design.</p>
+    <p class="team-text">The studio on Åsögatan in Stockholm. Every project gets its own lead, with a senior creative and a senior technical lead beside them, and we bring in makers from our network as the work needs.</p>
     <ul class="team-list">
       {# The whole card writes to them. #}
       {# The studio writes to; the extended team leads to their own sites. #}
@@ -88,8 +88,6 @@ layout: base.njk
         {% else %}<span class="person-mail">{{ p.site | replace('https://', '') }}</span>{% endif %}
       </a></li>
       {% endfor %}
-      {# Beside them, who the extended team are. #}
-      <li class="team-more">Extended team: <a href="https://jonasjohansson.se" target="_blank" rel="noopener">Jonas Johansson</a>, technical direction and projection mapping, and <a href="https://rosehallgren.se" target="_blank" rel="noopener">Rose Hallgren</a>, architect, for scenography, models and builds.</li>
     </ul>
   </section>
   {# How the studio works: where it comes from and what it has to hand (its

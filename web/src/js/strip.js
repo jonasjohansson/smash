@@ -43,7 +43,7 @@ export function createStrip(list, position, pick) {
   }
   const home = document.createElement('a');
   home.className = 'index-open strip-home';
-  home.href = '/';
+  home.href = '/#studio'; // the studio, settled under the logo: no dive again
   home.textContent = 'Home';
   const index = document.createElement('button');
   index.className = 'index-open strip-index';

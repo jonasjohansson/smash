@@ -221,7 +221,7 @@ body::after {
 .home:not(.can-dive) .about { display: none; }
 /* The intro, striking: a chunky headline in the mask's capitals, the words
    beside it large. */
-.about-intro { padding-top: clamp(20px, 2.6vw, 48px); align-items: start; row-gap: 32px; }
+.about-intro { padding-top: var(--about-air); align-items: start; row-gap: 32px; }
 .about-head {
   grid-column: 1 / span 6;
   margin: 0;
@@ -240,13 +240,14 @@ body::after {
    the logo's height (2200 x 1888) and its margin above and below. */
 .about-first {
   --strip: calc(2 * max(16px, var(--margin), env(safe-area-inset-top)) + clamp(56px, 7vw, 108px) * 1888 / 2200);
+  --about-air: clamp(36px, 4.4vw, 76px); /* over the introduction, and again between it and the cards */
   display: flex;
   flex-direction: column;
   height: calc(100svh - var(--strip));
   min-height: 560px;
   background: var(--ground);
 }
-.about-first > .row.pillars { flex: 1 1 auto; min-height: 0; margin-top: 0; padding-top: clamp(28px, 3.5vw, 64px); padding-bottom: var(--margin); }
+.about-first > .row.pillars { flex: 1 1 auto; min-height: 0; margin-top: 0; padding-top: var(--about-air); padding-bottom: var(--margin); }
 .about-first .pillar { height: auto; }
 .pillar { position: relative; display: block; flex: 1 1 0; min-width: 0; height: calc(100svh - 2 * var(--margin)); overflow: hidden; border-radius: var(--radius); color: #fff; transition: flex-grow 0.6s cubic-bezier(0.77, 0, 0.175, 1); }
 .pillar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -279,10 +280,6 @@ body::after {
 /* A portrait still to come: the initials, in the titles' capitals. */
 .person-initials { font: 400 clamp(56px, 7vw, 120px) / 1 var(--display); color: var(--muted); }
 .person-mail { display: block; margin-top: 0.7em; font-size: var(--t-small); color: var(--ink); } /* on a phone, a line each side of the @ */
-/* The extended team: a few words in the cell beside their portraits, the
-   names leading to their own sites. */
-.team-more { align-self: start; margin: 0; font: 400 clamp(20px, 1.9vw, 30px) / 1.18 var(--serif); }
-.team-more a { text-decoration: underline var(--accent) 2px; text-underline-offset: 0.2em; }
 @media (max-width: 720px) {
   .team-text, .team-list { grid-column: 1 / -1; }
 }
