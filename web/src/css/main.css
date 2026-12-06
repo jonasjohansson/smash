@@ -257,16 +257,18 @@ body::after {
 .about-button { display: inline-block; padding: 0.65em 0.85em 0.55em; border-radius: var(--radius); background: var(--accent); color: var(--on-accent); font: 400 clamp(15px, 1.2vw, 20px) / 1 var(--font); letter-spacing: 0.02em; text-transform: uppercase; text-decoration: none; transition: filter 0.2s; }
 .about-button:hover { filter: brightness(1.1); }
 @media (max-width: 900px) { .about-text { grid-column: 1 / -1; } } /* under the headline where beside it would be too narrow */
+/* There, no wider than three of the five cards under it (Jonas, 2026-12-07). */
+@media (min-width: 721px) and (max-width: 900px) { .about-text { max-width: calc((100% - 4 * var(--gutter)) * 3 / 5 + 2 * var(--gutter)); } }
 /* The studio's three offerings: tall pictures side by side, all but the
    screen's height, each named at its foot, as on gentilhomme.com. One hovered
    widens. */
 .row.pillars { display: flex; align-items: stretch; gap: var(--gutter); padding-inline: var(--margin); }
-/* The intro and the offerings fill the screen below the logo's strip of film
+/* The intro and the offerings fill the screen under the page's top margin
    (where a click on the landing settles, main.js): the cards take what the
-   words leave, so they are seen whole with the intro above them. The strip:
-   the logo's height (2200 x 1888) and its margin above and below. */
+   words leave, down to one margin from the window's foot, so they are seen
+   whole with the intro above them (Jonas, 2026-12-07). */
 .about-first {
-  --strip: calc(2 * max(16px, var(--margin), env(safe-area-inset-top)) + clamp(56px, 7vw, 108px) * 1888 / 2200);
+  --strip: max(16px, var(--margin), env(safe-area-inset-top));
   --about-air: clamp(52px, 6vw, 100px); /* over the introduction; 1.6 times that between it and the cards */
   display: flex;
   flex-direction: column;
@@ -293,11 +295,10 @@ body::after {
     color-mix(in srgb, var(--ground) 98.7%, transparent) calc(var(--fade) * 0.919),
     var(--ground) var(--fade));
 }
-/* The cards tall, as on gentilhomme.com: about three quarters of the window's
-   height, following it as the window is made taller or lower, but never more
-   than 2.4 times as tall as they are wide, so a tall narrow window does not
-   stretch them into slivers (Jonas, 2026-12-06). */
-.about-first > .row.pillars { flex: none; min-height: 0; height: calc(min(clamp(320px, 72svh, 900px), 55vw) + var(--about-air) * 1.1 + var(--margin)); margin-top: 0; padding-top: calc(var(--about-air) * 1.1); padding-bottom: var(--margin); } /* a little more air under the introduction's button than over its headline */
+/* The cards tall, as on gentilhomme.com: whatever the window has under the
+   words, so they follow it as it is made taller or lower, with one margin
+   under them as between them (Jonas, 2026-12-07); never under 320px. */
+.about-first > .row.pillars { flex: 1 0 auto; min-height: calc(320px + var(--about-air) * 1.1 + var(--margin)); height: auto; margin-top: 0; padding-top: calc(var(--about-air) * 1.1); padding-bottom: var(--margin); } /* a little more air under the introduction's button than over its headline */
 .about-first .pillar { height: auto; }
 .pillar { position: relative; display: block; flex: 1 1 0; min-width: 0; height: calc(100svh - 2 * var(--margin)); overflow: hidden; border-radius: var(--radius); color: #fff; transition: flex-grow 0.6s cubic-bezier(0.77, 0, 0.175, 1); }
 .pillar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -805,7 +806,7 @@ main > .project ~ .project::before { content: ""; position: absolute; top: 0; le
      screen tall each was too much: Jonas, 2026-12-06). */
   .about-first { display: block; height: auto; min-height: 0; }
   .about-first .pillar { flex: none; height: auto; aspect-ratio: 4 / 3; }
-  .about-first > .row.pillars { height: auto; } /* each card its own height, one under the other */
+  .about-first > .row.pillars { height: auto; min-height: 0; } /* each card its own height, one under the other */
   .category-title, .category-projects .tile { grid-column: 1 / -1; }
   /* Cards not as tall on a phone (Jonas, 2026-12-06): an offering's
      projects wide rather than square, and the index two to a row. */

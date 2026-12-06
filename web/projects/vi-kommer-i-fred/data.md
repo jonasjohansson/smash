@@ -20,7 +20,7 @@ credits:
   - role: "Technical design"
     names: "Emile Pascoe, [Jonas Johansson](https://jonasjohansson.se)"
   - role: "Award"
-    names: "Bronze, OBIE Awards, International OOH"
+    names: "Bronze, OBIE Awards 2026, International OOH"
 blocks:
   - type: image
     src: /projects/vi-kommer-i-fred/pointing.jpg
