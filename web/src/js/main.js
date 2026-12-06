@@ -569,7 +569,11 @@ if (stage && framesEl) {
 
   // ---- the slideshow ----------------------------------------------------
 
-  const size = matchMedia('(max-width: 720px)').matches ? 's' : 'l';
+  // The size the screen's real pixels need: a picture covers it, so a
+  // landscape one on an upright phone is as tall as the screen (as landing.njk).
+  const need = Math.max(innerWidth, innerHeight * 1.5) * Math.min(devicePixelRatio || 1, 3);
+  const size = need > 2000 ? 'x' : need > 1280 ? 'l' : 's';
+  const pool = size === 'x' ? 5 : POOL; // the largest held decoded: fewer of them
   const frames = JSON.parse(framesEl.textContent).filter(Boolean);
 
   // Shuffle, then break up runs from the same project.
@@ -609,7 +613,7 @@ if (stage && framesEl) {
     if (videoAtStart()) return;
     if (!params.auto) {
       // A pool to pick from, not all decoded at once (a few hundred MB).
-      for (let tries = 0; decoded.size + pending.size < POOL && pending.size < PARALLEL && tries < frames.length; tries++) {
+      for (let tries = 0; decoded.size + pending.size < pool && pending.size < PARALLEL && tries < frames.length; tries++) {
         const i = cursor;
         cursor = (cursor + 1) % frames.length;
         if (i === shown || decoded.has(i) || pending.has(i) || broken.has(i)) continue;

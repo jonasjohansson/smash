@@ -15,7 +15,8 @@ layout: base.njk
       const f = JSON.parse(document.getElementById('frames').textContent).filter(Boolean);
       const one = f[Math.floor(Math.random() * f.length)] || {};
       const img = document.currentScript.parentNode.querySelector('[data-frame]');
-      img.src = one[matchMedia('(max-width: 720px)').matches ? 's' : 'l'] || '{{ poster.src }}';
+      const need = Math.max(innerWidth, innerHeight * 1.5) * Math.min(devicePixelRatio || 1, 3); /* as main.js */
+      img.src = one[need > 2000 ? 'x' : need > 1280 ? 'l' : 's'] || '{{ poster.src }}';
       if (one.slug) img.closest('[data-stage]').href = '/' + one.slug + '/';
     }</script>
     <video class="reel" muted loop playsinline preload="none" aria-hidden="true" data-reel>

@@ -682,9 +682,10 @@ main > .project ~ .project .has-hero .project-title { padding-top: calc(var(--ro
   .cta-title { grid-column: 1 / -1; }
   .cta-mail { font-size: 7.4vw; }
   .row.pillars { flex-direction: column; }
-  /* On a phone the cards stand one under the other, each a screen tall. */
+  /* On a phone the cards stand one under the other, wider than tall (a
+     screen tall each was too much: Jonas, 2026-12-06). */
   .about-first { display: block; height: auto; min-height: 0; }
-  .about-first .pillar { flex: none; height: calc(100svh - 2 * var(--margin)); }
+  .about-first .pillar { flex: none; height: auto; aspect-ratio: 4 / 3; }
   .category-title, .category-projects .tile { grid-column: 1 / -1; }
   /* Cards not as tall on a phone (Jonas, 2026-12-06): an offering's
      projects wide rather than square, and the index two to a row. */
