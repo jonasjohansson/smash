@@ -1,23 +1,25 @@
 {# The index: every project at once, by offering, each a card with its name
    over the foot of its picture (its film plays while pointed at, main.js).
-   Opened by the Index button (the strip on a project's page, the corner of
-   an offering's) or the I key; closed by its × or Esc. On a project's page a
-   card goes there as a name on the strip does (main.js). Along its top, held
-   there as it scrolls: the way home, how to reach the studio, and the ×. #}
-<dialog class="index-sheet" id="index" aria-label="All projects">
-  <div class="index-bar">
-    <a class="index-open" href="/#studio">Home</a>
-    <p class="index-contact">
-      <a href="mailto:hello@smash.studio">hello@smash.studio</a>
-      <a href="https://www.instagram.com/studio.smash/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.linkedin.com/company/smashstudiosthlm/" target="_blank" rel="noopener">LinkedIn</a>
-      <span>Åsögatan, Stockholm</span>
-    </p>
-    <button class="index-close" type="button" data-index-close aria-label="Close">×</button>
-  </div>
+   Opened by the SMASH logo in the bottom right corner (below) or the I key;
+   closed by its × or Esc. On a project's page a card goes there as a picture
+   on the strip does (main.js). Beside the first offering's name, scrolling
+   with it: the way home, the studio's email, Instagram and LinkedIn, and the ×. #}
+<button class="index-logo" type="button" data-index-open aria-label="Index of every project">{% include "logo.svg" %}</button>
+<dialog class="index-sheet" id="index" aria-label="All projects" autofocus>
   {% for c in categories %}
   <section class="index-group">
-    <h2 class="index-name"><a href="/{{ c.slug }}/">{{ c.name }}</a></h2>
+    <div class="index-head">
+      <h2 class="index-name"><a href="/{{ c.slug }}/">{{ c.name }}</a></h2>
+      {% if loop.first %}
+      <div class="index-tools">
+        <a class="index-open" href="/#studio">Home</a>
+        <a class="index-icon" href="mailto:hello@smash.studio" aria-label="Email hello@smash.studio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 6.5l9 6.5 9-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+        <a class="index-icon" href="https://www.instagram.com/studio.smash/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg></a>
+        <a class="index-icon" href="https://www.linkedin.com/company/smashstudiosthlm/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3 0h18a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3zM6.6 4.6a1.75 1.75 0 1 0 0 3.5a1.75 1.75 0 1 0 0-3.5zM5.1 9.5h3v9.4h-3zM10.1 9.5h2.9v1.3c.5-.9 1.6-1.5 3-1.5 2.4 0 3.6 1.5 3.6 4.2v5.4h-3v-4.9c0-1.3-.4-2.1-1.5-2.1s-1.9.8-1.9 2.2v4.8h-3.1z"/></svg></a>
+        <button class="index-close" type="button" data-index-close aria-label="Close">×</button>
+      </div>
+      {% endif %}
+    </div>
     <div class="index-cards">
       {% for p in c.projects %}
       <a class="tile index-card" href="/{{ p.slug }}/" data-slug="{{ p.slug }}">
