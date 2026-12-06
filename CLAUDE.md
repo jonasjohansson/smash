@@ -16,8 +16,10 @@ Brand, as decided:
 - The original mark stays, unchanged. What it says and how a version is judged: `identity/brief.md`.
 - Black and white; the mark's live version carries the variation.
 - The site: warm brown and SMASH yellow, with the mark over the film (`web/src/css/main.css`).
-- Titles in Druk, with Anton filling in what it lacks on the web. The body face (Neue Montreal for now) is
-  still open.
+- Titles in Druk, with Anton filling in what it lacks on the web (the site serves Druk's trial: it needs buying,
+  or a free face in its place). Project titles over their heroes in the studio's own SMASH typeface.
+- The body face: Neue Montreal (Jonas, 2026-12-06: "we like it"); the longer texts in Season Mix. Both need web
+  licences before launch. The typography round's library fonts stay on our machines, never in the repo.
 
 The rest of this file is the strategic guide for the site's content and tone.
 
