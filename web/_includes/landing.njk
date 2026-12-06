@@ -72,24 +72,6 @@ layout: base.njk
     {% endfor %}
   </div>
   </div>
-  {# The people in the studio (team/team.json): a few words about the studio
-     on the left, and a portrait each with their email under it. #}
-  <section class="row grid team" aria-label="The studio">
-    <p class="team-text">The studio on Åsögatan in Stockholm. Every project gets its own lead, with a senior creative and a senior technical lead beside them, and we bring in makers from our network as the work needs.</p>
-    <ul class="team-list">
-      {# The whole card writes to them. #}
-      {# The studio writes to; the extended team leads to their own sites. #}
-      {% for p in team %}
-      <li><a class="person" {% if p.email %}href="mailto:{{ p.email }}"{% else %}href="{{ p.site }}" target="_blank" rel="noopener"{% endif %}>
-        <span class="person-picture">
-          {% if p.picture %}{{ p.picture | safe }}{% else %}<span class="person-initials" role="img" aria-label="{{ p.name }}">{{ p.initials }}</span>{% endif %}
-        </span>
-        {% if p.email %}{% set at = p.email.split('@') %}<span class="person-mail">{{ at[0] }}<wbr>@{{ at[1] }}</span>
-        {% else %}<span class="person-mail">{{ p.site | replace('https://', '') }}</span>{% endif %}
-      </a></li>
-      {% endfor %}
-    </ul>
-  </section>
   {# How the studio works: where it comes from and what it has to hand (its
      workshop, each machine linked), then how a project goes and what the
      client has from each step. From the studio's own brief and work; Ash and
@@ -122,6 +104,24 @@ layout: base.njk
         <p class="method-text">We install, tune and open the work on site, then stay with it through the run or hand it to your crew with a guide they can follow. A piece can travel on: <a href="/resonance/">Resonance</a> began on Uppsala Town Hall and has since played in <a href="/resonance-blink/">Cincinnati</a>. You get the installation, the opening, and support or a handover for the run.</p>
       </li>
     </ol>
+  </section>
+  {# The people in the studio (team/team.json): a few words about the studio
+     on the left, and a portrait each with their email under it. #}
+  <section class="row grid team" aria-label="The studio">
+    <p class="team-text">The studio on Åsögatan in Stockholm. Every project gets its own lead, with a senior creative and a senior technical lead beside them, and we bring in makers from our network as the work needs.</p>
+    <ul class="team-list">
+      {# The whole card writes to them. #}
+      {# The studio writes to; the extended team leads to their own sites. #}
+      {% for p in team %}
+      <li><a class="person" {% if p.email %}href="mailto:{{ p.email }}"{% else %}href="{{ p.site }}" target="_blank" rel="noopener"{% endif %}>
+        <span class="person-picture">
+          {% if p.picture %}{{ p.picture | safe }}{% else %}<span class="person-initials" role="img" aria-label="{{ p.name }}">{{ p.initials }}</span>{% endif %}
+        </span>
+        {% if p.email %}{% set at = p.email.split('@') %}<span class="person-mail">{{ at[0] }}<wbr>@{{ at[1] }}</span>
+        {% else %}<span class="person-mail">{{ p.site | replace('https://', '') }}</span>{% endif %}
+      </a></li>
+      {% endfor %}
+    </ul>
   </section>
   {# Who SMASH has made work for, each logo once, with a link to the work
      where it is on the site (_data/clients.json). #}
