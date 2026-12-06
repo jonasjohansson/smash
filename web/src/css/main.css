@@ -667,7 +667,7 @@ main > .project ~ .project .has-hero .project-title { padding-top: calc(var(--ro
 /* Beside the first offering's name: the × alone. */
 .index-head { display: flex; align-items: center; justify-content: space-between; gap: var(--gutter); margin-bottom: var(--gutter); }
 .index-head .index-name { margin: 0; }
-.index-close { flex: none; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font: 300 40px / 1 var(--font); cursor: pointer; }
+.index-close { flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--accent); font: 300 34px / 1 var(--font); cursor: pointer; }
 .index-group + .index-group { margin-top: clamp(32px, 4vw, 64px); }
 .index-name { margin: 0 0 var(--gutter); font: 400 clamp(36px, 4.6vw, 80px) / 0.92 var(--display); text-transform: uppercase; color: var(--accent); }
 .index-cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gutter); }
@@ -678,10 +678,13 @@ main > .project ~ .project .has-hero .project-title { padding-top: calc(var(--ro
 .index-card[hidden], .index-group[hidden] { display: none; }
 /* Over the cards, held at the top as they scroll: the search, the years as
    quick filters, and the ×. */
-.index-filter { position: sticky; top: calc(-1 * var(--margin)); z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 12px clamp(16px, 2vw, 32px); margin: calc(-1 * var(--margin)) calc(-1 * var(--margin)) var(--gutter); padding: var(--margin); background: color-mix(in oklab, var(--ground) 96%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-.index-search { flex: 1 1 280px; min-width: 0; max-width: 560px; padding: 0.35em 0; border: 0; border-bottom: 1.5px solid color-mix(in oklab, var(--accent) 45%, transparent); border-radius: 0; background: none; color: var(--ink); font: 400 clamp(20px, 1.8vw, 28px) / 1.2 var(--serif); outline: none; -webkit-appearance: none; appearance: none; }
+.index-filter { position: sticky; top: calc(-1 * var(--margin)); z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 12px clamp(12px, 1.4vw, 24px); margin: calc(-1 * var(--margin)) calc(-1 * var(--margin)) var(--gutter); padding: var(--margin); pointer-events: none; } /* no band: the controls float over the cards (Jonas, 2026-12-06) */
+.index-filter > * { pointer-events: auto; }
+/* Each control on a pill of its own, the cards showing round them. */
+.index-search, .index-when-label, .index-filter .index-close { background: color-mix(in oklab, var(--ground) 82%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 6px 24px rgb(0 0 0 / 0.35); }
+.index-search { flex: 1 1 280px; min-width: 0; max-width: 560px; padding: 0.4em 0.9em 0.35em; border: 1.5px solid color-mix(in oklab, var(--accent) 45%, transparent); border-radius: 999px; color: var(--ink); font: 400 clamp(20px, 1.8vw, 28px) / 1.2 var(--serif); outline: none; -webkit-appearance: none; appearance: none; }
 .index-search::placeholder { color: var(--muted); }
-.index-search:focus { border-bottom-color: var(--accent); }
+.index-search:focus { border-color: var(--accent); }
 .index-search::-webkit-search-cancel-button { -webkit-appearance: none; }
 .index-when { position: relative; }
 .index-when-label { display: inline-flex; align-items: center; gap: 0.5em; padding: 0.4em 0.85em 0.32em; border: 1.5px solid color-mix(in oklab, var(--accent) 45%, transparent); border-radius: 999px; color: var(--accent); font: 400 clamp(15px, 1.1vw, 18px) / 1 var(--font); cursor: pointer; list-style: none; -webkit-user-select: none; user-select: none; }
