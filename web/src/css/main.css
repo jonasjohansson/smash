@@ -602,6 +602,9 @@ main > .project ~ .project .has-hero .project-title { padding-top: calc(var(--ro
    pictures before and after it as they are from each other (Jonas, 2026-12-06). */
 .project :is(.row-full, .row-group) + .row-split,
 .project .row-split + :is(.row-full, .row-group) { margin-top: var(--gutter); }
+/* And a text beside a picture after a text reads on from it, a paragraph's
+   space down, as texts one after another do. */
+.project :is(.row-section, .project-lead) + .row-split { margin-top: var(--prose); }
 /* A text beside a picture of its own (compose.js), level with its top, in the
    next column, held off the picture by a little air of its own. */
 .row-split { align-items: start; }
