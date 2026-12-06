@@ -558,16 +558,22 @@ html::-webkit-scrollbar { display: none; }
    spaced out: that would undo the typeface's joined forms. Its box cut to the
    capitals; wide air over it, so a new project reads as one, less under. */
 .project-page .has-hero { display: flex; flex-direction: column; }
-.has-hero .project-title { padding: var(--margin) var(--margin) 0; font: 400 calc(clamp(150px, 57.14svh, 740px) * var(--fit, 1)) / 0.9 "SMASH", var(--display); font-variation-settings: "wght" 720, "wdth" var(--wdth, 100), "HGHT" var(--hght, 471); text-align: left; text-transform: uppercase; white-space: nowrap; text-box: trim-both cap alphabetic; }
+.has-hero .project-title { --title-pad: var(--margin); padding: var(--title-pad) var(--margin) 0; font: 400 calc(clamp(150px, 57.14svh, 740px) * var(--fit, 1)) / 0.9 "SMASH", var(--display); font-variation-settings: "wght" 720, "wdth" var(--wdth, 100), "HGHT" var(--hght, 471); text-align: left; text-transform: uppercase; white-space: nowrap; text-box: trim-both cap alphabetic; }
 /* Placed and as tall as an offering's picture through the mark: from the
    page's margin at the top, its capitals 40svh (0.7 of the size above). In
    the feed, a project after another has wide air over its title still. */
-main > .project ~ .project .has-hero .project-title { padding-top: calc(var(--row-gap) * 1.5); }
+main > .project ~ .project .has-hero .project-title { --title-pad: calc(var(--row-gap) * 1.5); }
 /* The box is cut to the capitals at HGHT 471 (0.7 em) whatever HGHT is:
-   what they stand shorter or taller than that, taken back over them. */
+   what they stand shorter or taller than that, taken back over them, from
+   the air above the title only, never further: a negative margin pulled a
+   low, wide title up over the credits of the project before it on a large
+   screen (Jonas's friend's PC, 2026-12-06). */
 @supports (text-box: trim-both cap alphabetic) {
-  .has-hero .project-title { margin-top: calc(0.7em * (var(--hght, 471) / 471 - 1)); }
+  .has-hero .project-title { padding-top: max(0px, calc(var(--title-pad) + 0.7em * (var(--hght, 471) / 471 - 1))); }
 }
+/* A new project in the feed begins under a rule, with air on both sides. */
+main > .project ~ .project { position: relative; }
+main > .project ~ .project::before { content: ""; position: absolute; top: 0; left: var(--margin); right: var(--margin); border-top: 1px solid color-mix(in oklab, var(--ink) 28%, transparent); }
 /* The title's capitals show the hero picture through them, unaltered. */
 .has-hero .project-title span { display: inline-block; margin-left: calc(var(--wdth, 100) * -0.00009em); /* the first letter's side bearing (9 units in 1000 at wdth 100), so its edge meets the text's */ color: transparent; background: var(--fill) center / cover no-repeat; -webkit-background-clip: text; background-clip: text; } /* the picture as it is, nothing lifted or faded (Jonas, 2026-12-06): the darker ground below does the work */
 /* The hero runs edge to edge; everything under it keeps the page's margin,
@@ -688,12 +694,11 @@ main > .project ~ .project .has-hero .project-title { padding-top: calc(var(--ro
 .index-sheet { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: var(--margin); border: 0; background: color-mix(in oklab, var(--ground) 94%, transparent); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
 .index-sheet:focus, .index-name a:focus { outline: none; } /* no blue ring round the dialog or an offering's name (Jonas, 2026-12-06) */ /* it takes the focus itself as it opens, not its first link */
 .index-sheet::backdrop { background: rgb(0 0 0 / 0.4); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-.index-sheet[open] { animation: index-in 0.35s var(--ease); }
-@keyframes index-in { from { opacity: 0; transform: translateY(12px); } }
+/* No transition: it is there at once (Jonas, 2026-12-06). */
 /* Beside the first offering's name: the × alone. */
 .index-head { display: flex; align-items: center; justify-content: space-between; gap: var(--gutter); margin-bottom: var(--gutter); }
 .index-head .index-name { margin: 0; }
-.index-close { flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--accent); font: 300 34px / 1 var(--font); cursor: pointer; }
+.index-close { flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--radius); background: none; color: var(--accent); font: 300 34px / 1 var(--font); cursor: pointer; }
 .index-group + .index-group { margin-top: clamp(32px, 4vw, 64px); }
 .index-name { margin: 0 0 var(--gutter); font: 400 clamp(36px, 4.6vw, 80px) / 0.92 var(--display); text-transform: uppercase; color: var(--accent); }
 .index-cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gutter); }
@@ -707,26 +712,14 @@ main > .project ~ .project .has-hero .project-title { padding-top: calc(var(--ro
 .index-filter { position: sticky; top: calc(-1 * var(--margin)); z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 12px clamp(12px, 1.4vw, 24px); margin: calc(-1 * var(--margin)) calc(-1 * var(--margin)) var(--gutter); padding: var(--margin); pointer-events: none; } /* no band: the controls float over the cards (Jonas, 2026-12-06) */
 .index-filter > * { pointer-events: auto; }
 /* Each control on a pill of its own, the cards showing round them. */
-.index-search, .index-when-label, .index-filter .index-close { background: color-mix(in oklab, var(--ground) 82%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 6px 24px rgb(0 0 0 / 0.35); }
-.index-search { flex: 1 1 280px; min-width: 0; max-width: 560px; padding: 0.4em 0.9em 0.35em; border: 1.5px solid color-mix(in oklab, var(--accent) 45%, transparent); border-radius: 999px; color: var(--ink); font: 400 clamp(20px, 1.8vw, 28px) / 1.2 var(--serif); outline: none; -webkit-appearance: none; appearance: none; }
+.index-search, .index-home, .index-filter .index-close { background: color-mix(in oklab, var(--ground) 82%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 6px 24px rgb(0 0 0 / 0.35); }
+.index-search { flex: 1 1 280px; min-width: 0; max-width: 560px; padding: 0.4em 0.9em 0.35em; border: 1.5px solid color-mix(in oklab, var(--accent) 45%, transparent); border-radius: var(--radius); color: var(--ink); font: 400 clamp(20px, 1.8vw, 28px) / 1.2 var(--serif); outline: none; -webkit-appearance: none; appearance: none; }
 .index-search::placeholder { color: var(--muted); }
 .index-search:focus { border-color: var(--accent); }
 .index-search::-webkit-search-cancel-button { -webkit-appearance: none; }
-.index-when { position: relative; }
-.index-when-label { display: inline-flex; align-items: center; gap: 0.5em; padding: 0.4em 0.85em 0.32em; border: 1.5px solid color-mix(in oklab, var(--accent) 45%, transparent); border-radius: 999px; color: var(--accent); font: 400 clamp(15px, 1.1vw, 18px) / 1 var(--font); cursor: pointer; list-style: none; -webkit-user-select: none; user-select: none; }
-.index-when-label::-webkit-details-marker { display: none; }
-.index-when-label::after { content: ""; width: 0.45em; height: 0.45em; margin-top: -0.25em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); transition: transform 0.2s; }
-.index-when[open] .index-when-label::after { margin-top: 0.15em; transform: rotate(-135deg); }
-.index-when-label:focus { outline: none; }
-.index-years { position: absolute; z-index: 4; top: calc(100% + 8px); left: 0; display: grid; grid-template-columns: repeat(2, max-content); gap: 8px; padding: 12px; border-radius: var(--radius); background: var(--ground); box-shadow: 0 12px 32px rgb(0 0 0 / 0.45); }
-.index-offerings { grid-template-columns: max-content; }
-.index-offerings .index-year { text-align: left; } /* a list: the names start at one edge */
 .index-sheet > .index-cards { margin-top: var(--gutter); }
-.index-year { padding: 0.4em 0.75em 0.32em; border: 1.5px solid color-mix(in oklab, var(--accent) 45%, transparent); border-radius: 999px; background: none; color: var(--accent); font: 400 clamp(15px, 1.1vw, 18px) / 1 var(--font); cursor: pointer; }
-.index-year:hover { border-color: var(--accent); }
-.index-year:focus { outline: none; } /* no blue ring: pressed shows in its fill */
-.index-year[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--ground); }
-.index-filter .index-close { margin-left: auto; }
+.index-home { margin-left: auto; padding: 0.4em 0.85em 0.32em; border: 1.5px solid color-mix(in oklab, var(--accent) 45%, transparent); border-radius: var(--radius); color: var(--accent); font: 400 clamp(15px, 1.1vw, 18px) / 1 var(--font); }
+.index-home:hover { border-color: var(--accent); }
 .index-none { margin: var(--gutter) 0; font: 400 clamp(20px, 1.8vw, 28px) / 1.2 var(--serif); color: var(--muted); }
 @media (max-width: 1100px) { .index-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 720px) { .index-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
