@@ -1226,16 +1226,17 @@ if (sheet) {
     else sheet.focus({ preventScroll: true });
   };
   // Finding a project (index.njk): every word typed must be in a card's
-  // words (name, place, client, year, credits, introduction), and its
-  // offering and year among those picked in the dropdowns, if any are
-  // (several at once: Jonas, 2026-12-06); a line says so when nothing matches.
+  // words (name, place, client, year, credits, introduction), its offering
+  // one of those picked (all to begin with), and its year one of those
+  // picked, if any are (several at once: Jonas, 2026-12-06); a line says so
+  // when nothing matches.
   const plain = (s) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
   const picked = { offering: new Set(), year: new Set() };
   const filter = () => {
     const words = plain(search?.value ?? '').split(/\s+/).filter(Boolean);
     let any = false;
     for (const card of sheet.querySelectorAll('.index-card')) {
-      const ok = Object.entries(picked).every(([k, set]) => !set.size || set.has(card.dataset[k]))
+      const ok = picked.offering.has(card.dataset.offering) && (!picked.year.size || picked.year.has(card.dataset.year))
         && words.every((w) => card.dataset.search.includes(w));
       card.hidden = !ok;
       any ||= ok;
@@ -1248,13 +1249,16 @@ if (sheet) {
   sheet.addEventListener('click', (e) => { for (const m of menus) if (m.open && !m.contains(e.target)) m.open = false; });
   for (const m of menus) {
     const set = picked[m.dataset.filter];
+    if (m.dataset.start === 'all') m.querySelectorAll('.index-year').forEach((b) => set.add(b.dataset.value));
     m.querySelector('.index-years').addEventListener('click', (e) => {
       const b = e.target.closest('.index-year');
       if (!b) return;
       if (!set.delete(b.dataset.value)) set.add(b.dataset.value);
       b.setAttribute('aria-pressed', String(set.has(b.dataset.value)));
+      const all = m.querySelectorAll('.index-year');
       const names = [...m.querySelectorAll('.index-year[aria-pressed="true"]')].map((x) => x.textContent);
-      m.querySelector('summary').textContent = names.length ? names.join(', ') : m.dataset.all;
+      m.querySelector('summary').textContent = !names.length ? (m.dataset.start === 'all' ? 'No categories' : m.dataset.all)
+        : m.dataset.start === 'all' && names.length === all.length ? m.dataset.all : names.join(', ');
       filter();
     });
   }

@@ -20,11 +20,12 @@
      headings (Jonas, 2026-12-06). #}
   <div class="index-filter">
     <input class="index-search" type="search" placeholder="Search by name, client, place or year" aria-label="Search the work" autocomplete="off" spellcheck="false">
-    <details class="index-when" data-filter="offering" data-all="All work">
-      <summary class="index-when-label">All work</summary>
+    {# The offerings: all of them picked to begin with; untick one to leave it out. #}
+    <details class="index-when" data-filter="offering" data-all="All categories" data-start="all">
+      <summary class="index-when-label">All categories</summary>
       <div class="index-years index-offerings" role="group" aria-label="Offerings">
-        {% for c in categories %}<button class="index-year" type="button" data-value="{{ c.slug }}" aria-pressed="false">{{ c.name }}</button>{% endfor %}
-        {% if more.length %}<button class="index-year" type="button" data-value="more" aria-pressed="false">More work</button>{% endif %}
+        {% for c in categories %}<button class="index-year" type="button" data-value="{{ c.slug }}" aria-pressed="true">{{ c.name }}</button>{% endfor %}
+        {% if more.length %}<button class="index-year" type="button" data-value="more" aria-pressed="true">More work</button>{% endif %}
       </div>
     </details>
     <details class="index-when" data-filter="year" data-all="All years">
