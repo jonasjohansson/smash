@@ -7,17 +7,17 @@ caption: "Uppsala Konsert & Kongress"
 tags: []
 credits:
   - role: "With"
-    names: "Uppsala Konsert & Kongress, Scenteknik, Laserimage"
+    names: "[Uppsala Konsert & Kongress](https://ukk.se/), [Scenteknik](https://scenteknik.se/), [Laserimage](https://laserimage.se/)"
   - role: "Creative direction"
     names: "Ash Reed"
   - role: "Producer"
     names: "Veronica Reed"
   - role: "Technical design"
-    names: "Jonas Johansson"
+    names: "[Jonas Johansson](https://jonasjohansson.se)"
   - role: "Music"
-    names: "Alexander Wallin"
+    names: "[Alexander Wallin](https://alexanderwallin.com/)"
   - role: "Photography and film"
-    names: "Martynas Justinevicius (Glidephotos), Ash Reed and others"
+    names: "[Martynas Justinevicius (Glidephotos)](https://glidephotos.com/), Ash Reed and others"
 blocks:
   - type: image
     src: /projects/to-those-who-wait/facade.jpg

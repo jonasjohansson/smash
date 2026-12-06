@@ -7,9 +7,9 @@ caption: "LUMA Projection Arts Festival, Binghamton"
 tags: []
 credits:
   - role: "With"
-    names: "LUMA Projection Arts Festival, Downtown by Chef Jay"
+    names: "[LUMA Projection Arts Festival](https://lumafestival.com/), [Downtown by Chef Jay](https://www.beertreebrew.com/downtown-by-chef-jay)"
   - role: "Partners"
-    names: "Lightact, Show Sage, Panasonic"
+    names: "[Lightact](https://lightact.com/), [Show Sage](https://showsage.com/), Panasonic"
   - role: "Creative direction"
     names: "Ash Reed"
   - role: "Producer"
@@ -19,7 +19,7 @@ credits:
   - role: "Technical design"
     names: "Emile Pascoe"
   - role: "Photography and film"
-    names: "Tice"
+    names: "[Tice](https://ticelerner.com/)"
 blocks:
   - type: image
     src: /projects/elemental/reef.jpg

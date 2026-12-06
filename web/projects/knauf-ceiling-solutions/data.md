@@ -8,7 +8,7 @@ credits:
   - role: "Client"
     names: "Knauf Ceiling Solutions"
   - role: "With"
-    names: "Very Good Looking"
+    names: "[Very Good Looking](https://www.verygoodlooking.berlin/)"
   - role: "Creative direction"
     names: "Ash Reed"
   - role: "Producer"

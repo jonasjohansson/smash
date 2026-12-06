@@ -7,7 +7,7 @@ caption: "Mobile World Congress, Barcelona"
 tags: []
 credits:
   - role: "With"
-    names: "Gracias Grecia, Fil Studio"
+    names: "[Gracias Grecia](https://graciasgrecia.com/), [Fil Studio](https://fil.studio/)"
   - role: "Creative direction"
     names: "Ash Reed"
   - role: "Producer"
@@ -17,7 +17,7 @@ credits:
   - role: "Technical design"
     names: "Emile Pascoe"
   - role: "Screen graphics"
-    names: "Thru Motion"
+    names: "[Thru Motion](https://thrumotion.com/)"
 blocks:
   - type: image
     src: /projects/robots/booth-knee.jpg

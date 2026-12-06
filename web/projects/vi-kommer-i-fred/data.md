@@ -10,7 +10,7 @@ credits:
   - role: "Client"
     names: "TV4"
   - role: "With"
-    names: "Ocean Outdoor"
+    names: "[Ocean Outdoor](https://oceanoutdoor.com/se/)"
   - role: "Creative direction"
     names: "Ash Reed"
   - role: "Producer"
@@ -18,7 +18,7 @@ credits:
   - role: "3D"
     names: "Ash Reed"
   - role: "Technical design"
-    names: "Emile Pascoe, Jonas Johansson"
+    names: "Emile Pascoe, [Jonas Johansson](https://jonasjohansson.se)"
   - role: "Award"
     names: "Bronze, OBIE Awards, International OOH"
 blocks:

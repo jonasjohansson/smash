@@ -17,7 +17,7 @@ credits:
   - role: "3D and animation"
     names: "Ash Reed"
   - role: "Technical design"
-    names: "Jonas Johansson"
+    names: "[Jonas Johansson](https://jonasjohansson.se)"
   - role: "Music"
     names: "[Joseph Wilkinson](https://www.josephwilkinson.com)"
 blocks:

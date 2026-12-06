@@ -7,7 +7,7 @@ caption: "Wisdome, Tekniska museet, Stockholm"
 tags: []
 credits:
   - role: "With"
-    names: "CLAY Experience Design Studio"
+    names: "[CLAY Experience Design Studio](https://www.claystudio.se/)"
   - role: "Creative direction"
     names: "Ash Reed"
   - role: "Producer"

@@ -8,7 +8,7 @@ credits:
   - role: "Client"
     names: "Remora"
   - role: "With"
-    names: "Kurppa Hosk"
+    names: "[Kurppa Hosk](https://www.kurppahosk.com/)"
   - role: "Creative direction"
     names: "Ash Reed"
   - role: "Producer"

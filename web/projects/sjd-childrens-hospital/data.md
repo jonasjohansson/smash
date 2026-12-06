@@ -7,7 +7,7 @@ caption: "Pediatric Cancer Center, Barcelona"
 tags: []
 credits:
   - role: "With"
-    names: "Domestic Data Streamers, Jocabola"
+    names: "[Domestic Data Streamers](https://www.domesticstreamers.com/), [Jocabola](https://eduprats.com/)"
   - role: "Creative direction"
     names: "Ash Reed"
   - role: "Producer"

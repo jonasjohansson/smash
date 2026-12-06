@@ -17,7 +17,7 @@ credits:
   - role: "Technical design"
     names: "Emile Pascoe"
   - role: "Photography"
-    names: "Lights in Alingsås"
+    names: "[Lights in Alingsås](https://www.lightsinalingsas.se/en/)"
 blocks:
   - type: image
     src: /projects/movies-in-lights/movies.jpg

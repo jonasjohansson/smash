@@ -10,7 +10,7 @@ credits:
   - role: "Client"
     names: "Warner Bros, Kanal 5"
   - role: "With"
-    names: "Aspace, Centas"
+    names: "[Aspace](https://aspace.tech/), [Centas](https://www.centas.se/)"
   - role: "Creative direction"
     names: "Ash Reed"
   - role: "Producer"
@@ -18,7 +18,7 @@ credits:
   - role: "3D"
     names: "Ash Reed"
   - role: "Technical design"
-    names: "Jonas Johansson"
+    names: "[Jonas Johansson](https://jonasjohansson.se)"
   - role: "Controllers"
     names: "[Platon Marko](https://platon.design/)"
 blocks:

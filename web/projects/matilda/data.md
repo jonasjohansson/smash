@@ -21,9 +21,9 @@ credits:
   - role: "Sound effects"
     names: "Carl Prutti"
   - role: "Animation of the pigs"
-    names: "Pixune Studios"
+    names: "[Pixune Studios](https://pixune.com/)"
   - role: "Post-production"
-    names: "Daniel Bladini"
+    names: "[Daniel Bladini](https://danielbladini.com/)"
 blocks:
   - type: image
     src: /projects/matilda/forest.jpg

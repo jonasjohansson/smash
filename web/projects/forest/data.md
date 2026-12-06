@@ -7,7 +7,7 @@ caption: "Artipelag"
 tags: []
 credits:
   - role: "With"
-    names: "Centas AB"
+    names: "[Centas AB](https://www.centas.se/)"
   - role: "Creative direction"
     names: "Ash Reed"
   - role: "Producer"

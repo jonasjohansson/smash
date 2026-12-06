@@ -17,7 +17,7 @@ credits:
   - role: "Technical design"
     names: "Emile Pascoe"
   - role: "Technical direction"
-    names: "Jonas Johansson"
+    names: "[Jonas Johansson](https://jonasjohansson.se)"
 blocks:
   - type: image
     src: /projects/resonance-blink/facade.jpg

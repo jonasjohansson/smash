@@ -9,7 +9,7 @@ credits:
   - role: "Client"
     names: "The East Cut"
   - role: "With"
-    names: "A3 Visual"
+    names: "[A3 Visual](https://a3visual.com/)"
   - role: "Creative direction"
     names: "Ash Reed"
   - role: "Producer"
@@ -19,7 +19,7 @@ credits:
   - role: "Technical design"
     names: "Emile Pascoe"
   - role: "Film"
-    names: "A3 Visual"
+    names: "[A3 Visual](https://a3visual.com/)"
 blocks:
   - type: image
     src: /projects/path-of-the-sun/night.jpg

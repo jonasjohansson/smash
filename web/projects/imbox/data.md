@@ -9,7 +9,7 @@ credits:
   - role: "Client"
     names: "IMBOX Protection"
   - role: "With"
-    names: "Wavemaker Denmark"
+    names: "[Wavemaker Denmark](https://wm.wppmedia.com/)"
   - role: "Creative direction"
     names: "Ash Reed"
   - role: "Producer"

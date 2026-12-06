@@ -19,7 +19,7 @@ credits:
   - role: "Technical design"
     names: "Emile Pascoe"
   - role: "Photography and film"
-    names: "Lights in Alingsås, SMASH"
+    names: "[Lights in Alingsås](https://www.lightsinalingsas.se/en/), SMASH"
 blocks:
   - type: image
     src: /projects/orpheus-sings/adonis.jpg

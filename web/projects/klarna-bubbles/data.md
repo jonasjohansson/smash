@@ -10,7 +10,7 @@ credits:
   - role: "Client"
     names: "Klarna"
   - role: "With"
-    names: "Ocean Outdoor"
+    names: "[Ocean Outdoor](https://oceanoutdoor.com/se/)"
   - role: "Creative direction"
     names: "Ash Reed"
   - role: "Producer"

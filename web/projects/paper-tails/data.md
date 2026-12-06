@@ -9,7 +9,7 @@ credits:
   - role: "Client"
     names: "Downtown SF"
   - role: "With"
-    names: "A3 Visual"
+    names: "[A3 Visual](https://a3visual.com/)"
   - role: "Creative direction"
     names: "Ash Reed"
   - role: "Producer"

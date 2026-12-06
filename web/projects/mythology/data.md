@@ -17,7 +17,7 @@ credits:
   - role: "Technical design"
     names: "Emile Pascoe"
   - role: "Photography and film of the wall"
-    names: "Patrik Gunnar Helin"
+    names: "[Patrik Gunnar Helin](https://patrikgunnarhelin.com/)"
   - role: "Other films and pictures"
     names: "SMASH"
 blocks:
