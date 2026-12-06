@@ -623,7 +623,6 @@ main > .project ~ .project .has-hero .project-title { padding-top: calc(var(--ro
 /* Beside the first offering's name: the × alone. */
 .index-head { display: flex; align-items: center; justify-content: space-between; gap: var(--gutter); margin-bottom: var(--gutter); }
 .index-head .index-name { margin: 0; }
-.index-tools { display: flex; align-items: center; gap: clamp(12px, 1.4vw, 22px); }
 .index-close { flex: none; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font: 300 40px / 1 var(--font); cursor: pointer; }
 .index-group + .index-group { margin-top: clamp(32px, 4vw, 64px); }
 .index-name { margin: 0 0 var(--gutter); font: 400 clamp(36px, 4.6vw, 80px) / 0.92 var(--display); text-transform: uppercase; color: var(--accent); }
@@ -631,6 +630,21 @@ main > .project ~ .project .has-hero .project-title { padding-top: calc(var(--ro
 .index-card .tile-media { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: var(--radius); }
 .index-card .tile-media::after { content: ""; position: absolute; z-index: 1; inset: 45% 0 0; background: linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / 0.6)); pointer-events: none; }
 .index-card .tile-title { font-size: clamp(18px, 1.6vw, 28px); }
+.index-card .tile-text { padding: clamp(8px, 0.7vw, 12px) clamp(9px, 0.8vw, 14px); } /* the name close to the corner (Jonas, 2026-12-06) */
+.index-card[hidden], .index-group[hidden] { display: none; }
+/* Over the cards, held at the top as they scroll: the search, the years as
+   quick filters, and the ×. */
+.index-filter { position: sticky; top: calc(-1 * var(--margin)); z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 12px clamp(16px, 2vw, 32px); margin: calc(-1 * var(--margin)) calc(-1 * var(--margin)) var(--gutter); padding: var(--margin); background: color-mix(in oklab, var(--ground) 96%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.index-search { flex: 1 1 280px; min-width: 0; max-width: 560px; padding: 0.35em 0; border: 0; border-bottom: 1.5px solid color-mix(in oklab, var(--accent) 45%, transparent); border-radius: 0; background: none; color: var(--ink); font: 400 clamp(20px, 1.8vw, 28px) / 1.2 var(--serif); outline: none; -webkit-appearance: none; appearance: none; }
+.index-search::placeholder { color: var(--muted); }
+.index-search:focus { border-bottom-color: var(--accent); }
+.index-search::-webkit-search-cancel-button { -webkit-appearance: none; }
+.index-years { display: flex; flex-wrap: wrap; gap: 8px; }
+.index-year { padding: 0.4em 0.75em 0.32em; border: 1.5px solid color-mix(in oklab, var(--accent) 45%, transparent); border-radius: 999px; background: none; color: var(--accent); font: 400 clamp(15px, 1.1vw, 18px) / 1 var(--font); cursor: pointer; }
+.index-year:hover { border-color: var(--accent); }
+.index-year[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--ground); }
+.index-filter .index-close { margin-left: auto; }
+.index-none { margin: var(--gutter) 0; font: 400 clamp(20px, 1.8vw, 28px) / 1.2 var(--serif); color: var(--muted); }
 @media (max-width: 1100px) { .index-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 720px) { .index-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* A name picked whose project is not in the feed yet: the page fades out

@@ -2,26 +2,32 @@
    over the foot of its picture (its film plays while pointed at, main.js).
    Opened by the SMASH logo in the bottom right corner (below) or the I key;
    closed by its × or Esc. On a project's page a card goes there as a picture
-   on the strip does (main.js). Beside the first offering's name, scrolling
-   with it: the ×, alone. #}
+   in the feed (main.js). Over the cards, held at the top: the search, the
+   years and the ×. #}
 {% macro indexCard(p) %}
-      <a class="tile index-card" href="/{{ p.slug }}/" data-slug="{{ p.slug }}">
+      <a class="tile index-card" href="/{{ p.slug }}/" data-slug="{{ p.slug }}" data-year="{{ p.year }}" data-search="{{ p.search }}">
         <span class="tile-media">{{ p.card | safe }}{% if p.preview %}<video class="tile-video" src="{{ p.preview }}" muted loop playsinline preload="none" aria-hidden="true"></video>{% endif %}
           <span class="tile-text"><span class="tile-title">{{ p.title }}</span></span>
         </span>
       </a>
 {% endmacro %}
 <button class="index-logo" type="button" data-index-open aria-label="Index of every project">{% include "logo.svg" %}</button>
-<dialog class="index-sheet" id="index" aria-label="All projects" autofocus>
+<dialog class="index-sheet" id="index" aria-label="All projects" tabindex="-1">
+  {# Finding a project: words (its name, a client, a place, a year, a name
+     from its credits) and the years as quick filters, held at the top while
+     the cards scroll; the × beside them (main.js filters). #}
+  <div class="index-filter">
+    <input class="index-search" type="search" placeholder="Search by name, client, place or year" aria-label="Search the work" autocomplete="off" spellcheck="false">
+    <div class="index-years" role="group" aria-label="Years">
+      {% for y in years %}<button class="index-year" type="button" data-year="{{ y }}" aria-pressed="false">{{ y }}</button>{% endfor %}
+    </div>
+    <button class="index-close" type="button" data-index-close aria-label="Close">×</button>
+  </div>
+  <p class="index-none" hidden>Nothing matches. Try a client, a place or a year.</p>
   {% for c in categories %}
   <section class="index-group">
     <div class="index-head">
       <h2 class="index-name"><a href="/{{ c.slug }}/">{{ c.name }}</a></h2>
-      {% if loop.first %}
-      <div class="index-tools">
-        <button class="index-close" type="button" data-index-close aria-label="Close">×</button>
-      </div>
-      {% endif %}
     </div>
     <div class="index-cards">
       {% for p in c.projects %}{{ indexCard(p) }}{% endfor %}

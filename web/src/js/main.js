@@ -1209,12 +1209,46 @@ if (document.querySelector('.has-hero .project-title')) {
 let picking = null;
 const sheet = document.getElementById('index');
 if (sheet) {
+  const search = sheet.querySelector('.index-search');
   const open = () => {
     if (sheet.open) return;
     document.documentElement.classList.add('has-index');
     sheet.showModal();
     sheet.scrollTop = 0;
+    // With a keyboard at hand, straight into the search; on a touch screen
+    // the dialog itself, so no keyboard comes up uninvited.
+    if (search && matchMedia('(hover: hover)').matches) search.focus({ preventScroll: true });
+    else sheet.focus({ preventScroll: true });
   };
+  // Finding a project (index.njk): every word typed must be in a card's
+  // words (name, place, client, year, credits, introduction), and its year
+  // the one picked, if one is; offerings left empty go, and a line says so
+  // when nothing matches.
+  const plain = (s) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+  let year = '';
+  const filter = () => {
+    const words = plain(search?.value ?? '').split(/\s+/).filter(Boolean);
+    let any = false;
+    for (const group of sheet.querySelectorAll('.index-group')) {
+      let shown = 0;
+      for (const card of group.querySelectorAll('.index-card')) {
+        const ok = (!year || card.dataset.year === year) && words.every((w) => card.dataset.search.includes(w));
+        card.hidden = !ok;
+        if (ok) shown++;
+      }
+      group.hidden = !shown;
+      any ||= shown > 0;
+    }
+    sheet.querySelector('.index-none').hidden = any;
+  };
+  search?.addEventListener('input', filter);
+  sheet.querySelector('.index-years')?.addEventListener('click', (e) => {
+    const b = e.target.closest('.index-year');
+    if (!b) return;
+    year = year === b.dataset.year ? '' : b.dataset.year;
+    for (const y of sheet.querySelectorAll('.index-year')) y.setAttribute('aria-pressed', String(y.dataset.year === year));
+    filter();
+  });
   const close = () => { if (sheet.open) sheet.close(); };
   sheet.addEventListener('close', () => document.documentElement.classList.remove('has-index'));
   document.addEventListener('click', (e) => {
@@ -1223,6 +1257,7 @@ if (sheet) {
   });
   addEventListener('keydown', (e) => {
     if (e.key.toLowerCase() !== 'i' || e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input, textarea, [contenteditable]')) return;
+    e.preventDefault(); // or the I lands in the search, which has the focus by then
     if (sheet.open) close(); else open();
   });
   sheet.addEventListener('click', (e) => {

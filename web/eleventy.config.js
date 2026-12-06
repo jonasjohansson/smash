@@ -47,10 +47,30 @@ function heroSrc(p) {
   return hero?.type === 'video' ? (hero.poster ?? p.cover?.src) : (hero?.src ?? p.cover?.src);
 }
 
+/** Words to find a project by in the index (main.js): lower case, no accents. */
+const plain = (s) => String(s ?? '').normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
+let clientsOf = null; // slug -> the clients' names (src/clients/clients.json)
+async function clientNames(slug) {
+  if (!clientsOf) {
+    clientsOf = {};
+    for (const c of JSON.parse(await fs.readFile('src/clients/clients.json', 'utf8'))) {
+      if (c.project) (clientsOf[c.project] ??= []).push(c.name);
+    }
+  }
+  return clientsOf[slug] ?? [];
+}
+
 /** A project as a card: in its offering's list, and in the index of every project (index.njk). */
-async function cardOf({ slug, title, caption, year, thumb, blocks }) {
+async function cardOf({ slug, title, caption, year, thumb, blocks, tags, category }) {
+  const credits = blocks.filter((b) => b.type === 'credits' || (b.type === 'text' && /^credits$/i.test(b.label ?? '')));
+  const lead = blocks.find((b) => b.type === 'text' && !/^credits$/i.test(b.label ?? ''));
   return {
     slug, title, caption, year, cover: thumb,
+    // What the index's search looks through: its name, where and for whom,
+    // the year, its clients, the names in its credits and its introduction.
+    search: plain([title, caption, year, category, ...(tags ?? []), ...(await clientNames(slug)),
+      ...credits.map((b) => (typeof b.content === 'string' ? b.content : JSON.stringify(b.items ?? b.content ?? ''))),
+      lead?.content].join(' ').replace(/https?:\S+|[[\]()*_#<>"&]/g, ' ')),
     // Its first film, for its card to play while pointed at (main.js).
     preview: blocks.find((b) => b.type === 'video')?.src ?? null,
     // Its card in the index, made here: async shortcodes render nothing
@@ -202,6 +222,9 @@ export default function (config) {
   });
   // The work in none of the offerings (no category: films, stills), listed
   // in the index after them, under More work (index.njk).
+  // The years there is work from, newest first: the index's quick filters.
+  config.addGlobalData('years', async () =>
+    [...new Set((await readProjects('projects')).filter((p) => !p.unlisted).map((p) => p.year))].sort((a, b) => b - a));
   config.addGlobalData('more', async () => {
     const projects = (await readProjects('projects')).filter((p) => !p.unlisted);
     const offerings = readCategories('categories').map((c) => c.slug);

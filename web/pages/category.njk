@@ -28,11 +28,8 @@ eleventyComputed:
   <h1 class="category-title">{% for w in c.words %}<span>{{ w }}</span>{% if not loop.last %} {% endif %}{% endfor %}</h1>
 </header>
 
-<div class="grid project-lead">
-  <div class="lead">
-    <div class="lead-text">{{ c.intro | md | safe }}</div>
-  </div>
-</div>
+{# No words under the name (Jonas, 2026-12-06): the offering's introduction
+   stays in categories/ for the page's description when shared. #}
 
 <section class="row category-projects" aria-label="Projects">
   <div class="grid category-tiles">
