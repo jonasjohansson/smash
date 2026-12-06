@@ -1226,38 +1226,38 @@ if (sheet) {
     else sheet.focus({ preventScroll: true });
   };
   // Finding a project (index.njk): every word typed must be in a card's
-  // words (name, place, client, year, credits, introduction), and its year
-  // one of those picked, if any are (several at once: Jonas, 2026-12-06);
-  // offerings left empty go, and a line says so when nothing matches.
+  // words (name, place, client, year, credits, introduction), and its
+  // offering and year among those picked in the dropdowns, if any are
+  // (several at once: Jonas, 2026-12-06); a line says so when nothing matches.
   const plain = (s) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
-  const years = new Set();
+  const picked = { offering: new Set(), year: new Set() };
   const filter = () => {
     const words = plain(search?.value ?? '').split(/\s+/).filter(Boolean);
     let any = false;
-    for (const group of sheet.querySelectorAll('.index-group')) {
-      let shown = 0;
-      for (const card of group.querySelectorAll('.index-card')) {
-        const ok = (!years.size || years.has(card.dataset.year)) && words.every((w) => card.dataset.search.includes(w));
-        card.hidden = !ok;
-        if (ok) shown++;
-      }
-      group.hidden = !shown;
-      any ||= shown > 0;
+    for (const card of sheet.querySelectorAll('.index-card')) {
+      const ok = Object.entries(picked).every(([k, set]) => !set.size || set.has(card.dataset[k]))
+        && words.every((w) => card.dataset.search.includes(w));
+      card.hidden = !ok;
+      any ||= ok;
     }
     sheet.querySelector('.index-none').hidden = any;
   };
   search?.addEventListener('input', filter);
-  // The years' dropdown closes on a click anywhere else.
-  const when = sheet.querySelector('.index-when');
-  sheet.addEventListener('click', (e) => { if (when?.open && !when.contains(e.target)) when.open = false; });
-  sheet.querySelector('.index-years')?.addEventListener('click', (e) => {
-    const b = e.target.closest('.index-year');
-    if (!b) return;
-    if (!years.delete(b.dataset.year)) years.add(b.dataset.year);
-    b.setAttribute('aria-pressed', String(years.has(b.dataset.year)));
-    when.querySelector('summary').textContent = years.size ? [...years].sort((x, y) => y - x).join(', ') : 'All years';
-    filter();
-  });
+  const menus = [...sheet.querySelectorAll('.index-when')];
+  // A dropdown closes on a click anywhere else, and when the other opens.
+  sheet.addEventListener('click', (e) => { for (const m of menus) if (m.open && !m.contains(e.target)) m.open = false; });
+  for (const m of menus) {
+    const set = picked[m.dataset.filter];
+    m.querySelector('.index-years').addEventListener('click', (e) => {
+      const b = e.target.closest('.index-year');
+      if (!b) return;
+      if (!set.delete(b.dataset.value)) set.add(b.dataset.value);
+      b.setAttribute('aria-pressed', String(set.has(b.dataset.value)));
+      const names = [...m.querySelectorAll('.index-year[aria-pressed="true"]')].map((x) => x.textContent);
+      m.querySelector('summary').textContent = names.length ? names.join(', ') : m.dataset.all;
+      filter();
+    });
+  }
   const close = () => { if (sheet.open) sheet.close(); };
   sheet.addEventListener('close', () => document.documentElement.classList.remove('has-index'));
   document.addEventListener('click', (e) => {

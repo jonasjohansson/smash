@@ -47,6 +47,12 @@ function heroSrc(p) {
   return hero?.type === 'video' ? (hero.poster ?? p.cover?.src) : (hero?.src ?? p.cover?.src);
 }
 
+// For now the unlisted projects are in the index and their offerings' pages
+// too, so the confidential ones can be seen (Jonas, 2026-12-06); still kept
+// off the landing and out of the search engines. False hides them again.
+const LIST_UNLISTED = true;
+const listedHere = (p) => !p.unlisted || LIST_UNLISTED;
+
 /** Words to find a project by in the index (main.js): lower case, no accents. */
 const plain = (s) => String(s ?? '').normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
 let clientsOf = null; // slug -> the clients' names (src/clients/clients.json)
@@ -193,7 +199,7 @@ export default function (config) {
   // The studio's offerings (categories/): under its introduction on the
   // landing, a tall picture each, leading to its own page with its projects.
   config.addGlobalData('categories', async () => {
-    const projects = (await readProjects('projects')).filter((p) => !p.unlisted);
+    const projects = (await readProjects('projects')).filter(listedHere);
     const categories = readCategories('categories');
     for (const p of projects) {
       if (p.category && !categories.some((c) => c.slug === p.category)) console.warn(`[smash] ${p.slug}'s category '${p.category}' is no offering, so it is under More work`);
@@ -214,7 +220,7 @@ export default function (config) {
         projects: await Promise.all(projects.filter((p) => p.category === c.slug).map(cardOf)),
         // Its projects' card pictures, to go by in its card on the landing
         // while pointed at (main.js).
-        slides: await Promise.all(projects.filter((p) => p.category === c.slug && p.thumb).map((p) => imageSrc(p.thumb.src, 1280, 'webp'))),
+        slides: await Promise.all(projects.filter((p) => p.category === c.slug && p.thumb && !p.unlisted).map((p) => imageSrc(p.thumb.src, 1280, 'webp'))),
         // Shared, its picture through the mark, as its page opens.
         description: summary(c.intro), og: await ogImage(block.src, { mark: true }),
       };
@@ -226,7 +232,7 @@ export default function (config) {
   config.addGlobalData('years', async () =>
     [...new Set((await readProjects('projects')).filter((p) => !p.unlisted).map((p) => p.year))].sort((a, b) => b - a));
   config.addGlobalData('more', async () => {
-    const projects = (await readProjects('projects')).filter((p) => !p.unlisted);
+    const projects = (await readProjects('projects')).filter(listedHere);
     const offerings = readCategories('categories').map((c) => c.slug);
     return Promise.all(projects.filter((p) => !offerings.includes(p.category)).map(cardOf));
   });
