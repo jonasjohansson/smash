@@ -19,7 +19,7 @@ credits:
   - role: "Music"
     names: "[Joseph Wilkinson](https://www.josephwilkinson.com)"
   - role: "Sound effects"
-    names: "Carl Prutti"
+    names: "Robin Carlheim"
   - role: "Animation of the pigs"
     names: "[Pixune Studios](https://pixune.com/)"
   - role: "Post-production"
