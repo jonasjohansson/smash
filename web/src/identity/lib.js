@@ -4,7 +4,7 @@
 export const INK = '#0e0c0b';
 export const PAPER = '#ecebe6';
 // The studio's current palette, for reference.
-export const BROWN = '#1f1915';
+export const BROWN = '#251a12'; // the site's ground (main.css)
 export const CREAM = '#f3efe8';
 export const YELLOW = '#f7be04';
 

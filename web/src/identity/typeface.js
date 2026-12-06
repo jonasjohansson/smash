@@ -1,14 +1,14 @@
-// The SMASH typeface: SMASH's own, drawn from the mark (web/src/typeface/), for very special occasions (Jonas, 2026-10-01: "i think
-// the smash typeface is mostly for very special occassions we wont use it
-// primiarly", "but i thought the smash typeface could have a section on the
-// page"). A line to set in it with its five axes; its
-// specimen; its axes at their least, the mark's and their most; and three
-// occasions: the wordmark beside SMASH typed in the face (the face is the
-// mark's letters), a number at its widest, a name at its tallest. The pieces
-// and their styles are the Typography section's (type.js).
+// The SMASH typeface: SMASH's own, drawn from the mark (web/src/typeface/). First for very special occasions
+// (Jonas, 2026-10-01: "i think the smash typeface is mostly for very special occassions", "but i thought the
+// smash typeface could have a section on the page"); since 2026-12-06 it sets every project's title over its
+// picture. A line to set in it with its five axes, tied to the live mark's (the typeface makes the mark and the
+// mark the typeface); its specimen; its axes at their least, the mark's and their most; project titles as the
+// site sets them, one height across the page's width; and three occasions: the wordmark beside SMASH typed in
+// the face (the face is the mark's letters), a number at its widest, a name at its tallest. The pieces and their
+// styles are the Typography section's (type.js).
 
 import * as original from './directions/original.js';
-import { STYLE as TYPE_STYLE, sheet, fig, mark, settings, SMASH_DEFAULTS, AXES, METRICS, CAPS, FIGURES, MARKS_, f } from './type.js';
+import { STYLE as TYPE_STYLE, sheet, fig, mark, settings, fitTitles, SMASH_DEFAULTS, AXES, METRICS, CAPS, FIGURES, MARKS_, f } from './type.js';
 
 // Words set to a measure, their advance widths per em (read from the font with fontTools).
 const WIDTHS = {
@@ -46,6 +46,14 @@ function fitted(word, key, axes) {
   return `<svg class="ty-number" viewBox="0 0 860 ${f(tall)}" aria-label="${word}"><text x="0" y="${f(tall)}" font-family="SMASH" font-size="${f(size)}" style="font-variation-settings:${settings({ ...SMASH_DEFAULTS, ...axes })}" textLength="860" lengthAdjust="spacing" fill="currentColor">${word}</text></svg>`;
 }
 
+// Three titles of the site, short to long, each with its picture through the letters, as the site sets them in a
+// window 1440 × 900 (the letters 0.259 of the width high). The shortest titles (Jagad, Lego) meet the axes' ends
+// and stand taller; these three show the room between.
+const TITLES = [['Resonance', '08-resonance.webp'], ['Sala Hjärtslag', 'smash-sala-hjartslag.webp'], ['Vi kommer i fred', 'smash-vi-kommer-i-fred.webp']];
+const TITLES_HTML = `<div class="ty-art tf-titles">${TITLES.map(([word, file]) => `
+        <div class="tf-title"><div class="ty-fit" data-word="${word}" data-tall="0.259" data-pic="${new URL(`./img/${file}`, import.meta.url).href}"></div><p class="ty-meta">${word} · <span class="ty-fit-axes"></span></p></div>`).join('')}
+      </div>`;
+
 const AXES_HTML = `<div class="ty-art ty-axes">${AXES.map(([name, tag, vals]) => `
         <p class="ty-meta ty-axes-name">${name}<br><span>${tag} · ${vals[0]} to ${vals.at(-1)}</span></p>
         ${vals.map((v) => `<div class="ty-axes-cell"><p class="ty-smash ty-hi" style="font-variation-settings:${settings({ ...SMASH_DEFAULTS, [tag]: v })}">Stockholm</p><p class="ty-meta">${v}${v === SMASH_DEFAULTS[tag] ? ' · the mark' : ''}</p></div>`).join('')}`).join('')}
@@ -80,6 +88,8 @@ const STYLE = `
 #typeface .tf-typed-art { aspect-ratio: auto; padding: 4% 5%; }
 #typeface .tf-typed { display: block; width: 100%; height: auto; overflow: visible; }
 #typeface .tf-svg-label { font: 400 17px "Neue Montreal", "Helvetica Neue", Arial, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; fill: currentColor; opacity: 0.6; }
+#typeface .tf-titles { padding: 3.5%; display: grid; gap: 3.4cqw; }
+#typeface .tf-title .ty-meta { margin-top: 1.4cqw; font-size: 1.1cqw; opacity: 0.7; }
 #typeface .ty-poster.tf-occasion .ty-title { --s: 9cqw; }
 #typeface .ty-poster.tf-occasion .ty-text { font-size: 6.2cqw; line-height: 1.12; margin-top: 3cqw; }
 `;
@@ -105,12 +115,16 @@ export const HTML = `
         name: 'SMASH', face: 'smash', word: 'Resonance', cols: 7,
         measure: { lines: ['cap', 'base', 'desc'], labels: { cap: 'Cap height 700 · one case' }, settings: settings(SMASH_DEFAULTS) },
         by: 'Our own, drawn from the mark · variable: weight, width, crossbar, roundness, height · version 0.000',
-        role: 'For very special occasions · always in capitals · its defaults the mark\'s',
+        role: 'Every project\'s title, its picture through the letters · and occasions · always in capitals · its defaults the mark\'s',
         set: CAPS + FIGURES + MARKS_,
       }), 'Specimen · the SMASH typeface at its defaults')}
     </div>
     <div class="ty-row">
       ${fig(AXES_HTML, 'Its five axes: each at its least, the mark\'s and its most')}
+    </div>
+    <p class="label ty-group">On the site</p>
+    <div class="ty-row">
+      ${fig(TITLES_HTML, 'Project titles, as on the site at 1440 × 900: as wide as the page and one height, the width and height axes taking up the difference')}
     </div>
     <p class="label ty-group">Occasions</p>
     <div class="ty-row">
@@ -204,7 +218,7 @@ export function mount(section) {
   if (Number(document.body.dataset.pixel)) draw();
   document.addEventListener('identity-pixel', draw);
   return {
-    ready: document.fonts.load('100px SMASH').then(() => true, () => true),
+    ready: fitTitles(section).then(() => true),
     pause() {},
     resume() {},
     destroy() {

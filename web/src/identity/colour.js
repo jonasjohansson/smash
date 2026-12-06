@@ -27,12 +27,12 @@ export const ACCENTS = [
 ];
 // The earth the hyper colours sit on: the warm brown ground, black, and the type.
 export const EARTH = [
-  { name: 'Ground', hex: '#1f1915' },
+  { name: 'Ground', hex: '#251a12' }, // the site's, a richer brown than #1f1915 (Jonas, 2026-12-06)
   { name: 'Black', hex: '#000000' },
   { name: 'Type', hex: '#f3efe8' },
 ];
 const STEPS = ['Base', 'Dark 1', 'Dark 2', 'Dark 3'];
-const GROUND = '#1f1915';
+const GROUND = '#251a12';
 const TYPE = '#f3efe8';
 const BLACK = '#000000';
 const WHITE = '#ffffff';

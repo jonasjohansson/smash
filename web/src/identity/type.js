@@ -1,14 +1,15 @@
-// Typography: the site's own type. Druk (Commercial Type) for titles, always
-// in capitals (Jonas, 2026-10-01: "i think druk is great", and 2026-10-03,
-// "go with druk"); only its trial is in the library, without Å Ä Ö, & and
-// the brackets, which Anton, its stand-in until then, sets, scaled to Druk's
-// capitals (main.css, identity.css: "Druk Fill"); Anton beside it as Druk's
-// free Google Fonts alternative (Jonas, 2026-10-03: "it should show both as
-// anton is the google font alternative"); Neue
-// Montreal for labels, captions and small text; Season Mix for what tells a
-// project at length, its lead and its story (Jonas, 2026-10-01, after trying
-// the site without it: "i think we prefer the season mix"). SMASH's own
-// typeface, for very special occasions ("we wont use it primiarly"), has a
+// Typography: the site's own type. Druk (Commercial Type) for titles and
+// headings, always in capitals (Jonas, 2026-10-01: "i think druk is great",
+// and 2026-10-03, "go with druk"; licensed, 2026-12-06: "we have it all"):
+// its Heavy set from the trial's outlines, what the trial lacks from the
+// licensed web build, Å Ä Ö from Anton (main.css, identity.css: "Druk
+// Fill"); Anton beside it, Druk's stand-in where Druk can't go (Google
+// Slides and Docs; Jonas, 2026-10-03: "it should show both as anton is the
+// google font alternative"); Neue Montreal for labels, captions and small
+// text; Season Mix for what tells a project at length, its lead, its story
+// and its credits (Jonas, 2026-10-01: "i think we prefer the season mix").
+// SMASH's own typeface sets every project's title over its picture (since
+// 2026-12-06; main.js: fitTitle, which fitTitle here follows) and has a
 // section of its own (typeface.js), which borrows this one's pieces and
 // styles. Then, as Jonas asked ("more like type specimens and then some
 // typography compositions ... with various versions of the logo and
@@ -70,6 +71,7 @@ export const mark = (kind, cls = '') => `<span class="ty-mk ${cls}" data-mk="${k
 
 // Resonance's own words, for the scale and the slide.
 const RESONANCE = 'Interactive projection mapping on Uppsala Town Hall, where the public could paint the facade in colour.';
+const STORY = 'We wanted a piece that the young and the old would both want to play. Resonance began with the ocean, a fragile system shaped by countless small forces, our own among them.';
 const HOW = 'Four weatherproofed touch pads with embedded lighting were placed in the main square, built to handle snow, rain, and countless jumps. Each pad triggered a colour ripple across the facade, animating an ocean scene on the building\'s surface. When all four pads were activated at once, a final sequence of light and music played out.';
 
 // The faces ------------------------------------------------------------------
@@ -136,17 +138,17 @@ export const settings = (o) => Object.entries(o).map(([k, v]) => `'${k}' ${v}`).
 const SPECIMENS = `
     <div class="ty-row">
       ${fig(sheet({
-        name: 'Druk', face: 'druk', word: 'JAGAD', cols: 8, measure: { lines: ['cap', 'base', 'desc'] },
-        by: 'Berton Hasebe · Commercial Type · the trial, Heavy, to be licensed',
-        role: 'Titles · always in capitals · line height 0.92',
-        set: CAPS.slice(0, 26) + FIGURES + '?!.,', // what the trial has
+        name: 'Druk', face: 'druk', word: 'JAGAD', cols: 7, measure: { lines: ['cap', 'base', 'desc'] },
+        by: 'Berton Hasebe · Commercial Type · licensed · Heavy',
+        role: 'Titles and headings: a collection, the team, Let\'s work together · always in capitals · line height 0.92',
+        set: CAPS + FIGURES + MARKS_,
       }), 'Specimen · Druk')}
     </div>
     <div class="ty-row">
       ${fig(sheet({
         name: 'Anton', face: 'anton', word: 'HARPA', cols: 7, measure: { lines: ['cap', 'base', 'desc'] },
         by: 'Vernon Adams · Google Fonts · free, SIL Open Font License',
-        role: 'Druk\'s Google Fonts alternative · always in capitals · line height 0.92',
+        role: 'Druk\'s stand-in where Druk can\'t go: Google Slides, Docs · on the site, Druk\'s Å Ä Ö · always in capitals',
         set: CAPS + FIGURES + MARKS_,
       }), 'Specimen · Anton')}
     </div>
@@ -169,17 +171,81 @@ const SPECIMENS = `
     </div>
     <div class="ty-row">
       ${fig(`<div class="ty-art ty-scale">
-        <p class="ty-meta ty-scale-spec">Label<br><span>Neue Montreal 12 · capitals · tracked 6 %</span></p>
-        <p class="ty-meta ty-scale-label">Uppsala Town Hall · 2024</p>
-        <p class="ty-meta ty-scale-spec">Title<br><span>Druk 104 · line height 0.97 · capitals</span></p>
-        <h3 class="ty-title ty-scale-title">Resonance</h3>
-        <p class="ty-meta ty-scale-spec">Lead and story<br><span>Season Mix 46 · line height 1.15</span></p>
+        <p class="ty-meta ty-scale-spec">Title<br><span>SMASH 720 · as wide as the page, one height on every page · capitals</span></p>
+        <div class="ty-fit" data-word="Resonance" data-tall="0.259"></div>
+        <p class="ty-meta ty-scale-spec">Heading<br><span>Druk 106 · line height 0.92 · capitals</span></p>
+        <h3 class="ty-title ty-scale-title">Immersive Architecture</h3>
+        <p class="ty-meta ty-scale-spec">Lead<br><span>Season Mix 48 · line height 1.12</span></p>
         <p class="ty-text ty-scale-lead">${RESONANCE}</p>
-        <p class="ty-meta ty-scale-spec">Small text<br><span>Neue Montreal 16 · line height 1.5</span></p>
+        <p class="ty-meta ty-scale-spec">Story and credits<br><span>Season Mix 36 · line height 1.16 · the credits dimmed</span></p>
+        <div><p class="ty-text ty-scale-story">${STORY}</p><p class="ty-text ty-scale-story ty-dim">Creative direction Ash Reed · Producer Veronica Reed</p></div>
+        <p class="ty-meta ty-scale-spec">Small text<br><span>Neue Montreal 14 to 16 · line height 1.5</span></p>
         <p class="ty-text ty-scale-text">Made with Rose Hallgren, for Allt Ljus på Uppsala. The facade was drone-scanned to build a digital replica, and a laser-cut scale model of the building served for testing the projection.</p>
+        <p class="ty-meta ty-scale-spec">Label<br><span>Neue Montreal 12 · capitals · tracked 6 %</span></p>
+        <p class="ty-meta ty-scale-label">Immersive Architecture · 2024</p>
       </div>`, 'Specimen · the scale, as on the site at 1440 px')}
     </div>
 `;
+
+// Project titles, as the site sets them -----------------------------------------
+
+// The SMASH typeface at weight 720, as wide as the page, its letters one height on every page: the height axis
+// takes up the difference (300 to 720), and past it the width axis (70 to 175); a title too short for both
+// stands taller, at most half as tall again (main.js: fitTitle, which this follows, in any one unit).
+const TITLE_WGHT = 720;
+const WIDTH_AXIS = [70, 175];
+const HEIGHT_AXIS = [300, 720];
+const MAX_TALL = 1.5;
+let probe = null;
+/** A word's advance in ems, set as a title at the given width. */
+function perEm(word, wdth) {
+  if (!probe) { probe = document.createElement('span'); probe.setAttribute('aria-hidden', 'true'); document.body.appendChild(probe); }
+  probe.style.cssText = `position:absolute;left:-99999px;top:0;white-space:nowrap;font:400 100px SMASH;font-variation-settings:"wght" ${TITLE_WGHT}, "wdth" ${wdth}`;
+  probe.textContent = word;
+  return probe.getBoundingClientRect().width / 100;
+}
+/** A title's size and axes: as wide as room, its letters tall high. */
+export function fitTitle(word, room, tall) {
+  const base = tall / 0.7; // the size at which the mark's height (471) draws the letters tall high
+  const fit = (w) => room / (base * perEm(word, w));
+  const hght = (w) => 471 / fit(w);
+  const [lowest, highest] = HEIGHT_AXIS;
+  let w = 100;
+  if (hght(w) < lowest || hght(w) > highest) {
+    const target = hght(w) < lowest ? lowest : highest;
+    let [lo, hi] = target === lowest ? [100, WIDTH_AXIS[1]] : [WIDTH_AXIS[0], 100];
+    for (let i = 0; i < 12; i++) { const mid = (lo + hi) / 2; if (hght(mid) < target) lo = mid; else hi = mid; }
+    w = target === lowest ? hi : lo;
+  }
+  let fitted = fit(w);
+  const h = Math.min(highest, Math.max(lowest, 471 / fitted));
+  fitted = Math.min(fitted, (MAX_TALL * 471) / h);
+  return { size: base * fitted, wdth: w, hght: h };
+}
+let pics = 0;
+/**
+ * Every .ty-fit in root drawn: its word in capitals as wide as its box, the letters data-tall of that width high,
+ * in the type's colour or with the picture data-pic through them (as main.css, its first side bearing taken
+ * back). Its axes go to the .ty-fit-axes beside it, if there is one. Once the typeface is loaded.
+ */
+export function fitTitles(root) {
+  const draw = () => {
+    for (const el of root.querySelectorAll('.ty-fit[data-word]')) {
+      const W = 1000;
+      const word = el.dataset.word.toUpperCase();
+      const { size, wdth, hght } = fitTitle(word, W, Number(el.dataset.tall) * W);
+      const cap = (0.7 * size * hght) / 471;
+      const id = `ty-pic-${pics++}`;
+      const pattern = el.dataset.pic ? `<defs><pattern id="${id}" patternUnits="userSpaceOnUse" width="${W}" height="${f(cap)}"><image href="${el.dataset.pic}" width="${W}" height="${f(cap)}" preserveAspectRatio="xMidYMid slice"/></pattern></defs>` : '';
+      el.innerHTML = `<svg class="ty-fitted" viewBox="0 0 ${W} ${f(cap)}" role="img" aria-label="${el.dataset.word}">${pattern}`
+        + `<text x="${f(-wdth * 0.00009 * size)}" y="${f(cap)}" font-family="SMASH" font-size="${f(size)}" style="font-variation-settings:'wght' ${TITLE_WGHT}, 'wdth' ${f(wdth)}, 'HGHT' ${f(hght)}" fill="${el.dataset.pic ? `url(#${id})` : 'currentColor'}">${word}</text></svg>`;
+      const axes = el.parentElement.querySelector('.ty-fit-axes');
+      if (axes) axes.textContent = `Width ${Math.round(wdth)} · height ${Math.round(hght)}`;
+    }
+  };
+  if (document.fonts.check('100px SMASH')) { draw(); return Promise.resolve(); }
+  return document.fonts.load('100px SMASH').then(draw, draw);
+}
 
 // Compositions ----------------------------------------------------------------
 
@@ -245,13 +311,11 @@ const COMPOSITIONS = `
 
 const IN_USE = `
     <div class="ty-row">
-      ${fig(`<div class="ty-art ty-web ty-shade">
-        ${photo(RESONANCE_PHOTO, '50% 40%')}
-        <div class="ty-web-bar">${mark('symbol', 'ty-hi')}<p class="ty-meta">hello@smash.studio</p></div>
-        <div class="ty-web-hero">
-          <div><p class="ty-meta">Uppsala Town Hall · 2024</p><h3 class="ty-title">Resonance</h3></div>
-          <p class="ty-text">${RESONANCE}</p>
-        </div>
+      ${fig(`<div class="ty-art ty-web">
+        <div class="ty-fit" data-word="Resonance" data-tall="0.233" data-pic="${pic(RESONANCE_PHOTO)}"></div>
+        <p class="ty-text ty-web-lead">${RESONANCE}</p>
+        <p class="ty-text ty-web-story">${STORY}</p>
+        ${mark('wordmark', 'ty-hi ty-web-mark')}
       </div>`, 'Website · a project')}
     </div>
     <div class="ty-row three">
@@ -378,9 +442,15 @@ export const STYLE = `
 :is(#type, #typeface) .ty-scale-spec { font-size: 0.95cqw; opacity: 0.7; }
 :is(#type, #typeface) .ty-scale-spec span { opacity: 0.8; }
 :is(#type, #typeface) .ty-scale-label { font-size: 0.83cqw; }
-:is(#type, #typeface) .ty-scale-title { --s: 7.2cqw; line-height: 0.97; }
-:is(#type, #typeface) .ty-scale-lead { font-size: 3.2cqw; line-height: 1.15; max-width: 28ch; }
-:is(#type, #typeface) .ty-scale-text { font-family: var(--nm); font-size: 1.11cqw; line-height: 1.5; max-width: 60ch; }
+:is(#type, #typeface) .ty-scale-title { --s: 7.36cqw; }
+:is(#type, #typeface) .ty-scale-lead { font-size: 3.33cqw; line-height: 1.12; max-width: 28ch; }
+:is(#type, #typeface) .ty-scale-story { font-size: 2.5cqw; line-height: 1.16; max-width: 36ch; }
+:is(#type, #typeface) .ty-scale-story + .ty-scale-story { margin-top: 1.2cqw; }
+:is(#type, #typeface) .ty-dim { opacity: 0.55; }
+:is(#type, #typeface) .ty-scale-text { font-family: var(--nm); font-size: 1cqw; line-height: 1.5; max-width: 60ch; }
+/* A project's title, fitted (fitTitles): an SVG as wide as its box. */
+:is(#type, #typeface) .ty-fit { min-width: 0; }
+:is(#type, #typeface) .ty-fitted { display: block; width: 100%; height: auto; overflow: visible; }
 
 /* Compositions */
 :is(#type, #typeface) .ty-count { justify-content: space-between; }
@@ -419,15 +489,12 @@ export const STYLE = `
 :is(#type, #typeface) .ty-folio .ty-mk { width: 2.2cqw; }
 :is(#type, #typeface) .ty-folio-right { justify-content: space-between; }
 
-/* In use: a project's page on the site */
-:is(#type, #typeface) .ty-web { aspect-ratio: 16 / 9; }
-:is(#type, #typeface) .ty-web-bar { position: absolute; top: 3cqw; left: 3cqw; right: 3cqw; display: flex; justify-content: space-between; align-items: center; }
-:is(#type, #typeface) .ty-web-bar .ty-mk { width: 5.4cqw; }
-:is(#type, #typeface) .ty-web-hero { position: absolute; left: 3cqw; right: 3cqw; bottom: 3cqw; display: grid; grid-template-columns: minmax(0, 1fr) 32cqw; align-items: end; gap: 3cqw; }
-:is(#type, #typeface) .ty-web-hero .ty-title { --s: 14cqw; margin-bottom: -1.1cqw; }
-:is(#type, #typeface) .ty-web-hero .ty-text { font-size: 1.9cqw; line-height: 1.2; }
-:is(#type, #typeface) .ty-web .ty-meta { font-size: 1.2cqw; }
-:is(#type, #typeface) .ty-web-hero .ty-meta { margin-bottom: 1.2cqw; }
+/* In use: a project's page on the site, at 1440 × 810: its title over the page's width, the picture through its
+   letters; the lead and the story under it; the mark in the corner. */
+:is(#type, #typeface) .ty-web { aspect-ratio: 16 / 9; padding: 1.75%; }
+:is(#type, #typeface) .ty-web-lead { margin-top: 8.6cqw; font-size: 3.33cqw; line-height: 1.12; max-width: 47cqw; }
+:is(#type, #typeface) .ty-web-story { margin-top: 2.5cqw; font-size: 2.5cqw; line-height: 1.16; max-width: 64cqw; }
+:is(#type, #typeface) .ty-web-mark { position: absolute; right: 1.75cqw; bottom: 1.75cqw; width: 5.2cqw; }
 
 /* Posters, A-sized */
 :is(#type, #typeface) .ty-poster { aspect-ratio: 1 / 1.4142; padding: 7%; display: flex; flex-direction: column; justify-content: space-between; }
@@ -524,8 +591,9 @@ export function mount(section) {
   if (Number(document.body.dataset.pixel)) draw();
   document.addEventListener('identity-pixel', draw);
   apply();
+  const fitted = fitTitles(section);
   return {
-    ready: Promise.resolve(),
+    ready: fitted,
     set({ treat = state.treat } = {}) { state.treat = treat; apply(); },
     pause() {},
     resume() {},

@@ -48,11 +48,15 @@ also draws the favicons, on whole pixels). The stills, the motion and its MP4, a
   comes in as its signed distance (`field.js`); the shaders are `techniques.js`. The bar swaps in the modular mark
   and inverts; a click shows a tile wide; each has its MP4.
 - `type.js` (after the sequence, folded to a line since 2026-10-14, loaded when opened): the site's own type. Druk for titles, always in capitals (Jonas, 2026-10-01: "i think
-  druk is great"; 2026-10-03: "go with druk"), its trial for now, Anton setting what the trial lacks; Anton beside it, its Google Fonts alternative; Neue Montreal for
+  druk is great"; 2026-10-03: "go with druk"; licensed, 2026-12-06: "we have it all"), its Heavy from the trial's outlines (the finished,
+  kerned drawing), what they lack from the licensed web build of Druk Heavy, Å Ä Ö from Anton ("Druk Fill" in `main.css`
+  and `identity.css`); Anton beside it, Druk's stand-in where Druk can't go (Google Slides and Docs); Neue Montreal for
   labels, captions and small text; Season Mix for what tells a project, its lead and its story (Jonas, 2026-10-01,
   after the site had tried Neue Montreal there: "i think we prefer the season mix"). Type
   specimens, then compositions with the marks, as Jonas asked: a sheet per face (a word with its measures drawn across
-  it, read from the font files; its characters; who made it and its licence) and the scale, as on the site; five
+  it, read from the font files; its characters; who made it and its licence) and the scale, as on the site at 1440 px
+  (the project's title in the SMASH typeface, fitted as `main.js` fits it: `fitTitle` here; a heading in Druk; the lead,
+  story and credits in Season Mix; small text and labels in Neue Montreal); five
   compositions, each
   with another version of the mark (400 for Sala with the S on its side, three words with the square S, Dome
   Conductor's lead with the modular mark, Jagad with the wordmark in pixels of 10, a spread for Vi kommer i fred with
@@ -63,10 +67,13 @@ also draws the favicons, on whole pixels). The stills, the motion and its MP4, a
   `python3 web/scripts/identity-samples.py [treatment ...]` renders every piece as a JPEG and all of them as a PDF,
   black and white and yellow by default, in `samples/` (served at `/identity/samples/` and linked from the section;
   a direct link to a file skips the site's password).
-- `typeface.js` (after the type, folded too): SMASH's own typeface (`typeface/SMASH-VF.ttf`, the site's `/typeface/`), for very
-  special occasions (Jonas, 2026-10-01), a section of its own: a line to set in it with its five axes (weight, width,
-  crossbar, roundness, height; "The mark's" puts them back), its letters and its stylistic set; its specimen; its
-  axes each at its least, the mark's and its most; and three occasions: the wordmark beside SMASH typed in the face
+- `typeface.js` (after the live mark): SMASH's own typeface (`typeface/SMASH-VF.ttf`, the site's `/typeface/`; its Glyphs
+  file and its sources as UFOs, `SMASH-sources.zip`, made from it with `glyphs2ufo`), first for very special occasions
+  (Jonas, 2026-10-01), since 2026-12-06 every project's title over its picture; a section of its own: a line to set in it
+  with its five axes (weight, width, crossbar, roundness, height; "The mark's" puts them back) and its switches
+  (alternates, joins), the sliders tied to the live mark's both ways; its letters and its stylistic set; its specimen;
+  its axes each at its least, the mark's and its most; three project titles as the site sets them (Resonance, Sala
+  Hjärtslag, Vi kommer i fred: one height across the page's width, each with its width and height); and three occasions: the wordmark beside SMASH typed in the face
   at its defaults (the face is the mark's letters), 400 for Sala at its widest, Jagad at its widest and tallest. It
   borrows the type section's pieces and styles.
 - `colour.js` (at the very bottom, after the sequence): the one section in colour, on Jonas's idea of hyper colours,
