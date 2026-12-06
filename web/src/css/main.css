@@ -659,7 +659,7 @@ main > .project ~ .project .has-hero .project-title { padding-top: calc(var(--ro
 /* The index (index.njk): every project at once, by offering, over the page,
    which holds still under it. */
 .has-index { overflow: hidden; }
-.index-sheet { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: var(--margin) var(--margin) var(--row-gap); border: 0; background: color-mix(in oklab, var(--ground) 94%, transparent); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.index-sheet { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: var(--margin); border: 0; background: color-mix(in oklab, var(--ground) 94%, transparent); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
 .index-sheet:focus, .index-name a:focus { outline: none; } /* no blue ring round the dialog or an offering's name (Jonas, 2026-12-06) */ /* it takes the focus itself as it opens, not its first link */
 .index-sheet::backdrop { background: rgb(0 0 0 / 0.4); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .index-sheet[open] { animation: index-in 0.35s var(--ease); }
