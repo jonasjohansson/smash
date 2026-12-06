@@ -56,7 +56,7 @@ const FADE = 800; // ms a picture takes to fade in at rest; none once a cut is t
 const CUT_FROM = 260;
 
 const DIVE_DEFAULTS = {
-  auto: false, // the pictures change by themselves (the tempo below); off, one picture, still: the poster's project's hero (Jonas, 2026-12-06)
+  auto: false, // the pictures change by themselves (the tempo below); off, one picture, still: a project's hero, picked at random as the page opens (landing.njk) (Jonas, 2026-12-06)
   film: false, // the reel (cut from the project films) behind the mark at all; off, the fast cut of every picture runs all the way
   videoFromStart: true, // with the film on: play it behind the mark from the start instead of the opening slideshow
   aperture: false, // on: the opening of /next/ in the dive's place (below), the mark on the grid, opened, not flown into

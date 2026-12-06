@@ -1,13 +1,23 @@
 ---
 layout: base.njk
 ---
-{# Every image of every project, shuffled and cut fast behind the mark.
-   The frame list is built in eleventy.config.js (async shortcodes lose
-   arguments inside layouts). Scrolling dives into the mark, the length of
-   the track, and goes on into the studio (main.js); v2's glass does not. #}
+{# One project's hero behind the mark, a different one at random on each
+   visit (Jonas, 2026-12-06), picked as the page is read (below), before
+   any picture loads; without JavaScript, the poster. The heroes are listed
+   in eleventy.config.js (async shortcodes lose arguments inside layouts).
+   Scrolling dives into the mark, the length of the track, and goes on into
+   the studio (main.js); v2's glass does not. #}
+<script type="application/json" id="frames">{{ frames | dump | safe }}</script>
 <a class="stage"{% if renderer %} data-renderer="{{ renderer }}"{% endif %} href="/{{ poster.slug }}/" data-stage aria-label="SMASH — see the work">
   <div class="slide">
-    <img src="{{ poster.src }}" alt="" fetchpriority="high" data-frame>
+    <img alt="" fetchpriority="high" data-frame><noscript><img src="{{ poster.src }}" alt=""></noscript>
+    <script>{
+      const f = JSON.parse(document.getElementById('frames').textContent).filter(Boolean);
+      const one = f[Math.floor(Math.random() * f.length)] || {};
+      const img = document.currentScript.parentNode.querySelector('[data-frame]');
+      img.src = one[matchMedia('(max-width: 720px)').matches ? 's' : 'l'] || '{{ poster.src }}';
+      if (one.slug) img.closest('[data-stage]').href = '/' + one.slug + '/';
+    }</script>
     <video class="reel" muted loop playsinline preload="none" aria-hidden="true" data-reel>
       {# Cut from every project film on the site at each deploy (scripts/reel.mjs). #}
       <source src="/reel/cases.mp4" type="video/mp4">
@@ -140,4 +150,3 @@ layout: base.njk
    off the mark at rest, and a screen on, the page is back at its top. #}
 <div class="loop-tail" data-loop aria-hidden="true"></div>
 {% endif %}
-<script type="application/json" id="frames">{{ frames | dump | safe }}</script>
