@@ -39,10 +39,15 @@ async function imageSrc(src, width = 640, format = 'jpeg') {
   return (sizes.filter((s) => s.width <= width).at(-1) ?? sizes[0]).url;
 }
 
-/** The picture a project's title is filled with: its hero's, or the poster of its hero film, else its cover. */
+/** A project's hero picture: its first picture, or the poster of its first film, else its cover. */
+function heroSrc(p) {
+  const hero = (p.rows ?? compose(p)).hero;
+  return hero?.type === 'video' ? (hero.poster ?? p.cover?.src) : (hero?.src ?? p.cover?.src);
+}
+
+/** The picture a project's title is filled with: its hero's. */
 async function heroFill(p) {
-  const hero = p.rows.hero;
-  const src = hero?.type === 'video' ? (hero.poster ?? p.cover?.src) : (hero?.src ?? p.cover?.src);
+  const src = heroSrc(p);
   return src ? imageSrc(src, 2000, 'webp') : null;
 }
 
@@ -98,20 +103,21 @@ export default function (config) {
       };
     }));
   });
-  // The landing's slideshow: every image of every project, at two sizes, and
-  // a third for the one the dive lands on, full screen.
+  // The landing's slideshow: each project's hero picture, the one its page
+  // opens on (Jonas, 2026-12-06: not every picture), at two sizes, and a
+  // third for the one the dive lands on, full screen.
   config.addGlobalData('frames', async () => {
     const projects = await readProjects('projects');
     const frames = [];
     for (const p of projects) {
-      for (const b of p.blocks.filter((b) => b.type === 'image')) {
-        frames.push({
-          slug: p.slug,
-          s: await imageSrc(b.src, 640, 'webp'),
-          l: await imageSrc(b.src, 1280, 'webp'),
-          x: await imageSrc(b.src, 2000, 'webp'),
-        });
-      }
+      const src = heroSrc(p);
+      if (!src) continue;
+      frames.push({
+        slug: p.slug,
+        s: await imageSrc(src, 640, 'webp'),
+        l: await imageSrc(src, 1280, 'webp'),
+        x: await imageSrc(src, 2000, 'webp'),
+      });
     }
     return frames;
   });
