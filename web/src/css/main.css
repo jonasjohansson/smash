@@ -157,7 +157,7 @@ body::after {
   --logo-top: max(16px, var(--margin), env(safe-area-inset-top));
   position: fixed;
   top: var(--logo-top);
-  left: max(var(--margin), env(safe-area-inset-left));
+  right: max(var(--margin), env(safe-area-inset-right)); /* top right, over the headline's empty side (Jonas, 2026-12-06) */
   z-index: 0;
   width: clamp(56px, 7vw, 108px);
   color: var(--accent);
