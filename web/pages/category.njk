@@ -31,6 +31,7 @@ eleventyComputed:
 {# What the offering is, under its name (back on 2026-12-06). #}
 <div class="grid project-lead">
   <div class="lead">
+    {% if c.label %}<p class="label">{{ c.label }}</p>{% endif %}{# its tagline (Jonas, 2026-12-06) #}
     <div class="lead-text">{{ c.intro | md | safe }}</div>
   </div>
 </div>

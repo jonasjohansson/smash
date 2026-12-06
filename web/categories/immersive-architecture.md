@@ -1,8 +1,7 @@
 ---
 name: Immersive Architecture
+label: "Buildings that talk back"
 order: 1
 picture: /projects/resonance/02.jpg
 ---
-We start from the building. A town hall, a synagogue, a five-storey facade: each piece is drawn to its surface's own lines, so the architecture becomes the story rather than a screen for it.
-
-Then we open it to the people in front of it. They paint a facade in colour, chase celebrities through its windows, or watch four hundred years of a town's history pass over its walls.
+A town hall, a synagogue, a five-storey facade. We draw each piece to the building’s own lines, from the first survey to the festival’s last night, so the architecture becomes the story. The people in front of it take part: they paint it in colour, chase celebrities through its windows, watch four hundred years pass over its walls.
