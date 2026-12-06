@@ -5,6 +5,13 @@ smash: true
 category: originals
 caption: "Nolhaga Slott, Alingsås"
 tags: []
+credits:
+  - role: "Client"
+    names: "[Lights in Alingsås](https://lightsinalingsas.se/)"
+  - role: "Shown"
+    names: "2 October to 1 November 2026"
+  - role: "Photography and film"
+    names: "Lights in Alingsås, SMASH"
 blocks:
   - type: image
     src: /projects/orpheus-sings/adonis.jpg
@@ -74,8 +81,4 @@ blocks:
     src: /projects/orpheus-sings/park.jpg
     size: half-right
     alt: The castle from the air at night, its front covered in flowers, with purple trees around it and the town behind.
-  - type: text
-    label: "Credits"
-    fontSize: small
-    content: Made for [Lights in Alingsås](https://lightsinalingsas.se/), 2 October to 1 November 2026. Photos and film by the festival and SMASH.
 ---

@@ -5,6 +5,19 @@ smash: true
 category: originals
 caption: "YWCA building, Cincinnati"
 tags: []
+credits:
+  - role: "Shown"
+    names: "BLINK, Cincinnati, 8 to 11 October 2026"
+  - role: "Creative direction"
+    names: "Ash Reed"
+  - role: "Production"
+    names: "Veronica Reed"
+  - role: "3D"
+    names: "Ash Reed"
+  - role: "Unreal Engine"
+    names: "Emile Pascoe"
+  - role: "Technical direction"
+    names: "Jonas Johansson"
 blocks:
   - type: image
     src: /projects/resonance-blink/facade.jpg
@@ -48,8 +61,4 @@ blocks:
     poster: /projects/resonance-blink/step-poster.jpg
     ar: 1
     alt: Feet in socks step on a pad during a test, and its frame of light turns bright pink.
-  - type: text
-    label: "Credits"
-    fontSize: small
-    content: Creative direction and 3D by Ashley Reed, production by Veronica Reed, Unreal Engine by Emile Pascoe and technical direction by Jonas Johansson. Shown at BLINK, 8 to 11 October 2026.
 ---

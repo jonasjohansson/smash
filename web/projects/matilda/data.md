@@ -5,6 +5,25 @@ smash: true
 category: originals
 caption: "Short film"
 tags: []
+credits:
+  - role: "Client"
+    names: "Surge, Earthling Ed"
+  - role: "Direction"
+    names: "Ash Reed"
+  - role: "Production"
+    names: "Veronica Reed"
+  - role: "3D"
+    names: "Ash Reed"
+  - role: "Poem"
+    names: "Cam Brandow"
+  - role: "Music"
+    names: "[Joseph Wilkinson](https://www.josephwilkinson.com)"
+  - role: "Sound effects"
+    names: "Carl Prutti"
+  - role: "Animation of the pigs"
+    names: "Pixune Studios"
+  - role: "Post-production"
+    names: "Daniel Bladini"
 blocks:
   - type: image
     src: /projects/matilda/forest.jpg
@@ -39,11 +58,4 @@ blocks:
       People’s Voice Award for animation, had its international premiere at Palm Springs ShortFest,
       and played at the London International Animation Festival in its programme for 8 to 15
       year-olds.
-  - type: text
-    label: "Credits"
-    fontSize: small
-    content: >-
-      Made for Surge and Earthling Ed. Ash Reed, director and 3D. Veronica Reed, producer. Cam
-      Brandow, poem. Joseph Wilkinson, music. Carl Prutti, sound effects. Pixune Studios, animation
-      of the pigs. Daniel Bladini, post-production.
 ---

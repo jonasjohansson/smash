@@ -4,6 +4,11 @@ date: 2023-03-30
 smash: true
 caption: "MethodKit and DW Akademie"
 tags: []
+credits:
+  - role: "Client"
+    names: "MethodKit"
+  - role: "With"
+    names: "DW Akademie (MethodKit for Podcasts)"
 blocks:
   - type: image
     src: /projects/methodkit/table.jpg
@@ -71,8 +76,4 @@ blocks:
   - type: image
     src: /projects/methodkit/glasses-all.jpg
     alt: Nine pairs of patterned glasses in different colours laid out in rows on white.
-  - type: text
-    label: "Credits"
-    fontSize: small
-    content: "Made for MethodKit; MethodKit for Podcasts with DW Akademie."
 ---

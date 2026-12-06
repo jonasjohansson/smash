@@ -7,6 +7,27 @@ caption: "City of Sala"
 color: '#962d00'
 tags:
   - mapping
+credits:
+  - role: "Client"
+    names: "City of Sala"
+  - role: "Direction"
+    names: "Ash Reed"
+  - role: "Production"
+    names: "Veronica Reed"
+  - role: "Technical direction"
+    names: "Jonas Johansson"
+  - role: "3D"
+    names: "Ash Reed"
+  - role: "Lead animation"
+    names: "Alex Reed"
+  - role: "Environments and compositing"
+    names: "Robin Sällström"
+  - role: "Script"
+    names: "Josefine Mattsson"
+  - role: "Audio"
+    names: "Robin Carlheim"
+  - role: "Voice"
+    names: "Christoffer Englund"
 blocks:
   - type: image
     src: /projects/sala-hjartslag/01.jpg
@@ -45,8 +66,4 @@ blocks:
   - type: image
     src: /projects/sala-hjartslag/01-poster.jpg
     alt: Animated projections transform the curved facade for Sala’s 400-year celebration.
-  - type: text
-    label: "Credits"
-    fontSize: small
-    content: Ash Reed, director and 3D. Veronica Reed, producer. Robin Sällström, environments and compositing. Alex Reed, lead animator. Jonas Johansson, technical lead. Josefine Mattsson, script. Robin Carlheim, audio. Christoffer Englund, voice.
 ---

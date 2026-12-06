@@ -7,6 +7,21 @@ caption: "Uppsala Town Hall"
 color: '#4f0396'
 tags:
   - mapping
+credits:
+  - role: "Client"
+    names: "[Allt Ljus på Uppsala](https://alltljuspauppsala.se/)"
+  - role: "Production"
+    names: "Veronica Reed"
+  - role: "3D"
+    names: "Ash Reed"
+  - role: "Unreal Engine"
+    names: "Emile Pascoe"
+  - role: "Projection mapping"
+    names: "Jonas Johansson"
+  - role: "Touch pads"
+    names: "[Rose Hallgren](https://rosehallgren.se/), Jonas Johansson"
+  - role: "Music"
+    names: "[Joseph Wilkinson](https://www.josephwilkinson.com)"
 blocks:
   - type: image
     src: /projects/resonance/01.jpg
@@ -80,8 +95,4 @@ blocks:
   - type: image
     src: /projects/resonance/05.jpg
     alt: Someone in a cap and a blue jacket looks up at the facade in deep blue light.
-  - type: text
-    label: "Credits"
-    fontSize: small
-    content: Veronica Reed, producer. Ash Reed, 3D. Emile Pascoe, Unreal Engine. Jonas Johansson, mapping. [Rose Hallgren](https://rosehallgren.se/) and Jonas Johansson, touch pads. [Joseph Wilkinson](https://www.josephwilkinson.com), music. Made for [Allt Ljus på Uppsala](https://alltljuspauppsala.se/).
 ---

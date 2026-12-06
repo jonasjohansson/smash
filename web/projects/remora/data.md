@@ -5,6 +5,11 @@ smash: true
 unlisted: true
 caption: "Remora, through Kurppa Hosk"
 tags: []
+credits:
+  - role: "Client"
+    names: "Remora"
+  - role: "With"
+    names: "Kurppa Hosk"
 blocks:
   - type: image
     src: /projects/remora/cutaway.jpg
@@ -48,8 +53,4 @@ blocks:
     content: >-
       We built the scene in 3D around Remora's own CAD models of the capture car, set it against
       black, and timed the whole move to twelve seconds.
-  - type: text
-    label: "Credits"
-    fontSize: small
-    content: "Made for Remora, through Kurppa Hosk."
 ---

@@ -5,6 +5,15 @@ smash: true
 category: originals
 caption: "Uppsala Konsert & Kongress"
 tags: []
+credits:
+  - role: "With"
+    names: "Uppsala Konsert & Kongress, Scenteknik, Laserimage"
+  - role: "Laser show and button"
+    names: "Jonas Johansson"
+  - role: "Music"
+    names: "Alexander Wallin"
+  - role: "Photography and film"
+    names: "Martynas Justinevicius (Glidephotos), Ash Reed and others"
 blocks:
   - type: image
     src: /projects/to-those-who-wait/facade.jpg
@@ -91,10 +100,4 @@ blocks:
     src: /projects/to-those-who-wait/container.jpg
     alt: "Blue laser beams fan out from an open container on the square, lighting up the snow in the air."
     size: half-right
-  - type: text
-    label: "Credits"
-    fontSize: small
-    content: >-
-      Made with Jonas Johansson (laser show and button), Alexander Wallin (music), Scenteknik and
-      Laserimage. Photos and film by Martynas Justinevicius (Glidephotos), Ashley Reed and others.
 ---

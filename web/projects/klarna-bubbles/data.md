@@ -5,6 +5,11 @@ smash: true
 category: digital-interactive
 caption: "Klarna, Stockholm Central"
 tags: []
+credits:
+  - role: "Client"
+    names: "Klarna"
+  - role: "With"
+    names: "Ocean Outdoor"
 blocks:
   - type: image
     src: /projects/klarna-bubbles/station.jpg
@@ -64,8 +69,4 @@ blocks:
   - type: image
     src: /projects/klarna-bubbles/box.jpg
     alt: "Two people walk past the box in the station hall at night, the screen on one side and a poster of a cat on the other."
-  - type: text
-    label: "Credits"
-    fontSize: small
-    content: Made for Klarna with Ocean Outdoor.
 ---

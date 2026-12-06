@@ -5,6 +5,29 @@ smash: true
 category: originals
 caption: "Royal Academy of Fine Arts, Stockholm"
 tags: []
+credits:
+  - role: "Creative direction"
+    names: "Ash Reed"
+  - role: "Production"
+    names: "Veronica Reed"
+  - role: "3D"
+    names: "Ash Reed, Veronica Reed"
+  - role: "Technical art"
+    names: "Emile Pascoe"
+  - role: "Technical assistance and scale model"
+    names: "Jonas Johansson"
+  - role: "Post-production"
+    names: "Daniel Bladini"
+  - role: "Sound"
+    names: "[Joseph Wilkinson](https://www.josephwilkinson.com)"
+  - role: "Motion capture performers"
+    names: "Sigrid Sjöholm, Robin Tumpum"
+  - role: "Motion capture"
+    names: "Skellefteå Science City, Arctic Game"
+  - role: "Mapping and hardware"
+    names: "Videoforce"
+  - role: "3D modelling support"
+    names: "Double Up Studio"
 blocks:
   - type: image
     src: /projects/love-at-first-sight/facade.jpg
@@ -87,13 +110,4 @@ blocks:
     src: /projects/love-at-first-sight/team.jpg
     alt: "Three people from the studio stand smiling in front of the projection."
     size: half-right
-  - type: text
-    label: "Credits"
-    fontSize: small
-    content: >-
-      Ash Reed, creative direction and 3D. Veronica Reed, producer and 3D. Emile Pascoe, technical
-      artist. Jonas Johansson, technical assistance and scale model. Daniel Bladini,
-      post-production. Joseph Wilkinson, sound. Sigrid Sjöholm and Robin Tumpum, motion capture
-      performers. Videoforce, mapping and hardware. Double Up Studio, 3D modelling support. Motion
-      capture with Skellefteå Science City and Arctic Game.
 ---

@@ -5,6 +5,11 @@ smash: true
 category: experience-design
 caption: "Netflix, Hötorgsskraporna, Stockholm"
 tags: []
+credits:
+  - role: "Client"
+    names: "Netflix"
+  - role: "With"
+    names: "Ocean Outdoor"
 blocks:
   - type: image
     src: /projects/stranger-things/sveavagen.jpg
@@ -58,9 +63,4 @@ blocks:
   - type: image
     src: /projects/stranger-things/camera.jpg
     alt: "A man in a woollen hat films with a phone on a handheld stabiliser, people passing behind him."
-  - type: text
-    label: "Credits"
-    fontSize: small
-    content: >-
-      Made with Ocean Outdoor for Netflix.
 ---

@@ -4,6 +4,9 @@ date: 2025-02-18
 smash: true
 caption: "Product film for DRYE"
 tags: []
+credits:
+  - role: "Client"
+    names: "DRYE"
 blocks:
   - type: image
     src: /projects/drye/window.jpg
@@ -62,8 +65,4 @@ blocks:
   - type: image
     src: /projects/drye/white.jpg
     alt: The liner in a pale knit, seen from the back of the hand.
-  - type: text
-    label: "Credits"
-    fontSize: small
-    content: "Made for DRYE."
 ---

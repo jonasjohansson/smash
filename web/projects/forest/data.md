@@ -5,6 +5,11 @@ smash: true
 category: experience-design
 caption: "Artipelag"
 tags: []
+credits:
+  - role: "With"
+    names: "Centas AB"
+  - role: "Photography and film"
+    names: "SMASH"
 blocks:
   - type: image
     src: /projects/forest/forest.jpg
@@ -60,8 +65,4 @@ blocks:
     poster: /projects/forest/tree-poster.jpg
     ar: 0.8
     alt: In Unreal Engine, a pine is lifted up and set down again on a small island in the water.
-  - type: text
-    label: "Credits"
-    fontSize: small
-    content: "Made with Centas AB. Photos and films by SMASH."
 ---

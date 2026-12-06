@@ -5,6 +5,13 @@ smash: true
 category: experience-design
 caption: "LUMA Projection Arts Festival, Binghamton"
 tags: []
+credits:
+  - role: "With"
+    names: "LUMA Projection Arts Festival, Downtown by Chef Jay"
+  - role: "Partners"
+    names: "Lightact, Show Sage, Panasonic"
+  - role: "Photography and film"
+    names: "Tice"
 blocks:
   - type: image
     src: /projects/elemental/reef.jpg
@@ -60,8 +67,4 @@ blocks:
     poster: /projects/elemental/eclipse-poster.jpg
     ar: 1.777778
     alt: A burning sun in the middle of the table sends out sparks among the stars, and galaxies turn on the plates.
-  - type: text
-    label: "Credits"
-    fontSize: small
-    content: "Made with LUMA Projection Arts Festival and Downtown by Chef Jay. Partners: Lightact, Show Sage and Panasonic. Film and pictures by Tice."
 ---

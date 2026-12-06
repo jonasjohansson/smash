@@ -7,8 +7,8 @@ caption: "Värmlands Museum, Karlstad"
 tags: []
 blocks:
   - type: image
-    src: /projects/varmlands-museum/planet.jpg
-    alt: "A large violet globe in a dark room, with lines of white light above it."
+    src: /projects/varmlands-museum/globe.jpg
+    alt: "A large red globe in a dark room under lines of red light, with a woman at one of the stations around it."
   - type: text
     content: >-
       An exhibition on the climate at Värmlands Museum, with interactive stations about how we live
@@ -26,6 +26,9 @@ blocks:
       researchers at Karlstad University, starting from the UN goal for sustainable consumption and
       production. We created the exhibition with the museum: a large globe under lines of light in a
       dark room, and interactive stations, some physical, some digital.
+  - type: image
+    src: /projects/varmlands-museum/planet.jpg
+    alt: "A large violet globe in a dark room, with lines of white light above it."
   - type: video
     src: /projects/varmlands-museum/burgers.mp4
     poster: /projects/varmlands-museum/burgers-poster.jpg

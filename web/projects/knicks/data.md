@@ -5,6 +5,11 @@ smash: true
 category: experience-design
 caption: "Madison Square Garden, New York"
 tags: []
+credits:
+  - role: "Client"
+    names: "Madison Square Garden"
+  - role: "Thanks to"
+    names: "Sean Mason and the team at Madison Square Garden Sports Corp."
 blocks:
   - type: image
     src: /projects/knicks/arena.jpg
@@ -58,8 +63,4 @@ blocks:
   - type: image
     src: /projects/knicks/monolith.jpg
     alt: A frame of the animation, with three sparks cutting the Knicks logo out of the concrete.
-  - type: text
-    label: "Credits"
-    fontSize: small
-    content: Thanks to Sean Mason and the team at Madison Square Garden Sports Corp.
 ---

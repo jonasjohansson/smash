@@ -6,6 +6,11 @@ unlisted: true
 category: experience-design
 caption: "LEGO stores, for Motion Mapping"
 tags: []
+credits:
+  - role: "Client"
+    names: "Motion Mapping, for LEGO stores"
+  - role: "Film"
+    names: "In-store recordings of the installations"
 blocks:
   - type: image
     src: /projects/lego/store-charizard.jpg
@@ -62,8 +67,4 @@ blocks:
   - type: image
     src: /projects/lego/charizard-flight.jpg
     alt: The rendered Charizard flies flat out to the left, the flame on its tail glowing red behind it.
-  - type: text
-    label: "Credits"
-    fontSize: small
-    content: "Made for Motion Mapping, for LEGO stores. Store films from the installations."
 ---

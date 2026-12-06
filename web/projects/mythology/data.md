@@ -5,6 +5,13 @@ smash: true
 category: originals
 caption: "Alingsås Museum"
 tags: []
+credits:
+  - role: "Client"
+    names: "[Lights in Alingsås](https://www.lightsinalingsas.se/en/)"
+  - role: "Photography and film of the wall"
+    names: "Patrik Gunnar Helin"
+  - role: "Other films and pictures"
+    names: "SMASH"
 blocks:
   - type: image
     src: /projects/mythology/museum.jpg
@@ -66,8 +73,4 @@ blocks:
     poster: /projects/mythology/world-poster.jpg
     ar: 1.6
     alt: "From the final film: the bricks fall back into place over the glowing world until the wall is whole again."
-  - type: text
-    label: "Credits"
-    fontSize: small
-    content: Made for [Lights in Alingsås](https://www.lightsinalingsas.se/en/), 2024. Photos and the film of the wall by Patrik Gunnar Helin; the other films and pictures by SMASH.
 ---

@@ -5,6 +5,11 @@ smash: true
 category: originals
 caption: "Alingsås Museum"
 tags: []
+credits:
+  - role: "Client"
+    names: "[Lights in Alingsås](https://www.lightsinalingsas.se/en/)"
+  - role: "Photography"
+    names: "Lights in Alingsås"
 blocks:
   - type: image
     src: /projects/movies-in-lights/movies.jpg
@@ -66,8 +71,4 @@ blocks:
     src: /projects/movies-in-lights/giant.jpg
     size: half-right
     alt: "From the final film: a giant with a club strides out of the screen in front of a mountain, under falling stars."
-  - type: text
-    label: "Credits"
-    fontSize: small
-    content: Made for [Lights in Alingsås](https://www.lightsinalingsas.se/en/), 2025. Photos from the festival.
 ---

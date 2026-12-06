@@ -5,6 +5,9 @@ smash: true
 category: digital-interactive
 caption: "NextM, Stockholm"
 tags: []
+credits:
+  - role: "Client"
+    names: "Ocean Labs, Ocean Outdoor"
 blocks:
   - type: image
     src: /projects/ocean-labs/copy.jpg
@@ -67,9 +70,4 @@ blocks:
   - type: image
     src: /projects/ocean-labs/diver.jpg
     alt: "A diver in a brass helmet waves on the sea floor, beside a sign that reads Ocean Labs."
-  - type: text
-    label: "Credits"
-    fontSize: small
-    content: >-
-      Made for Ocean Labs and Ocean Outdoor, in Unreal Engine with skeleton tracking.
 ---

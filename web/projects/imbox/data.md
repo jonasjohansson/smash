@@ -6,6 +6,11 @@ unlisted: true
 category: experience-design
 caption: "IMBOX Protection"
 tags: []
+credits:
+  - role: "Client"
+    names: "IMBOX Protection"
+  - role: "With"
+    names: "Wavemaker Denmark"
 blocks:
   - type: image
     src: /projects/imbox/street-shoe.jpg
@@ -67,8 +72,4 @@ blocks:
   - type: image
     src: /projects/imbox/ice-cream.jpg
     alt: "An ice-cream cone lands point up on the pavement and splashes white drops around it."
-  - type: text
-    label: "Credits"
-    fontSize: small
-    content: "Made with Wavemaker Denmark for IMBOX Protection."
 ---

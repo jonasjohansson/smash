@@ -5,6 +5,9 @@ smash: true
 category: experience-design
 caption: "Pediatric Cancer Center, Barcelona"
 tags: []
+credits:
+  - role: "With"
+    names: "Domestic Data Streamers, Jocabola"
 blocks:
   - type: image
     src: /projects/sjd-childrens-hospital/room.jpg
@@ -34,9 +37,4 @@ blocks:
       The centre is part of Sant Joan de Déu hospital in Barcelona and was built to receive 400 new
       patients a year. We made the forest with Domestic Data Streamers, in a wide team of designers,
       architects, developers and animators.
-  - type: text
-    label: "Credits"
-    fontSize: small
-    content: >-
-      Made with Domestic Data Streamers and Jocabola.
 ---

@@ -5,6 +5,9 @@ smash: true
 category: experience-design
 caption: "Wisdome, Tekniska museet, Stockholm"
 tags: []
+credits:
+  - role: "With"
+    names: "CLAY Experience Design Studio"
 blocks:
   - type: image
     src: /projects/woods/pines.jpg
@@ -61,9 +64,4 @@ blocks:
     poster: /projects/woods/lake-shore-poster.jpg
     ar: 1.777778
     alt: "Sun and clouds over a calm lake, reflected in the water, as the audience watches from their seats."
-  - type: text
-    label: "Credits"
-    fontSize: small
-    content: >-
-      Made with CLAY Experience Design Studio.
 ---

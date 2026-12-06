@@ -5,6 +5,13 @@ smash: true
 category: originals
 caption: "The East Cut, San Francisco"
 tags: []
+credits:
+  - role: "Client"
+    names: "The East Cut"
+  - role: "With"
+    names: "A3 Visual"
+  - role: "Film"
+    names: "A3 Visual"
 blocks:
   - type: image
     src: /projects/path-of-the-sun/night.jpg
@@ -72,9 +79,4 @@ blocks:
   - type: image
     src: /projects/path-of-the-sun/bridge.jpg
     alt: "The tower of a suspension bridge in silhouette against a pale sun, projected up the face of the substation."
-  - type: text
-    label: "Credits"
-    fontSize: small
-    content: >-
-      Made with A3 Visual for The East Cut. Film by A3 Visual.
 ---

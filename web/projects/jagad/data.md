@@ -6,10 +6,19 @@ category: originals
 caption: "Kanal 5, Stockholm"
 tags:
   - mapping
+credits:
+  - role: "Client"
+    names: "Warner Bros, Kanal 5"
+  - role: "With"
+    names: "Aspace, Centas"
+  - role: "Game and real-time visuals"
+    names: "Jonas Johansson"
+  - role: "Controllers"
+    names: "[Platon Marko](https://platon.design/)"
 blocks:
   - type: image
-    src: /projects/jagad/joystick-hero.jpg
-    alt: A hand grips a glowing arcade joystick under blue and purple light, reflected in the controller’s glossy surface.
+    src: /projects/jagad/08.jpg
+    alt: A crowd on the pavement watches the building across the street, its windows outlined in light, with a face and the word GO! on the facade.
   - type: text
     content: For three nights, a building in central Stockholm became a five-storey, playable arcade game.
   - type: image
@@ -76,14 +85,13 @@ blocks:
     ar: 1.619433
     poster: /projects/jagad/11-poster.jpg
   - type: image
-    src: /projects/jagad/08.jpg
+    src: /projects/jagad/joystick-hero.jpg
+    alt: A hand grips a glowing arcade joystick under blue and purple light, reflected in the controller’s glossy surface.
   - type: video
     src: /projects/jagad/street.mp4
     poster: /projects/jagad/street-poster.jpg
     ar: 1.777778
     alt: The street at night from the air, the facade with the title Jagad glowing in the middle.
   - type: text
-    label: "Credits"
-    fontSize: small
-    content: Over three nights hundreds queued up, some to chase down their own avatar. A [web version](https://jagad.jonasjohansson.se/) let anyone play from a phone. Jonas Johansson, game and real-time visuals. [Platon Marko](https://platon.design/), controllers. Made with Aspace and Centas for Warner Bros and Kanal 5.
+    content: "Over three nights hundreds queued up, some to chase down their own avatar. A [web version](https://jagad.jonasjohansson.se/) let anyone play from a phone."
 ---

@@ -4,6 +4,9 @@ date: 2020-02-14
 smash: true
 caption: "For EgenLokal, across Sweden"
 tags: []
+credits:
+  - role: "Client"
+    names: "[EgenLokal](https://www.egenlokal.se/)"
 blocks:
   - type: image
     src: /projects/egenlokal/units.jpg
@@ -61,8 +64,4 @@ blocks:
   - type: image
     src: /projects/egenlokal/furniture-workshop.jpg
     alt: The open doors of a unit signed Möbelverkstan at dusk, with a car inside and an office on the mezzanine.
-  - type: text
-    label: "Credits"
-    fontSize: small
-    content: Made for [EgenLokal](https://www.egenlokal.se/).
 ---

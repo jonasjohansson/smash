@@ -9,6 +9,21 @@ color: '#9b2500'
 tags:
   - mapping
   - stage
+credits:
+  - role: "Client"
+    names: "Melodifestivalen"
+  - role: "Creative direction"
+    names: "Ash Reed"
+  - role: "Production"
+    names: "Veronica Reed"
+  - role: "Technical direction"
+    names: "Jonas Johansson"
+  - role: "3D"
+    names: "Ash Reed, Erik Norrhede"
+  - role: "Post-production"
+    names: "Daniel Bladini, Robin Sällström"
+  - role: "Maquette"
+    names: "[Rose Hallgren](https://rosehallgren.se/)"
 blocks:
   - type: image
     src: /projects/danny-saucedo/01.jpg
@@ -43,8 +58,4 @@ blocks:
   - type: image
     src: /projects/danny-saucedo/01-poster.jpg
     alt: Behind the scenes and stage visuals for Danny Saucedo’s Happy That You Found Me.
-  - type: text
-    label: "Credits"
-    fontSize: small
-    content: Ash Reed, 3D and creative direction. Veronica Reed, producer. Jonas Johansson, technical direction. Daniel Bladini and Robin Sällström, post-production. Erik Norrhede, 3D. [Rose Hallgren](https://rosehallgren.se/), maquette.
 ---

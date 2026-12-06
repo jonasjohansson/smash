@@ -7,6 +7,13 @@ caption: "Great Synagogue, Stockholm"
 color: '#727171'
 tags:
   - mapping
+credits:
+  - role: "Commissioned by"
+    names: "[World Jewish Congress](https://www.worldjewishcongress.org/), [Raoul Wallenberg Academy](https://rwacademy.se/), [Nobel Week Lights](https://nobelweeklights.se/)"
+  - role: "Projection mapping"
+    names: "Jonas Johansson"
+  - role: "Music"
+    names: "[Joseph Wilkinson](https://www.josephwilkinson.com)"
 blocks:
   - type: image
     src: /projects/heroes/01.jpg
@@ -76,8 +83,4 @@ blocks:
     alt: From scanning architecture and figures to projecting the assembled imagery onto the Great Synagogue.
     ar: 0.5625
     poster: /projects/heroes/01-poster.jpg
-  - type: text
-    label: "Credits"
-    fontSize: small
-    content: Music by [Joseph Wilkinson](https://www.josephwilkinson.com), mapping by Jonas Johansson. Commissioned by the [World Jewish Congress](https://www.worldjewishcongress.org/), [Raoul Wallenberg Academy](https://rwacademy.se/) and [Nobel Week Lights](https://nobelweeklights.se/).
 ---

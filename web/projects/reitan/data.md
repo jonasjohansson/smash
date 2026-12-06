@@ -5,6 +5,17 @@ smash: true
 category: experience-design
 caption: "Artipelag, Värmdö"
 tags: []
+credits:
+  - role: "Client"
+    names: "Reitan Convenience"
+  - role: "With"
+    names: "Liwlig"
+  - role: "Creative direction"
+    names: "Ash Reed"
+  - role: "Production"
+    names: "Veronica Reed"
+  - role: "Visuals for the songs"
+    names: "Emile Pascoe"
 blocks:
   - type: image
     src: /projects/reitan/stage.jpg
@@ -72,8 +83,4 @@ blocks:
     poster: /projects/reitan/scan-poster.jpg
     ar: 2.073434
     alt: The 3D scan of a 7-Eleven counter turns slowly against a grey background.
-  - type: text
-    label: "Credits"
-    fontSize: small
-    content: "Made with Liwlig for Reitan Convenience. Creative direction: Ash Reed. Producer: Veronica Reed. Visuals for the songs: Emile Pascoe."
 ---

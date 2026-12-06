@@ -4,6 +4,11 @@ date: 2025-09-04
 smash: true
 caption: "Key visual, with Very Good Looking"
 tags: []
+credits:
+  - role: "Client"
+    names: "Knauf Ceiling Solutions"
+  - role: "With"
+    names: "Very Good Looking"
 blocks:
   - type: image
     src: /projects/knauf-ceiling-solutions/row.jpg
@@ -51,8 +56,4 @@ blocks:
   - type: image
     src: /projects/knauf-ceiling-solutions/metal.jpg
     alt: A plain metal tile in light grey.
-  - type: text
-    label: "Credits"
-    fontSize: small
-    content: "Made with Very Good Looking for Knauf Ceiling Solutions."
 ---

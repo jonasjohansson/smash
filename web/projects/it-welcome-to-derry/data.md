@@ -5,6 +5,11 @@ smash: true
 category: digital-interactive
 caption: "HBO Max, Sergels torg, Stockholm"
 tags: []
+credits:
+  - role: "Client"
+    names: "HBO Max"
+  - role: "With"
+    names: "Ocean Outdoor"
 blocks:
   - type: image
     src: /projects/it-welcome-to-derry/window.jpg
@@ -65,9 +70,4 @@ blocks:
   - type: image
     src: /projects/it-welcome-to-derry/smile.jpg
     alt: "A woman walks away from the window smiling at her phone, a red balloon still behind her on the screen."
-  - type: text
-    label: "Credits"
-    fontSize: small
-    content: >-
-      Made with Ocean Outdoor for HBO Max.
 ---

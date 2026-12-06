@@ -5,6 +5,11 @@ smash: true
 category: digital-interactive
 caption: "Mobile World Congress, Barcelona"
 tags: []
+credits:
+  - role: "With"
+    names: "Gracias Grecia, Fil Studio"
+  - role: "Screen graphics"
+    names: "Thru Motion"
 blocks:
   - type: image
     src: /projects/robots/booth-knee.jpg
@@ -68,9 +73,4 @@ blocks:
   - type: image
     src: /projects/robots/security.jpg
     alt: "A round white robot with a single camera lens for an eye, on thin legs, its arms out."
-  - type: text
-    label: "Credits"
-    fontSize: small
-    content: >-
-      Made with Gracias Grecia and Fil Studio. Screen graphics by Thru Motion.
 ---

@@ -6,6 +6,17 @@ category: experience-design
 caption: "Wisdome Stockholm"
 tags:
   - av
+credits:
+  - role: "Client"
+    names: "Tekniska museet, KTH"
+  - role: "Development"
+    names: "Emile Pascoe, Jonas Johansson"
+  - role: "Production"
+    names: "Fredrik Edström"
+  - role: "Cinematography"
+    names: "Oliver Akermo"
+  - role: "Photography"
+    names: "[IVAR Studios](https://ivar.studio/sv/projects/dome-conductor/)"
 blocks:
   - type: image
     src: /projects/dome-conductor/dome-orchestra.jpg
@@ -52,8 +63,4 @@ blocks:
   - type: image
     src: /projects/dome-conductor/dome-experience.jpg
     alt: A child stands at the front of the dome beneath a projected orchestra and tempo indicator, with the audience seated nearby.
-  - type: text
-    label: "Credits"
-    fontSize: small
-    content: Fredrik Edström, producer. Oliver Akermo, cinematographer. Emile Pascoe and Jonas Johansson, development. Images from [IVAR Studios](https://ivar.studio/sv/projects/dome-conductor/).
 ---

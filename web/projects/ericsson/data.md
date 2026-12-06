@@ -5,6 +5,9 @@ smash: true
 category: experience-design
 caption: "Mobile World Congress, Barcelona"
 tags: []
+credits:
+  - role: "Client"
+    names: "Ericsson"
 blocks:
   - type: image
     src: /projects/ericsson/stand.jpg

@@ -5,18 +5,25 @@ smash: true
 category: originals
 caption: "Let’s Glow SF, San Francisco"
 tags: []
+credits:
+  - role: "Client"
+    names: "Downtown SF"
+  - role: "With"
+    names: "A3 Visual"
+  - role: "Photography"
+    names: "@expiredchickensoup"
 blocks:
   - type: image
-    src: /projects/paper-tails/audience.jpg
-    alt: "Two people in silhouette in front of a glowing paper-cut forest projected on a wall."
+    src: /projects/paper-tails/library.jpg
+    alt: "People in lounge chairs under the redwoods watch a paper library on the wall, where a dog looks up at a floating book."
   - type: text
     content: >-
       Paper Tails of San Francisco, a projected paper theatre beneath the redwoods at the foot of the
       Transamerica Pyramid, shown for ten nights during the light festival Let’s Glow SF in December
       2025.
   - type: image
-    src: /projects/paper-tails/library.jpg
-    alt: "People in lounge chairs under the redwoods watch a paper library on the wall, where a dog looks up at a floating book."
+    src: /projects/paper-tails/audience.jpg
+    alt: "Two people in silhouette in front of a glowing paper-cut forest projected on a wall."
   - type: text
     content: >-
       It tells of Bummer and Lazarus, two much-loved dogs who roamed San Francisco in the 1860s.
@@ -73,9 +80,4 @@ blocks:
   - type: image
     src: /projects/paper-tails/city.jpg
     alt: "The skyline of San Francisco in cut paper, framed by arches, with the Transamerica Pyramid in the middle."
-  - type: text
-    label: "Credits"
-    fontSize: small
-    content: >-
-      Made with A3 Visual for Downtown SF. Photos: @expiredchickensoup.
 ---

@@ -6,6 +6,15 @@ category: digital-interactive
 caption: "Kungsträdgården, Stockholm"
 tags:
   - mixed reality
+credits:
+  - role: "Client"
+    names: "TV4"
+  - role: "With"
+    names: "Ocean Outdoor"
+  - role: "Real-time integration and installation"
+    names: "Jonas Johansson"
+  - role: "Award"
+    names: "Bronze, OBIE Awards, International OOH"
 blocks:
   - type: image
     src: /projects/vi-kommer-i-fred/pointing.jpg
@@ -66,8 +75,4 @@ blocks:
   - type: image
     src: /projects/vi-kommer-i-fred/09-wide.jpg
     alt: A laptop running the alien invasion scene in Resolume overlooks the softly lit Stockholm waterfront at night.
-  - type: text
-    label: "Credits"
-    fontSize: small
-    content: Made with Ocean Outdoor for TV4. Jonas Johansson, real-time integration and installation. Bronze at the OBIE Awards, International OOH.
 ---
