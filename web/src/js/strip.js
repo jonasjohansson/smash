@@ -4,8 +4,8 @@
 // scrolls. It comes in with the scrolling, or with the pointer at the right
 // edge, and goes out again a moment after. Pointed at, a picture grows a
 // larger one beside it with the project's name and its film; picked, it goes
-// to that project (`pick`, main.js). Over it, the way home (the Index is the
-// SMASH logo in the corner, index.njk).
+// to that project (`pick`, main.js). Under it, the SMASH logo opens the Index
+// (index.njk); the column ends above it.
 // The feed has no end, so neither has the row: it runs round.
 
 const LINGER = 1600; // ms the strip stays after the scrolling stops
@@ -41,17 +41,13 @@ export function createStrip(list, position, pick) {
       items.push(a);
     });
   }
-  const home = document.createElement('a');
-  home.className = 'index-open strip-home';
-  home.href = '/#studio'; // the studio, settled under the logo: no dive again
-  home.textContent = 'Home';
   const peek = document.createElement('div');
   peek.className = 'strip-peek';
   peek.innerHTML = '<div class="strip-peek-media"><img alt=""><video muted loop playsinline preload="none"></video></div><span class="strip-peek-name"></span>';
   const col = document.createElement('div'); // the column's window, faded at its ends (main.css)
   col.className = 'strip-col';
   col.append(track);
-  nav.append(col, peek, home);
+  nav.append(col, peek);
   document.body.append(zone, nav);
 
   let shown = 0;
