@@ -1226,18 +1226,15 @@ if (sheet) {
     else sheet.focus({ preventScroll: true });
   };
   // Finding a project (index.njk): every word typed must be in a card's
-  // words (name, place, client, year, credits, introduction); a line says so
-  // when nothing matches.
+  // words (name, place, client, year, credits, introduction); nothing more
+  // is said when none does.
   const plain = (s) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
   const filter = () => {
     const words = plain(search?.value ?? '').split(/\s+/).filter(Boolean);
-    let any = false;
     for (const card of sheet.querySelectorAll('.index-card')) {
       const ok = words.every((w) => card.dataset.search.includes(w));
       card.hidden = !ok;
-      any ||= ok;
     }
-    sheet.querySelector('.index-none').hidden = any;
   };
   search?.addEventListener('input', filter);
   const close = () => { if (sheet.open) sheet.close(); };

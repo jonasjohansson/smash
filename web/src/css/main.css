@@ -562,14 +562,16 @@ html::-webkit-scrollbar { display: none; }
 /* Placed and as tall as an offering's picture through the mark: from the
    page's margin at the top, its capitals 40svh (0.7 of the size above). In
    the feed, a project after another has wide air over its title still. */
-main > .project ~ .project .has-hero .project-title { --title-pad: calc(var(--row-gap) * 1.5); }
-/* The box is cut to the capitals at HGHT 471 (0.7 em) whatever HGHT is:
-   what they stand shorter or taller than that, taken back over them, from
-   the air above the title only, never further: a negative margin pulled a
-   low, wide title up over the credits of the project before it on a large
-   screen (Jonas's friend's PC, 2026-12-06). */
+main > .project ~ .project .has-hero .project-title { --title-pad: calc(var(--row-gap) * 2); } /* as far under the rule as the credits stand over it */
+/* The box is cut to the capitals at HGHT 471 (0.7 em) whatever HGHT is.
+   Shorter or taller capitals are moved, the letters alone, to the box's
+   top, and the space under the title follows them; the box itself never
+   moves, so it never reaches up over the project before it (a negative
+   margin once pulled a low, wide title over the credits above it on a large
+   screen: Jonas's friend's PC, 2026-12-06). */
 @supports (text-box: trim-both cap alphabetic) {
-  .has-hero .project-title { padding-top: max(0px, calc(var(--title-pad) + 0.7em * (var(--hght, 471) / 471 - 1))); }
+  .has-hero .project-title { margin-bottom: calc(0.7em * (var(--hght, 471) / 471 - 1)); }
+  .has-hero .project-title span { position: relative; top: calc(0.7em * (var(--hght, 471) / 471 - 1)); }
 }
 /* A new project in the feed begins under a rule, with air on both sides. */
 main > .project ~ .project { position: relative; }
@@ -618,6 +620,10 @@ main > .project ~ .project::before { content: ""; position: absolute; top: 0; le
 .cell-text .prose { max-width: 42ch; }
 .prose p + p { margin-top: 1em; }
 .prose a, .credits a, .lead a { text-decoration: underline var(--accent) 2px; text-underline-offset: 0.2em; }
+/* In a project, its links take its own colour (its picture's, data.md
+   color), lifted to read on the dark ground (Jonas, 2026-12-06). */
+.project { --link: oklch(from var(--project, var(--accent)) max(l, 0.78) max(c, 0.11) h); }
+.project :is(.prose, .lead, .credits-list) a { color: var(--link); text-decoration-color: var(--link); }
 .project { --prose: clamp(23px, 2.7vw, 36px); } /* capped on large screens */
 .row-section .prose, .row-split .prose { max-width: none; font: 400 var(--prose) / 1.16 var(--serif); }
 /* Where a text comes, the page opens up: twice the air before it and after
@@ -698,7 +704,7 @@ main > .project ~ .project::before { content: ""; position: absolute; top: 0; le
 /* Beside the first offering's name: the × alone. */
 .index-head { display: flex; align-items: center; justify-content: space-between; gap: var(--gutter); margin-bottom: var(--gutter); }
 .index-head .index-name { margin: 0; }
-.index-close { flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--radius); background: none; color: var(--accent); font: 300 34px / 1 var(--font); cursor: pointer; }
+.index-close { flex: none; width: 44px; height: 44px; margin-left: auto; padding: 0; border: 1.5px solid color-mix(in oklab, var(--accent) 45%, transparent); border-radius: var(--radius); background: none; color: var(--accent); font: 300 34px / 1 var(--font); cursor: pointer; }
 .index-group + .index-group { margin-top: clamp(32px, 4vw, 64px); }
 .index-name { margin: 0 0 var(--gutter); font: 400 clamp(36px, 4.6vw, 80px) / 0.92 var(--display); text-transform: uppercase; color: var(--accent); }
 .index-cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gutter); }
@@ -718,7 +724,7 @@ main > .project ~ .project::before { content: ""; position: absolute; top: 0; le
 .index-search:focus { border-color: var(--accent); }
 .index-search::-webkit-search-cancel-button { -webkit-appearance: none; }
 .index-sheet > .index-cards { margin-top: var(--gutter); }
-.index-home { margin-left: auto; padding: 0.4em 0.85em 0.32em; border: 1.5px solid color-mix(in oklab, var(--accent) 45%, transparent); border-radius: var(--radius); color: var(--accent); font: 400 clamp(15px, 1.1vw, 18px) / 1 var(--font); }
+.index-home { padding: 0.4em 0.85em 0.32em; border: 1.5px solid color-mix(in oklab, var(--accent) 45%, transparent); border-radius: var(--radius); color: var(--accent); font: 400 clamp(15px, 1.1vw, 18px) / 1 var(--font); }
 .index-home:hover { border-color: var(--accent); }
 .index-none { margin: var(--gutter) 0; font: 400 clamp(20px, 1.8vw, 28px) / 1.2 var(--serif); color: var(--muted); }
 @media (max-width: 1100px) { .index-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

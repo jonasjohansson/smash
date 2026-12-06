@@ -18,12 +18,11 @@
      while the cards scroll, Home and the × beside it (main.js filters).
      Every card in one run, offering after offering, no headings. #}
   <div class="index-filter">
-    <input class="index-search" type="search" placeholder="Search by name, client, place or year" aria-label="Search the work" autocomplete="off" spellcheck="false">
     {# The way home, to the studio settled under the logo (no dive again). #}
     <a class="index-home" href="/#studio">Home</a>
+    <input class="index-search" type="search" placeholder="Search by name, client, place or year" aria-label="Search the work" autocomplete="off" spellcheck="false">
     <button class="index-close" type="button" data-index-close aria-label="Close">×</button>
   </div>
-  <p class="index-none" hidden>Nothing matches. Try a client, a place or a year.</p>
   <div class="index-cards">
     {% for c in categories %}{% for p in c.projects %}{{ indexCard(p, c.slug) }}{% endfor %}{% endfor %}
     {# The work in none of the offerings (eleventy.config.js, more). #}

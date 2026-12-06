@@ -14,6 +14,8 @@ credits:
     names: "Ash Reed"
   - role: "Technical direction"
     names: "Emile Pascoe"
+  - role: "Pilots"
+    names: "Ash Reed, [Platon Marko](https://platon.design/), Emile Pascoe"
 blocks:
   - type: image
     src: /projects/butterflies/audience.jpg

@@ -22,7 +22,7 @@ eleventyComputed:
    without end (feed.js); the
    "Next project" link is for pages without JavaScript. #}
 {% include "titles.njk" %}
-<article class="project" data-slug="{{ p.slug }}"{% if p.color %} data-color="{{ p.color }}"{% endif %}>
+<article class="project" data-slug="{{ p.slug }}"{% if p.color %} data-color="{{ p.color }}" style="--project: {{ p.color }}"{% endif %}>
   {# The project opens on its title, the page's full width, its letters cut
      out of its hero picture (main.css; the picture itself shows whole among
      the others below). main.js sets the SMASH typeface's width axis so the
