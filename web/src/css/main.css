@@ -332,8 +332,7 @@ body::after {
 .method-name { margin: 0; font: 400 clamp(30px, 2.8vw, 48px) / 0.92 var(--display); text-transform: uppercase; }
 .method-n { margin-right: 0.15em; color: var(--accent); }
 .method-text { margin: 0; font: 400 clamp(19px, 1.55vw, 25px) / 1.22 var(--serif); }
-/* Under each step's name, what it covers (Ash wanted subheadings). */
-.method-sub { margin: -0.35em 0 0; font: 400 clamp(19px, 1.55vw, 25px) / 1.22 var(--serif); color: var(--muted); }
+/* (The steps' subheadings, which Ash wanted, are off: Jonas, 2026-12-06.) */
 /* The loop (landing.njk): beside the studio's story, the four steps on an
    infinity sign, a light running round it once every nine seconds. */
 .method-loop { grid-column: 8 / span 5; align-self: center; margin: 0; padding: 0 clamp(12px, 2vw, 40px); }
