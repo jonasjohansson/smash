@@ -3,7 +3,7 @@ title: Remora
 date: 2025-04-02
 smash: true
 unlisted: true
-caption: "Remora, through Kurppa Hosk"
+caption: "Animation · for Remora, through Kurppa Hosk"
 tags: []
 credits:
   - role: "Client"
@@ -22,8 +22,8 @@ blocks:
     alt: A black rail car with its side cut away behind a white locomotive, showing yellow tanks, pipes and machinery inside.
   - type: text
     content: >-
-      A short animation for Remora, made through Kurppa Hosk: how a car coupled behind a freight
-      locomotive catches the carbon dioxide from its exhaust.
+      In one camera move, the walls of a rail car fade away to show how it catches the carbon dioxide
+      from a locomotive's exhaust.
   - type: video
     src: /projects/remora/train.mp4
     poster: /projects/remora/train-poster.jpg
@@ -31,10 +31,15 @@ blocks:
     alt: The camera runs back along a white diesel locomotive to the black Remora car behind it, whose walls fade to show the machinery inside, and a black tanker lorry pulls up alongside.
   - type: text
     content: >-
-      Remora, a start-up near Detroit, captures CO2 straight from the exhaust of diesel engines,
-      purifies it and turns it to liquid on board, to be sold on for use in farming and food
+      Remora, a start-up near Detroit, captures carbon dioxide straight from the exhaust of diesel
+      engines, purifies it and turns it to liquid on board, to be sold on for farming and food
       processing. It began on lorries, and in 2025 it was taking the system to freight rail, with
-      evaluation agreements with Union Pacific and Norfolk Southern.
+      evaluation agreements with Union Pacific and Norfolk Southern. Through Kurppa Hosk, it asked us
+      for an animation of the rail car.
+  - type: text
+    content: >-
+      We told it without a cut: the camera travels from the engine that makes the exhaust to the car
+      that catches it, and looks inside.
   - type: image
     src: /projects/remora/locomotive.jpg
     alt: A white diesel locomotive, seen from the front corner, alone against black.
@@ -43,9 +48,9 @@ blocks:
     alt: The back of the white locomotive and the black car coupled behind it, with a yellow stripe and REMORA in white letters on its side.
   - type: text
     content: >-
-      The film tells it in one camera move. It starts at the nose of the locomotive and runs back
-      along it to the black Remora car coupled behind. The car's walls fade away to show the
-      capture equipment inside, then close again as a Remora tanker lorry pulls up alongside.
+      It starts at the nose of a white diesel locomotive and runs back along it to the black Remora
+      car coupled behind. The car's walls fade, and its yellow tanks, pipes and machinery show
+      through. Then the walls close again as a Remora tanker lorry pulls up alongside.
   - type: image
     src: /projects/remora/car-opening.jpg
     alt: The Remora car's side turning transparent, the yellow equipment inside showing through its panels.

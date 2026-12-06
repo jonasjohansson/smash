@@ -3,7 +3,7 @@ title: "The Future Lab"
 date: 2019-06-01
 smash: true
 category: museums-and-exhibitions
-caption: "Värmlands Museum, Karlstad"
+caption: "Exhibition · Värmlands Museum, Karlstad"
 tags: []
 credits:
   - role: "Creative direction"
@@ -20,21 +20,21 @@ blocks:
     alt: "A large red globe in a dark room under lines of red light, with a woman at one of the stations around it."
   - type: text
     content: >-
-      An exhibition on the climate at Värmlands Museum, with interactive stations about how we live
-      and what it does to the planet.
+      Around a globe in a dark room, visitors to Värmlands Museum try out ways of living and see what
+      each choice does to the planet.
+  - type: text
+    content: >-
+      We made The Future Lab, Framtidslabbet in Swedish, with Värmlands Museum in Karlstad, one of
+      Sweden's most visited regional museums: an exhibition on the climate, mainly for children and
+      young people. The museum chose its five themes with researchers at Karlstad University, starting
+      from the UN goal for sustainable consumption and production.
   - type: text
     content: >-
       The average Swede emits about ten tonnes of greenhouse gases a year, seven of them from what
-      households buy and use. To reach the climate goals, that has to come down to one tonne per
-      person. The
-      Future Lab, Framtidslabbet in Swedish, asks how we get there. It gives no ready answers:
-      visitors try out solutions themselves and see what their choices do to the planet.
-  - type: text
-    content: >-
-      It is made mainly for children and young people, around five themes the museum chose with
-      researchers at Karlstad University, starting from the UN goal for sustainable consumption and
-      production. We created the exhibition with the museum: a large globe under lines of light in a
-      dark room, and interactive stations, some physical, some digital.
+      households buy and use; to reach the climate goals, that has to come down to one tonne. The
+      Future Lab gives no ready answers. We built it as a lab around a large globe under lines of
+      light, with stations, some physical, some digital, where visitors try out solutions for
+      themselves.
   - type: image
     src: /projects/varmlands-museum/entrance.jpg
     alt: "A visitor walks towards the doors of Framtidslabbet, the Future Lab, past the museum's stairwell."
@@ -54,9 +54,15 @@ blocks:
     alt: "Someone orders a burger on a tall screen, and burgers rain down on the next one."
   - type: text
     content: >-
-      At the food station visitors order a burger and jump to get it. Every jump stands for the same
-      amount of carbon dioxide, so a soya burger gives many more burgers than a beef one, and they
-      all rain down on the screen.
+      Visitors pass the museum's stairwell and step through the doors of the Future Lab into a dark
+      room with the globe at its centre. At the food station they order a burger on a tall screen,
+      then jump to get it. Every jump stands for the same amount of carbon dioxide, so the same jumps
+      bring many more soya burgers than beef ones, and they all rain down on the next screen while it
+      counts the jumps.
+  - type: text
+    content: >-
+      The food station answers jumps, not taps, so the cost of a meal is something visitors feel in
+      their legs. It runs in Unreal Engine.
   - type: image
     src: /projects/varmlands-museum/climate-station.jpg
     alt: "A tablet at a station in the dark room shows a town in 3D with a temperature reading over it."

@@ -4,7 +4,7 @@ date: 2025-10-03
 smash: true
 unlisted: true
 category: immersive-architecture
-caption: "Alingsås Museum"
+caption: "Projection mapping · Alingsås Museum"
 tags: []
 credits:
   - role: "Client"
@@ -25,8 +25,8 @@ blocks:
     alt: The yellow museum wall at night turned into the front of an old cinema, with the words Movies in Lights standing in gold on its screen.
   - type: text
     content: >-
-      The wall of Alingsås Museum became an old cinema, playing the opening logos of the big film
-      studios, retold with Alingsås in them.
+      The wall of Alingsås Museum becomes an old picture house, and the big film studios' opening
+      logos play on it, retold with Alingsås in them.
   - type: video
     src: /projects/movies-in-lights/countdown.mp4
     poster: /projects/movies-in-lights/countdown-poster.jpg
@@ -34,11 +34,15 @@ blocks:
     alt: "From the final film: red curtains part on a screen framed by lamps and windows, and an old film countdown ticks down."
   - type: text
     content: >-
-      The theme of Lights in Alingsås in 2025 was Movies in Lights, a celebration of cinema. A
-      year after [Mythology](/mythology/), we came back to the same wall, which stands just past
-      Åmanska Park before the first site of the trail, so the piece worked a little like the
-      opening shot of a film. We painted the front of a picture house over it, with lamps, an
-      arched screen and the wall's own windows lit as part of it.
+      The theme of Lights in Alingsås in 2025 was Movies in Lights, a celebration of cinema. A year
+      after [Mythology](/mythology/), we came back to the same wall. It stands just past Åmanska Park,
+      before the first site of the trail, so the piece worked a little like the opening shot of a
+      film.
+  - type: text
+    content: >-
+      So we gave the wall what comes first at the cinema: the curtains, the countdown and the studio
+      logos before the film. We painted the front of a picture house over it, with lamps, an arched
+      screen and the wall's own windows lit as part of it.
   - type: image
     src: /projects/movies-in-lights/title.jpg
     alt: The words Lights in Alingsås in white light around a globe on the museum wall, beside the festival's banner at blue hour.
@@ -47,12 +51,12 @@ blocks:
     alt: People line the shopping street opposite the museum, watching a figure on the projected cinema screen.
   - type: text
     content: >-
-      Each scene borrows from a film studio's opening logo. The curtains open, an old countdown
-      ticks down and a globe turns with Lights in Alingsås written round it. Clouds roll in, a
-      castle rises from a fairy-tale landscape, a giant stands among the mountains, and a statue
-      on a pedestal comes to life: Jonas Alströmer, who had the museum building put up in 1731
-      as a storehouse for the town's manufactory. At the end the spotlights find the words Movies in
-      Lights, and the curtains close.
+      The curtains open and an old countdown ticks down. A globe turns with Lights in Alingsås written
+      round it, clouds roll in, a castle rises from a fairy-tale landscape and a giant strides among
+      the mountains. Then a statue on a pedestal comes to life: Jonas Alströmer, who had the museum
+      building put up in 1731 as a storehouse for the town's manufactory. At the end the spotlights
+      find the words Movies in Lights, and the curtains close. People line the shopping street
+      opposite to watch.
   - type: video
     src: /projects/movies-in-lights/alstromer.mp4
     poster: /projects/movies-in-lights/alstromer-poster.jpg
@@ -71,7 +75,8 @@ blocks:
     alt: Pale clouds drift over the cinema front on the museum wall while a cyclist passes in the street.
   - type: text
     content: >-
-      The festival ran from 3 October to 2 November 2025, and more than 70,000 people came.
+      The piece runs just over four minutes. The festival ran from 3 October to 2 November 2025, and
+      more than 70,000 people came. A year later we moved down the trail, to Nolhaga Slott.
   - type: image
     src: /projects/movies-in-lights/castle.jpg
     size: half-left

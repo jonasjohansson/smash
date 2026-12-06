@@ -3,7 +3,7 @@ title: DRYE
 date: 2025-02-18
 smash: true
 unlisted: true
-caption: "Product film for DRYE"
+caption: "Product film · for DRYE"
 tags: []
 credits:
   - role: "Client"
@@ -20,25 +20,28 @@ blocks:
     alt: A window in a yellow rubber glove shows calm skin inside a ring of grey knitted fabric.
   - type: text
     content: >-
-      A 28-second film for DRYE, a liner less than half a millimetre thick that is worn inside rubber
-      and work gloves to keep the skin beneath them dry.
+      A yellow rubber glove turns in a pale grey space, and a window in it shows what a thin liner
+      does for the skin inside.
   - type: text
     content: >-
-      What DRYE deals with happens out of sight, inside a sealed glove, so the film looks through
-      it. A yellow rubber glove turns slowly in a pale grey space, a window opens in it, and behind
-      it is the skin, red and irritated: moisture and harsh materials wear down its natural
-      barrier.
+      DRYE makes a liner less than half a millimetre thick, worn inside rubber and work gloves to keep
+      the skin beneath them dry. It asked us for a short film to open its website.
   - type: text
     content: >-
-      Then the glove spins and becomes the liner, a fine grey knit with a small Swedish flag at the
-      cuff. The rubber closes over it again and the window opens a second time. Now there is a ring
-      of knit between glove and skin, and the skin is calm. The liner turns once more, in other
+      What the liner does happens out of sight, inside a sealed glove, so we let the film look through
+      the rubber: the same window opens twice, once onto the skin without the liner and once with it.
+  - type: text
+    content: >-
+      First the window shows the skin red and irritated: moisture and harsh materials wear down its
+      natural barrier. Then the glove spins and becomes the liner, a fine grey knit with a small
+      Swedish flag at the cuff. The rubber closes over it, the window opens again, and now a ring of
+      knit lies between glove and skin, and the skin is calm. The liner turns once more, in other
       colours, and the film ends on the yellow glove it began with, so that it can run as a loop.
   - type: text
     content: >-
-      We drew the storyboard and made everything in 3D: the gloves, the knit and the skin. DRYE
-      asked for a film to open its website. We delivered it with captions and without, and as a
-      vertical cut for phones.
+      The film runs 28 seconds. We drew the storyboard and made everything in it in 3D: the gloves,
+      the knit and the skin. We delivered it with captions and without, and as a vertical cut for
+      phones.
   - type: video
     src: /projects/drye/irritation.mp4
     poster: /projects/drye/irritation-poster.jpg

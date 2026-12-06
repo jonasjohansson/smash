@@ -4,7 +4,7 @@ date: 2026-10-02
 smash: true
 unlisted: true
 category: immersive-architecture
-caption: "Nolhaga Slott, Alingsås"
+caption: "Projection mapping · Nolhaga Slott, Alingsås"
 tags: []
 credits:
   - role: "Client"
@@ -28,7 +28,9 @@ blocks:
     src: /projects/orpheus-sings/adonis.jpg
     alt: A castle at night covered in painted trees and flowers, with a crescent moon in the middle and a young man in red on the right.
   - type: text
-    content: A projection on Nolhaga Slott, a castle in Alingsås, that told love stories from Greek myth.
+    content: >-
+      Across the front of Nolhaga Slott, Orpheus sings three love stories from Greek myth, and the
+      castle fills with painted trees and flowers.
   - type: video
     src: /projects/orpheus-sings/tree.mp4
     poster: /projects/orpheus-sings/tree-poster.jpg
@@ -36,21 +38,26 @@ blocks:
     alt: A golden tree grows up the facade at dusk and its branches fill with yellow, blue and purple leaves.
   - type: text
     content: >-
-      The theme of Lights in Alingsås 2026 was Stories of Love, love in all its forms, and we
-      found ours in Ovid. In Book X of the Metamorphoses, Orpheus has lost Eurydice. He sits in
-      the woods with his lyre and sings of love, devoted, strange and tragic, and three of his
-      songs played out on the facade.
+      The theme of Lights in Alingsås 2026 was Stories of Love, love in all its forms, and the year's
+      video mapping went to Nolhaga Slott, built in 1879–80 in the style of an Italian villa, in
+      Nolhaga Park on the festival's 3.5-kilometre trail of light. It was our third piece for the
+      festival, after two on the wall of Alingsås Museum: [Mythology](/mythology/) in 2024 and [Movies
+      in Lights](/movies-in-lights/) in 2025.
   - type: text
     content: >-
-      Pygmalion carves his ideal woman, and Venus brings the statue to life. Ganymede is carried
-      off to Olympus by an eagle. Adonis, the hunter Venus loves, dies and becomes the anemone,
-      a flower that dies and returns with the seasons.
+      We found our love story in Ovid. In Book X of the Metamorphoses, Orpheus has lost Eurydice; he
+      sits in the woods with his lyre and sings of love, devoted, strange and tragic. We painted his
+      songs in layers, like a paper theatre, with brushstrokes after the Symbolist painters, Odilon
+      Redon and Gustave Moreau among them, and set them in an enchanted forest not far from A
+      Midsummer Night's Dream. Each scene takes its composition from an old painting of the same myth.
   - type: text
     content: >-
-      We painted it in layers, like a paper theatre, with brushstrokes after the Symbolist
-      painters, Odilon Redon and Gustave Moreau among them, and set it in an enchanted forest
-      not far from A Midsummer Night's Dream. Each scene takes its composition from an old
-      painting of the same myth.
+      In four minutes, three of his songs play out on the facade. Pygmalion carves his ideal woman,
+      and Venus gives the statue life. Ganymede is carried off to Olympus by an eagle. Adonis, the
+      hunter Venus loves, dies and becomes the anemone, a flower that dies and returns with the
+      seasons. A golden tree grows up the walls, a great face breaks up into flowers, and the lamps
+      outside change colour with the stories. At the end Orpheus's lyre is drawn among the stars.
+      Across the grass, people stand under the trees to watch.
   - type: image
     src: /projects/orpheus-sings/orpheus.jpg
     size: half-left
@@ -66,12 +73,9 @@ blocks:
     alt: A huge face, resting on a hand, appears on the castle and slowly breaks up into flowers that cover every wall.
   - type: text
     content: >-
-      The castle stands in Nolhaga Park, on the festival's 3.5-kilometre trail of light from the
-      town centre. The piece ran four minutes. The lamps outside the castle changed colour with
-      the stories, and at the end Orpheus's lyre was drawn among the stars, where the myth puts
-      it after his death. It was our third piece for the festival, after two on the wall of
-      Alingsås Museum: [Mythology](/mythology/) in 2024 and [Movies in Lights](/movies-in-lights/)
-      in 2025.
+      The festival presented the piece as Lyra, after the constellation that the myth says is
+      Orpheus's lyre. It ran from 2 October to 1 November 2026, and 60,000 to 65,000 people walked the
+      trail.
   - type: video
     src: /projects/orpheus-sings/watching.mp4
     poster: /projects/orpheus-sings/watching-poster.jpg

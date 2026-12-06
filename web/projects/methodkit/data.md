@@ -3,7 +3,7 @@ title: MethodKit
 date: 2023-03-30
 smash: true
 unlisted: true
-caption: "MethodKit and DW Akademie"
+caption: "Animated films · for MethodKit and DW Akademie"
 tags: []
 credits:
   - role: "Client"
@@ -22,8 +22,8 @@ blocks:
     alt: A long table covered in brown paper and handwriting, with rows of pink cards between strips of blue tape, cups and pens scattered along it.
   - type: text
     content: >-
-      Two animated films for MethodKit: how to use MethodKit for Podcasts, a deck of cards made
-      with DW Akademie, and a short introduction to MethodKit Glasses.
+      Pink cards tumble from their box onto a board, a wall and a long table, showing how they help
+      people make a podcast.
   - type: video
     src: /projects/methodkit/cards.mp4
     poster: /projects/methodkit/cards-poster.jpg
@@ -31,10 +31,10 @@ blocks:
     alt: A white box of pink MethodKit for Podcasts cards opens, and the cards fly out, turn in the air and scatter.
   - type: text
     content: >-
-      MethodKit for Podcasts helps people take a podcast from the first idea through production
-      to distribution. It is a deck of 61 cards, each on one aspect of podcasting, made by DW
-      Akademie and MethodKit with podcast makers from around the world, and free to download in
-      more than 40 languages.
+      MethodKit for Podcasts helps people take a podcast from the first idea through production to
+      distribution. It is a deck of 61 cards, each on one aspect of podcasting, made by DW Akademie
+      and MethodKit with podcast makers from around the world, and free to download in more than 40
+      languages. MethodKit asked us for a film on how to use it.
   - type: image
     src: /projects/methodkit/laptop.jpg
     alt: A pink laptop reading "Great idea" beside a pink microphone, with a red "Recording" sign above.
@@ -43,11 +43,10 @@ blocks:
     alt: Dozens of pink cards with white icons scattered over a pale grey ground.
   - type: text
     content: >-
-      Our film, just over two minutes, shows the ways to use them. The cards tumble out of their
-      box and scatter, are sorted on a board by priority and on a cross from fuzzy to clear,
-      gathered into a map of notes on a wall, and laid out in rows along a long table, where the
-      cups, phones and paper balls clear away to leave the work. Everything in it is built in 3D.
-      MethodKit published it on 31 March 2023.
+      The film runs just over two minutes, and everything in it is built in 3D. The cards tumble out
+      of their box and scatter, are sorted on a board by priority and on a cross from fuzzy to clear,
+      gathered into a map of notes on a wall, and laid out in rows along a long table, where the cups,
+      phones and paper balls clear away to leave the work. MethodKit published it on 31 March 2023.
   - type: image
     src: /projects/methodkit/gameboard.jpg
     alt: A grey game board asking "What does your podcast need right now?", with pink cards placed under high, medium and low priority.
@@ -67,9 +66,9 @@ blocks:
     alt: A single pink card, "Metrics", rises from the table, its chart icon facing the camera.
   - type: text
     content: >-
-      A day earlier, MethodKit introduced MethodKit Glasses for Idea Development with a
-      ten-second film of ours: nine pairs of glasses that a group wears, swaps and shares to look
-      at an idea from different sides, each pair turning on its own colour.
+      A day earlier, MethodKit introduced MethodKit Glasses for Idea Development with a ten-second
+      film of ours: nine pairs of glasses that a group wears, swaps and shares to look at an idea from
+      different sides, each pair turning on its own colour.
   - type: video
     src: /projects/methodkit/glasses.mp4
     poster: /projects/methodkit/glasses-poster.jpg
