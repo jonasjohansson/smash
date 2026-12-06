@@ -264,11 +264,11 @@ body::after {
   .pillar:hover { flex-grow: 1.45; }
 }
 .pillar:focus-visible { flex-grow: 1.45; outline: 2px solid var(--accent); outline-offset: 4px; }
-/* The people: a few words on the left, and a portrait each in black and
-   white, with their email under it. */
-.row.team { align-items: start; row-gap: clamp(24px, 3vw, 48px); }
-.team-text { grid-column: 1 / span 4; margin: 0; max-width: 24ch; font: 400 clamp(20px, 1.9vw, 30px) / 1.18 var(--serif); }
-.team-list { grid-column: 5 / span 8; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 48px) var(--gutter); margin: 0; padding: 0; list-style: none; }
+/* The people: their heading as large as the studio's headline, then a
+   portrait each in black and white, all in one row, with their email under it. */
+.row.team { align-items: start; row-gap: clamp(32px, 4.4vw, 72px); }
+.team-head { grid-column: 1 / -1; margin: 0; font: 400 clamp(44px, 6.4vw, 104px) / 0.966 var(--display); text-transform: uppercase; color: var(--accent); }
+.team-list { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(24px, 3vw, 48px) var(--gutter); margin: 0; padding: 0; list-style: none; }
 .team-list > li { position: relative; }
 /* The portraits divide their own span into thirds; cyan guides stay local
    to those columns while the page's 12-column guides remain red. */
@@ -280,15 +280,17 @@ body::after {
 /* A portrait still to come: the initials, in the titles' capitals. */
 .person-initials { font: 400 clamp(56px, 7vw, 120px) / 1 var(--display); color: var(--muted); }
 .person-mail { display: block; margin-top: 0.7em; font-size: var(--t-small); color: var(--ink); } /* on a phone, a line each side of the @ */
-@media (max-width: 720px) {
-  .team-text, .team-list { grid-column: 1 / -1; }
+@media (max-width: 1100px) {
+  .team-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-/* How we work: the heading as large as the studio's headline, then four
+@media (max-width: 720px) {
+  .team-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* How we work (no heading of its own since 2026-12-06): its story, then four
    steps side by side, each named in the titles' capitals, a few lines in the
    serif ending on what the client has from it. Two by two on
    a tablet, one under the other on a phone. */
 .row.method { align-items: start; row-gap: clamp(32px, 4.4vw, 72px); }
-.method-head { grid-column: 1 / -1; margin: 0; font: 400 clamp(44px, 6.4vw, 104px) / 0.966 var(--display); text-transform: uppercase; color: var(--accent); }
 .method-story { grid-column: 1 / span 7; font: 400 clamp(22px, 2.4vw, 38px) / 1.18 var(--serif); }
 .method-story p { margin: 0; }
 .method-story p + p { margin-top: 0.8em; }

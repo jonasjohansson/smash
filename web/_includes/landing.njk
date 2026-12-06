@@ -76,8 +76,7 @@ layout: base.njk
      workshop, each machine linked), then how a project goes and what the
      client has from each step. From the studio's own brief and work; Ash and
      Veronica to check it. #}
-  <section class="row grid method" aria-labelledby="method-head">
-    <h2 class="method-head" id="method-head">How we work</h2>
+  <section class="row grid method" aria-label="How we work">
     <div class="method-story">
       <p>SMASH started as two, Ash and Veronica Reed, and grew to three with Emile Pascoe. A small team for big rooms: the work has taken us from Stockholm to Barcelona, San Francisco and New York.</p>
       <p>Every project brings three things together: a story, a physical presence (motion capture, things to touch, models made by hand) and digital technology taken as far as the idea needs, from interactive systems to hardware and software we make ourselves. The tools change; the aim does not: people walk in and something shifts.</p>
@@ -105,10 +104,10 @@ layout: base.njk
       </li>
     </ol>
   </section>
-  {# The people in the studio (team/team.json): a few words about the studio
-     on the left, and a portrait each with their email under it. #}
-  <section class="row grid team" aria-label="The studio">
-    <p class="team-text">The studio on Åsögatan in Stockholm. Every project gets its own lead, with a senior creative and a senior technical lead beside them, and we bring in makers from our network as the work needs.</p>
+  {# The people in the studio (team/team.json), under their heading: a
+     portrait each with their email under it. #}
+  <section class="row grid team" aria-labelledby="team-head">
+    <h2 class="team-head" id="team-head">Team</h2>
     <ul class="team-list">
       {# The whole card writes to them. #}
       {# The studio writes to; the extended team leads to their own sites. #}

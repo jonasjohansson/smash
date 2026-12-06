@@ -127,7 +127,8 @@ export default function (config) {
       ?? projects.find((p) => p.cover?.ar > 1.2) ?? projects[0];
     // Shared, the landing (and any page without a picture of its own) shows
     // this picture through the mark, as the landing opens.
-    return { slug: first.slug, src: await imageSrc(first.cover.src, 1280, 'webp'), og: await ogImage(first.cover.src, { mark: true }) };
+    // Its hero, as the landing's one picture (frames, main.js).
+    return { slug: first.slug, src: await imageSrc(heroSrc(first) ?? first.cover.src, 1280, 'webp'), og: await ogImage(first.cover.src, { mark: true }) };
   });
   // The studio's offerings (categories/): under its introduction on the
   // landing, a tall picture each, leading to its own page with its projects.

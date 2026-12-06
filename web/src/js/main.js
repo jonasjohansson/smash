@@ -56,6 +56,7 @@ const FADE = 800; // ms a picture takes to fade in at rest; none once a cut is t
 const CUT_FROM = 260;
 
 const DIVE_DEFAULTS = {
+  auto: false, // the pictures change by themselves (the tempo below); off, one picture, still: the poster's project's hero (Jonas, 2026-12-06)
   film: false, // the reel (cut from the project films) behind the mark at all; off, the fast cut of every picture runs all the way
   videoFromStart: true, // with the film on: play it behind the mark from the start instead of the opening slideshow
   aperture: false, // on: the opening of /next/ in the dive's place (below), the mark on the grid, opened, not flown into
@@ -567,6 +568,12 @@ if (stage && framesEl) {
     const k = frames.findIndex((f, n) => n > i && f.slug !== frames[i - 1].slug);
     if (k > 0) [frames[i], frames[k]] = [frames[k], frames[i]];
   }
+  // Still, the one picture is the poster's (the same, so the swap from the
+  // poster to the canvas does not show).
+  if (!params.auto) {
+    const at = frames.findIndex((f) => f.slug === posterSlug);
+    if (at > 0) frames.unshift(...frames.splice(at, 1));
+  }
 
   const reel = params.film ? document.querySelector('[data-reel]') : null; // SMASH's reel, where the dive lands (when on)
   const videoAtStart = () => dives && reel && params.videoFromStart;
@@ -584,7 +591,7 @@ if (stage && framesEl) {
 
   const load = () => {
     if (videoAtStart()) return;
-    for (let k = 0; k < AHEAD && pending.size < PARALLEL; k++) {
+    for (let k = 0; k < (params.auto ? AHEAD : 1) && pending.size < PARALLEL; k++) {
       const i = (next + k) % frames.length;
       if (decoded.has(i) || pending.has(i) || broken.has(i)) continue;
       pending.add(i);
@@ -787,12 +794,12 @@ if (stage && framesEl) {
     const byDive = AT_REST * Math.pow(params.speed / AT_REST, deep);
     const byScroll = AT_REST / (1 + speedNow * 14);
     const tempo = Math.max(params.speed, Math.min(byDive, byScroll));
-    fadeFor = tempo > CUT_FROM ? Math.min(FADE, tempo * 0.55) : 0;
-    const base = slow ? 2500 : tempo;
+    fadeFor = params.auto && tempo > CUT_FROM ? Math.min(FADE, tempo * 0.55) : 0;
+    const base = slow ? 2500 : shown < 0 ? params.speed : tempo; // off the poster at once
     const landed = dives && params.land && target >= 1;
     const hold = landed ? 1 : dives && params.land ? view.e : 0;
     const every = Math.max(1, Math.round((base * Math.pow(Math.max(1, HOLD / base), hold)) / refresh));
-    if (!document.hidden && !params.paused && !landed && !under && !onReel && !videoAtStart() && ++ticks >= every) {
+    if (!document.hidden && !params.paused && !landed && !under && !onReel && !videoAtStart() && (params.auto || shown < 0) && ++ticks >= every) {
       if (broken.has(next)) next = (next + 1) % frames.length;
       const bitmap = decoded.get(next);
       if (bitmap) {
