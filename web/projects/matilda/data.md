@@ -2,7 +2,6 @@
 title: "Matilda"
 date: 2024-11-02
 smash: true
-category: screens
 caption: "Short film"
 tags: []
 credits:

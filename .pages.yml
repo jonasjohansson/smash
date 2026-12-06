@@ -71,8 +71,8 @@ content:
               label: Live & Brand Experiences
             - name: museums-and-exhibitions
               label: Museums & Exhibitions
-            - name: screens
-              label: Screens
+            - name: digital-out-of-home
+              label: Digital Out-of-Home
       - name: caption
         label: Caption
         type: string

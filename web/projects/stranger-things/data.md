@@ -2,7 +2,7 @@
 title: "Stranger Things"
 date: 2025-11-27
 smash: true
-category: [screens, live-and-brand-experiences]
+category: [digital-out-of-home, live-and-brand-experiences]
 caption: "Netflix, Hötorgsskraporna, Stockholm"
 tags: []
 credits:

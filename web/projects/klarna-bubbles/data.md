@@ -3,7 +3,7 @@ title: Klarna Bubbles
 date: 2026-09-28
 smash: true
 unlisted: true
-category: [screens, live-and-brand-experiences]
+category: [digital-out-of-home, live-and-brand-experiences]
 caption: "Klarna, Stockholm Central"
 tags: []
 credits:

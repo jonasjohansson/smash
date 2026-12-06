@@ -1,5 +1,5 @@
 ---
-name: Screens
+name: Digital Out-of-Home
 order: 4
 picture: /projects/vi-kommer-i-fred/pointing.jpg
 ---
