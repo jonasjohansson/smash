@@ -50,7 +50,8 @@ const PARALLEL = 6;
 const HOLD = 3000; // ms per image just before the dive lands
 
 const DIVE_DEFAULTS = {
-  videoFromStart: true, // play the reel behind the mark instead of the opening slideshow
+  film: false, // the reel (cut from the project films) behind the mark at all; off, the fast cut of every picture runs all the way
+  videoFromStart: true, // with the film on: play it behind the mark from the start instead of the opening slideshow
   aperture: false, // on: the opening of /next/ in the dive's place (below), the mark on the grid, opened, not flown into
   length: 2, // screens of scrolling from the mark to the pictures
   overlap: 0, // screens the page is already scrolling before the dive is through
@@ -561,7 +562,7 @@ if (stage && framesEl) {
     if (k > 0) [frames[i], frames[k]] = [frames[k], frames[i]];
   }
 
-  const reel = document.querySelector('[data-reel]'); // SMASH's reel, where the dive lands
+  const reel = params.film ? document.querySelector('[data-reel]') : null; // SMASH's reel, where the dive lands (when on)
   const videoAtStart = () => dives && reel && params.videoFromStart;
   // Normally fetched as the dive begins; opening with video requests it at once.
   const wantReel = () => { if (reel && reel.preload !== 'auto') { reel.preload = 'auto'; reel.load(); } };
@@ -884,6 +885,7 @@ if (stage && framesEl) {
       drawMark();
       loadMedia();
     });
+    if (dives) pane.addBinding(params, 'film', { label: 'film (needs a reload)' });
     if (dives) pane.addBinding(params, 'videoFromStart', { label: 'video from start' });
 
     const mark = pane.addFolder({ title: 'Mark' });
