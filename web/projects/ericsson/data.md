@@ -3,7 +3,7 @@ title: "Ericsson"
 date: 2024-02-26
 smash: true
 category: live-and-brand-experiences
-caption: "Mobile World Congress, Barcelona"
+caption: "Screen installation · Mobile World Congress, Barcelona"
 tags: []
 credits:
   - role: "Client"
@@ -22,8 +22,8 @@ blocks:
     alt: "A long dark wall of screens with glowing blue spheres, in an exhibition hall with Ericsson’s logo above."
   - type: text
     content: >-
-      A wide screen of networks in light for Ericsson’s stand at Mobile World Congress in Barcelona,
-      2024.
+      On Ericsson's stand at Mobile World Congress in Barcelona, mobile networks become a landscape
+      of light, drawn in pulsing grids and glowing spheres.
   - type: image
     src: /projects/ericsson/network-wide.jpg
     alt: "The whole width of the screen: a wireframe landscape of blue light under a black sky, a line of light running over a hill."
@@ -39,18 +39,22 @@ blocks:
     alt: "Across all three screens, the wireframe hills roll slowly and points of light run along the lines between them."
   - type: text
     content: >-
-      The question behind it was simple: a new network is being rolled out, so what will it
-      change? The screen took visitors through how mobile networks have grown, up to 6G. Networks
-      are hard to picture, so we drew their complexity in light, as pulsing grids and glowing
-      spheres, in keeping with Ericsson’s own clean look.
+      Mobile World Congress ran from 26 to 29 February 2024 at the Fira Gran Via in Barcelona, and
+      Ericsson's stand there showed 6G technology straight from the labs. The largest of its four
+      areas was given to programmable networks. Our screen stood in that area, under the heading
+      Network evolution, and started from a simple question: a new network is being rolled out, so
+      what will it change?
   - type: text
     content: >-
-      Programmable networks was the largest of the four areas on Ericsson’s stand at the Fira Gran
-      Via, which also showed 6G technology straight from the labs. Our screen stood in that area,
-      under the heading Network evolution: three screens in one long black frame, set above
-      planters of ferns. Between the grids, three words came and went: Evolve, Expose, Expand.
+      Networks are hard to picture, so we drew their complexity in light, in keeping with Ericsson's
+      own clean look. The screen took visitors through how mobile networks have grown, up to 6G, as
+      a landscape rather than a diagram: hills of wireframe, with light running along the lines
+      between them.
   - type: text
     content: >-
-      It ran live in Unreal Engine 5, in real time rather than as a film, more than 11,000 pixels
-      wide.
+      Three screens stood side by side in one long black frame, set above planters of ferns. Across
+      them the wireframe hills roll slowly under a black sky, the grids pulse, the spheres glow, and
+      points of light travel the lines. Between the grids, three words come and go: Evolve, Expose,
+      Expand. It ran live in Unreal Engine 5, in real time rather than as a film, more than 11,000
+      pixels wide.
 ---

@@ -3,7 +3,7 @@ title: "Nobel Calling"
 date: 2021-10-04
 smash: true
 category: museums-and-exhibitions
-caption: "Nobel Prize Museum, Stockholm"
+caption: "Projection · Nobel Prize Museum, Stockholm"
 tags: []
 credits:
   - role: "Creative direction"
@@ -18,8 +18,8 @@ blocks:
     alt: "Guests in silhouette in front of a wall where a glowing sphere rests in rings of gold."
   - type: text
     content: >-
-      A wall of slow golden images at the Nobel Prize Museum in Stockholm, for the talks and
-      performances of Nobel Calling, the week when the prizes are announced.
+      During Nobel Calling, the week the Nobel Prizes are announced, slow golden images move on the
+      wall behind the speakers at the Nobel Prize Museum.
   - type: image
     src: /projects/nobel-calling/desk.jpg
     alt: "Someone at a lectern with the museum’s name, golden grass of light behind."
@@ -31,15 +31,16 @@ blocks:
   - type: text
     content: >-
       Nobel Calling is the Nobel Prize Museum's week around the announcement of the year's prizes.
-      In 2021 it ran from 4 to 11 October, at the museum on Stortorget in the Old Town and across the
-      city, with talks, panel discussions and lectures, and each announcement streamed live at the
-      museum.
+      In 2021 it ran from 4 to 11 October, at the museum and across the city, with talks, panel
+      discussions and lectures, and each announcement streamed live at the museum. The museum
+      stands on Stortorget in the Old Town, in the 18th-century Stock Exchange building.
   - type: text
     content: >-
-      We made the projections on the wall behind the speakers and the guests. Golden particles flowed
-      slowly through rocks and nature, through a cliff of burning trees and a field of stems with a
-      light at each tip, and took the shape of the prizes: a double helix, a solar system, two hands
-      that meet.
+      We made the projections for the wall behind the speakers and the guests. Guests gather and
+      talk in front of it, and speakers stand at the lectern with golden grass of light behind them.
+      Golden particles flow slowly through rocks and nature, through a cliff of burning trees and a
+      field of stems with a light at each tip, and gather into the shapes of the prizes: a double
+      helix, a solar system, two hands that meet.
   - type: image
     src: /projects/nobel-calling/sun.jpg
     alt: "A glowing sphere in rings of gold, small lights around it."

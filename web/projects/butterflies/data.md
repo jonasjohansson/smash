@@ -3,7 +3,7 @@ title: Butterflies
 date: 2026-05-05
 smash: true
 category: live-and-brand-experiences
-caption: "NextM, Stockholm"
+caption: "Live performance · NextM, Annexet, Stockholm"
 tags: []
 credits:
   - role: "Creative direction"
@@ -22,7 +22,8 @@ blocks:
     alt: "Three butterflies with lit wings fly over a seated audience in a red-lit hall, beside a stage with large screens."
   - type: text
     content: >-
-      For NextM in Stockholm we flew bionic butterflies over the audience.
+      Bionic butterflies beat their wings under the roof of a dark hall and fly out over the
+      audience at NextM in Stockholm.
   - type: video
     src: /projects/butterflies/hall.mp4
     poster: /projects/butterflies/hall-poster.jpg
@@ -31,19 +32,16 @@ blocks:
     alt: "Seen from the seats: butterflies circle under the roof while beams of light sweep across the hall."
   - type: text
     content: >-
-      NextM Nordics is WPP Media's marketing event, and in May 2026 it was
-      called The Jungle Edition. More than 1,500 people came to Annexet in
-      Stockholm, with a forest on the screens, plants on the stage, and robots,
-      futurists and astronauts among the speakers.
+      NextM Nordics is WPP Media's marketing event, and in May 2026 it was called The Jungle
+      Edition. More than 1,500 people came to Annexet, an arena in Stockholm's Globe City, where
+      robots, futurists and astronauts were among the speakers, a forest filled the screens and
+      plants stood on the stage.
   - type: text
     content: >-
-      WPP Media's brief to us asked for the organic and the artificial side by
-      side, for a sense of wonder and discovery, playful but never childish.
-      Everything else in that jungle was on a screen. The butterflies were in
-      the room, and became part of that world. They flew under the roof, out
-      over the seats and past the stage, small moving lights in the dark hall
-      as the beams turned red, green and blue, and people filmed them with
-      their phones.
+      WPP Media's brief to us asked for a sense of wonder and discovery, playful but never childish,
+      with the organic and the artificial side by side. A bionic butterfly is both at once.
+      Everything else in that jungle was on a screen, so we flew ours in the room itself, over the
+      people in it, as part of that world.
   - type: image
     src: /projects/butterflies/green.jpg
     size: half-left
@@ -60,10 +58,14 @@ blocks:
     alt: "Butterflies fly under the trusses of the roof, their wings outlined in small lights."
   - type: text
     content: >-
-      They fly as real butterflies do, by beating their wings, which are thin
-      enough to see through and have a row of small lights round the edge.
-      They were flown by remote control, and tested in the empty hall the day
-      before.
+      The butterflies circled under the trusses of the roof, swept out over the seats and passed the
+      stage, small moving lights in the dark as the beams around them turned red, green and blue.
+      From their seats, people followed them across the hall and filmed them with their phones.
+  - type: text
+    content: >-
+      They fly as real butterflies do, by beating their wings: four thin wings with dark veins,
+      clear enough to see through, with a row of small lights round the edge. Our pilots flew them
+      by remote control, after testing them in the empty hall the day before.
   - type: image
     src: /projects/butterflies/wings.jpg
     size: half-left

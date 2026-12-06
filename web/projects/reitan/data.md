@@ -3,7 +3,7 @@ title: Reitan
 date: 2026-09-11
 smash: true
 category: live-and-brand-experiences
-caption: "Artipelag, Värmdö"
+caption: "Event projection · Artbox, Artipelag, Värmdö"
 tags: []
 credits:
   - role: "Client"
@@ -23,23 +23,24 @@ blocks:
     src: /projects/reitan/stage.jpg
     alt: A man speaks on a small round stage among the guests, in front of a wall showing a 7-Eleven store in pink light with a neon sign.
   - type: text
-    content: An afternoon for Reitan's suppliers at Artipelag, held inside two shops. One half of the room was a Pressbyrån, the other half a 7-Eleven.
+    content: >-
+      Reitan's suppliers spend an afternoon inside two shops: one half of Artipelag's event hall is
+      a Pressbyrån, the other half a 7-Eleven.
   - type: image
     src: /projects/reitan/room.jpg
     alt: The whole hall from the back, with shelves, a coffee counter and lines of pink light running along the walls around the seated guests.
   - type: text
     content: >-
-      Leverantörsträffen is Reitan Convenience's meeting with its suppliers, and in 2026 it took
-      them through Reitan's world in four acts. Each act had a colour of its own and opened with a
-      song: pink to welcome everyone, yellow for Pressbyrån, green for 7-Eleven, and all the colours
-      at the end, for the future. The year's supplier awards were handed out along the way, in gold.
+      Reitan Convenience runs Pressbyrån and 7-Eleven in Sweden, some 400 shops, and
+      Leverantörsträffen is its meeting with the suppliers who stock them. In 2026 it was held in
+      the Artbox, the event hall of Artipelag, an art museum on the water in the Stockholm
+      archipelago. We made the room with the event agency Liwlig.
   - type: text
     content: >-
-      The guests sat at tables around a stage in the middle, and the pictures covered all four
-      walls. When someone spoke about drinks, the room moved up to the drinks fridge. When the talk
-      turned to bread, it went to the bakery. Lines of light in the colour of the act ran along the
-      shelves, and while dinner was served between the acts, the walls held a quiet view of the
-      shop.
+      Liwlig framed the afternoon as a tour of Reitan's world in four acts, each with a colour of
+      its own and opened by a song: pink to welcome everyone, yellow for Pressbyrån, green for
+      7-Eleven, and all the colours at the end, for the future. We built the room from the shops
+      themselves, so that for once the people who fill these shelves sat among them.
   - type: video
     src: /projects/reitan/walls.mp4
     poster: /projects/reitan/walls-poster.jpg
@@ -78,8 +79,15 @@ blocks:
     alt: A frame for one wall in the last act, a snack shelf, a fruit stand and a long drinks fridge, with lines of pink, yellow and turquoise light running through them.
   - type: text
     content: >-
+      The guests sat at tables around a stage in the middle, with the shops on all four walls. When someone spoke about drinks, the room moved up to the drinks
+      fridge; when the talk turned to bread, it went to the bakery. Lines of light in the colour of
+      the act ran along the shelves, the year's supplier awards were handed out in gold, and while
+      dinner was served between the acts, the walls held a quiet view of the shop.
+  - type: text
+    content: >-
       The shops are real. We scanned a Pressbyrån and a 7-Eleven in 3D in June, lit them again in
-      Unreal Engine and travelled through them shelf by shelf.
+      Unreal Engine and travelled through them shelf by shelf, so the room could follow the talk
+      from one part of the shop to the next.
   - type: video
     src: /projects/reitan/scan.mp4
     poster: /projects/reitan/scan-poster.jpg

@@ -3,7 +3,7 @@ title: IMBOX
 date: 2025-01-01
 smash: true
 unlisted: true
-caption: "IMBOX Protection"
+caption: "Virtual reality film · for IMBOX Protection"
 tags: []
 credits:
   - role: "Client"
@@ -24,8 +24,8 @@ blocks:
     alt: "A city street seen from the pavement, where a trainer glowing blue hops past an ice-cream cart and red and white traffic cones."
   - type: text
     content: >-
-      A short film in virtual reality in which you are a shoe, made for IMBOX Protection. You go
-      through the machine’s treatment from the inside, and then out into the city.
+      In this short virtual reality film you are a shoe, going through an IMBOX machine’s treatment
+      from the inside and then out into the city.
   - type: video
     src: /projects/imbox/inside-machine.mp4
     poster: /projects/imbox/inside-machine-poster.jpg
@@ -33,9 +33,9 @@ blocks:
     alt: "Inside the dark machine, beside the other shoe of the pair, a fine spray drifts down from orange nozzles in the walls."
   - type: text
     content: >-
-      IMBOX makes machines that stand in shops and protect shoes against water, mud, salt and stains
-      in 60 seconds. The treatment happens inside a closed box. Our film takes you in there, at the
-      height of a trainer.
+      IMBOX Protection’s machines, made in Denmark, stand in shops and protect shoes against water,
+      mud, salt and stains in 60 seconds. The treatment happens inside a closed box, out of sight. We made the film for IMBOX with Wavemaker Denmark, and it takes you
+      in there, at the height of a trainer.
   - type: image
     src: /projects/imbox/machine.jpg
     alt: "Two white trainers in a dark box, with orange nozzles set in the walls around them."
@@ -49,8 +49,9 @@ blocks:
     content: >-
       You start in the dark, beside the other shoe of the pair. Nozzles in the walls light up and a
       fine spray fills the box. Then the lid opens on daylight, and you are out on a city street, at
-      ground level: through a muddy puddle that splashes away from you, past roadworks and an
-      ice-cream cart, where a cone comes down on the pavement beside you.
+      ground level, as people walk past above you: through a muddy puddle that splashes away
+      from you, past a road worker drilling among traffic cones, and on to an ice-cream cart, where
+      a dropped cone lands on the pavement beside you.
   - type: image
     src: /projects/imbox/street.jpg
     alt: "Office buildings, a tree and a billboard of a trainer, seen from the paving stones of the street."
@@ -68,9 +69,9 @@ blocks:
   - type: text
     content: >-
       We built it for Meta Quest 3 headsets, which are started together from one computer, so the
-      people sitting side by side see it at the same moment. It was made to be watched seated, inside
-      a black box built like the top of an IMBOX machine, about three metres high, which you enter
-      through its open drawer, with a screen outside showing the film to people passing by.
+      people sitting side by side see it at the same moment. It was made to be watched seated,
+      inside a black box built like the top of an IMBOX machine, about three metres high, which you
+      enter through its open drawer, with a screen outside showing the film to people passing by.
   - type: video
     src: /projects/imbox/ice-cream.mp4
     poster: /projects/imbox/ice-cream-poster.jpg

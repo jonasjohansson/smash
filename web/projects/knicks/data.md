@@ -3,7 +3,7 @@ title: Knicks
 date: 2026-05-04
 smash: true
 category: [live-and-brand-experiences, digital-out-of-home]
-caption: "Madison Square Garden, New York"
+caption: "Halftime show · Madison Square Garden, New York"
 tags: []
 credits:
   - role: "Client"
@@ -23,7 +23,9 @@ blocks:
     src: /projects/knicks/arena.jpg
     alt: Blue lasers cross the dark arena around the jumbotron at Madison Square Garden, which looks like a block of concrete with red cuts in it.
   - type: text
-    content: A halftime piece for the New York Knicks, where the jumbotron at Madison Square Garden turned into concrete and lasers seemed to cut it open.
+    content: >-
+      The jumbotron at Madison Square Garden turns to concrete, and lasers seem to cut it open until
+      the Knicks logo breaks through. A halftime piece for the New York Knicks.
   - type: video
     src: /projects/knicks/lasers.mp4
     poster: /projects/knicks/lasers-poster.jpg
@@ -31,17 +33,16 @@ blocks:
     alt: Lasers sweep over the audience while sparks run along the cuts in the concrete on two sides of the jumbotron.
   - type: text
     content: >-
-      We called it The Core. A slab of concrete hangs above the court like a piece of New York
-      itself. Lasers strike it and break through, into rock and down to a molten core, until what
-      began as destruction turns precise and the Knicks crest is carved into the stone. The idea
-      was the team as the energy running deep beneath the city.
+      Madison Square Garden, the Knicks' home above Penn Station in Manhattan, seats some 20,000
+      people for basketball. For the 2026 playoffs the Garden asked us for a halftime piece, and we
+      made it for the whole arena: every side of the jumbotron, the ring of long screens, the lasers
+      and the lights.
   - type: text
     content: >-
-      At the Garden during the 2026 playoffs, the lights went down and stayed down. For a little
-      over a minute the arena sat in the dark while white lasers struck the jumbotron and the cuts
-      opened with sparks and falling pieces. Then everything went black for two seconds, the music
-      dropped, the lasers fired together, and the Knicks logo broke through as the court lit up in
-      orange.
+      We called it The Core. A slab of concrete hangs above the court like a piece of New York
+      itself. Lasers strike it and break through, into rock and down to a molten core, until what
+      began as destruction turns precise and the Knicks crest is carved into the stone. We saw the
+      team as the energy running deep beneath the city.
   - type: video
     src: /projects/knicks/first-cut.mp4
     poster: /projects/knicks/first-cut-poster.jpg
@@ -62,10 +63,15 @@ blocks:
     alt: Sparks cut away the last of the concrete and the Knicks logo lights up in the middle of the jumbotron.
   - type: text
     content: >-
-      Lasers, projection and arena lights were choreographed as one show, something we had wanted
-      to try for a long time. We made the picture for every side of the jumbotron and the long
-      screens around the arena. With it came a black film with a single white dot, which showed the
-      lasers where the cut was at each moment, and a plan for the Garden's lighting team, phase by
+      At the Garden, the lights went down and stayed down. For a little over a minute the arena sat
+      in the dark while white lasers struck the jumbotron and the cuts opened with sparks and
+      falling pieces. Then everything went black for two seconds, the music dropped, the lasers
+      fired together, and the Knicks logo broke through as the court lit up in orange.
+  - type: text
+    content: >-
+      Lasers, projection and arena lights were choreographed as one show, something we had wanted to
+      try for a long time. The lasers follow a black film with a single white dot, which shows them
+      where the cut is at each moment, and the Garden's lighting team had a plan from us, phase by
       phase: haze so the beams would show, a flash of orange with each strike, and total darkness
       just before the drop.
   - type: image

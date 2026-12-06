@@ -3,7 +3,7 @@ title: Dome Conductor
 date: 2025-09-07
 smash: true
 category: museums-and-exhibitions
-caption: "Wisdome Stockholm"
+caption: "Interactive installation · Wisdome, Tekniska museet, Stockholm"
 tags:
   - av
 credits:
@@ -17,6 +17,8 @@ credits:
     names: "[Fredrik Edström](https://ivar.studio/)"
   - role: "3D"
     names: "Ash Reed"
+  - role: "Design assistant"
+    names: "Linn Willebrand"
   - role: "Cinematography"
     names: "[Oliver Akermo](https://www.oliverakermo.com/)"
   - role: "Documentation"
@@ -26,38 +28,44 @@ blocks:
     src: /projects/dome-conductor/dome-orchestra.jpg
     alt: The Dome Conductor title and an orchestra fill the curved projection above a seated audience at Wisdome Stockholm.
   - type: text
-    content: An orchestra follows your hands. Raise them, find a rhythm and conduct the music around you.
+    content: >-
+      In the dome at Tekniska museet, the Swedish Radio Symphony Orchestra follows the hands of
+      whoever steps up to conduct it.
   - type: text
     content: >-
       Very few people ever get to lead a symphony orchestra. Dome Conductor lets anyone try, from a
       child to a grandparent. We made it with [IVAR Studios](https://ivar.studio/sv/projects/dome-conductor/)
-      for KTH Royal Institute of Technology, and it premiered in Wisdome Stockholm at Tekniska museet
-      on 7 September 2025, during the
-      [Baltic Sea Festival](https://www.berwaldhallen.se/en/concert/conduct-with-ai-at-tekniska-museet).
+      for KTH Royal Institute of Technology, and it premiered on 7 September 2025, during the
+      [Baltic Sea Festival](https://www.berwaldhallen.se/en/concert/conduct-with-ai-at-tekniska-museet),
+      in Wisdome Stockholm: Tekniska museet's timber dome, opened in 2023, with a hundred seats
+      under its screen.
   - type: image
     src: /projects/dome-conductor/young-conductor.jpg
     alt: A child raises both arms beneath the projected orchestra, facing a tracking camera mounted inside a ring light.
   - type: text
     content: >-
-      You stand in the middle of the dome, and the Swedish Radio Symphony Orchestra surrounds you on
-      its 180° screen, life-size, as a conductor sees it from the podium. Move faster and the music
-      speeds up; pause and the orchestra waits. Lose them and the musicians grow visibly unhappy. Bring
-      them home and they applaud.
+      We give anyone the view from the podium. The orchestra played the opening ninety seconds of
+      Beethoven's Fifth with its chief conductor, Daniel Harding, and one wide-angle camera took in
+      the whole concert hall, so in the dome the musicians surround you on the 180°
+      screen, life-size, as a conductor sees them. And conducting here is not command but a
+      collaboration in real time: the orchestra follows only as well as you lead.
   - type: image
     src: /projects/dome-conductor/development.jpg
     alt: A developer works at a laptop and a monitor showing the dome projection setup, with the orchestra projected in the background.
   - type: text
     content: >-
-      The music is the opening ninety seconds of Beethoven's Fifth, recorded with chief conductor
-      Daniel Harding and filmed with one wide-angle camera that took in the whole concert hall. KTH's
-      machine learning model, trained on conductors from professionals to students, turns gestures
-      into tempo, and a single camera reads the visitor's body: no suit, no calibration. With IVAR we
-      built the real-time chain from the visitor's hands to the playback in the dome. KTH researchers
-      Hedvig Kjellström and Mert Mermerci worked on the project, supported by WASP and SeRC.
+      Raise your hands and find a rhythm. Move faster and the music speeds up; pause and the
+      orchestra waits. Lose them and the musicians grow visibly unhappy. Bring them home and they
+      applaud. Those waiting their turn watch a short film on the basic patterns of conducting.
+      Hundreds of visitors have taken their turn so far, many of them children meeting a symphony
+      orchestra for the first time.
   - type: text
     content: >-
-      Hundreds of visitors have conducted it so far, many of them children meeting a symphony
-      orchestra for the first time.
+      The orchestra responds to the body alone. A single camera reads the visitor's movements, with
+      no suit and no calibration, and KTH's machine learning model, trained on conductors from
+      professionals to students, turns them into tempo. With IVAR we built the real-time chain from
+      the visitor's hands to the playback in the dome. KTH researchers Hedvig Kjellström and Mert
+      Mermerci worked on the project, supported by WASP and SeRC.
   - type: image
     src: /projects/dome-conductor/orchestra-recording.jpg
     alt: The orchestra gathers around a conductor during a recording session in the concert hall.

@@ -3,7 +3,7 @@ title: "Ocean Labs"
 date: 2025-04-10
 smash: true
 category: [live-and-brand-experiences, digital-out-of-home]
-caption: "NextM, Stockholm"
+caption: "Interactive installation · NextM, Stockholm"
 tags: []
 credits:
   - role: "Client"
@@ -22,8 +22,8 @@ blocks:
     alt: "A man in a checked shirt raises his arms in front of a large screen, and the diver on the sea floor raises his the same way."
   - type: text
     content: >-
-      At the marketing event NextM in Stockholm, visitors stepped up to a screen and became a
-      deep-sea diver.
+      Visitors at NextM in Stockholm stand before a screen and become a deep-sea diver in a brass
+      helmet, on the sea floor among the fish.
   - type: image
     src: /projects/ocean-labs/stand.jpg
     alt: "Ocean's stand in the dark hall: a wide screen of sea floor under the words Try skeletal tracking, a sign for Ocean Labs on the floor in front."
@@ -39,13 +39,13 @@ blocks:
   - type: text
     content: >-
       Ocean Labs, the team for interactive work at Ocean Outdoor, asked us for an experience built
-      on skeleton tracking for its stand at NextM, and gave us free rein. We took the stand to the
-      bottom of the sea and made each visitor an old-fashioned diver in a brass helmet.
+      on skeleton tracking for its stand at NextM, the marketing event in Stockholm, and gave us
+      free rein. The stand was a wide screen in a dark hall, under the words Try skeletal tracking.
   - type: text
     content: >-
-      The diver copied every movement. Fish swam around you and kept their distance, and a lamp on
-      your wrist lit the way through the dark water. Step on a hidden switch in the floor, and the
-      Ocean Labs sign lit up behind you.
+      For a company called Ocean, the sea was close at hand: we took the stand to the bottom of it
+      and made each visitor an old-fashioned diver. Skeleton tracking was the technology; the dark
+      water and its fish gave people a reason to move.
   - type: video
     src: /projects/ocean-labs/reef.mp4
     poster: /projects/ocean-labs/reef-poster.jpg
@@ -58,9 +58,16 @@ blocks:
     size: half-right
   - type: text
     content: >-
-      A depth camera on a stand in front of the screen read each visitor's body and joints, and the
-      diver followed them live, with nothing to wear and nothing to hold. It ran at NextM in April
-      2025, and the installation has since lived on at Ocean’s offices in Europe.
+      Step up to the screen and the diver copies every movement: raise your arms, swing them, turn,
+      and the diver does the same. Fish swim around you and keep their distance, and a lamp on your
+      wrist lights the way through the dark water. Step on a hidden switch in the floor, and the
+      Ocean Labs sign lights up behind you. Around the stand, others gathered to watch, and some
+      filmed the diver on their phones.
+  - type: text
+    content: >-
+      A depth camera on a stand in front of the screen reads each visitor's body and joints, and the
+      diver follows them live, with nothing to wear and nothing to hold. It ran at NextM in April
+      2025, and the installation has since lived on at Ocean's offices in Europe.
   - type: image
     src: /projects/ocean-labs/lamp.jpg
     alt: "A visitor lifts his hand and the diver's lamp sends a beam of light through the water past the letters of Ocean Labs."

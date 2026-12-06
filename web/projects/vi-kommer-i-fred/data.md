@@ -3,7 +3,7 @@ title: Vi kommer i fred
 date: 2025-11-05
 smash: true
 category: [digital-out-of-home, live-and-brand-experiences]
-caption: "Kungsträdgården, Stockholm"
+caption: "Augmented reality screen · Kungsträdgården, Stockholm"
 tags:
   - mixed reality
 credits:
@@ -26,21 +26,30 @@ blocks:
     src: /projects/vi-kommer-i-fred/pointing.jpg
     alt: A woman kneels to film the screen in front of the Royal Castle, where she appears pointing up at the alien craft above her.
   - type: text
-    content: In Kungsträdgården, facing the Royal Castle, a screen pulled everyone who walked past into an alien invasion of Stockholm.
+    content: >-
+      Facing the Royal Castle across the water, a screen in Kungsträdgården puts everyone who walks
+      past into an alien invasion of Stockholm.
   - type: image
     src: /projects/vi-kommer-i-fred/01.jpg
     alt: A freestanding screen stands in front of the Royal Castle, showing an altered view of the square.
   - type: text
     content: >-
       TV4's sci-fi drama Vi kommer i fred (We Come in Peace) opens with a huge alien craft breaking
-      through the clouds over Stockholm. For its launch in November 2025, we put that scene into
-      the real city, with the people walking past in it.
+      through the clouds over Stockholm. For its launch in November 2025, we worked with Ocean
+      Outdoor on a screen in Kungsträdgården, the park in the middle of the city and one of its
+      favourite meeting places.
   - type: text
     content: >-
-      The screen stood in Kungsträdgården, with the Royal Castle across the water. A single camera
-      filmed the square, and whoever crossed its view appeared on the screen live, under the craft,
-      with the castle behind them. Passers-by stopped, pointed up at the sky and filmed the screen,
-      and TV4's news reported live from beside it.
+      We put that opening scene into the real city, with the people walking past in it. There was
+      nothing to press or download: you were simply in the scene, under the craft, with the castle
+      behind you to prove where you were.
+  - type: text
+    content: >-
+      Walk past, and the screen shows you the square you are standing in, live, under a craft that
+      fills the sky, with the castle behind you. People stop. They point up at the sky, raise their
+      arms to it, kneel to film the screen, take each other's picture under the invasion and reach
+      out to it. The scene has a version for day and one for night, and a timer swaps them as the
+      light changes.
   - type: image
     src: /projects/vi-kommer-i-fred/bus.jpg
     alt: A red city bus passes behind the screen, which shows the square with a passer-by standing under the craft.
@@ -57,10 +66,10 @@ blocks:
     alt: Two people in silhouette at dusk, one reaching out to the screen, where a figure stands under the craft.
   - type: text
     content: >-
-      The whole invasion ran live in Resolume. We set the camera feed into the scene, mapped it to
-      the screen and calibrated it on site. There were two versions, one for day and one for night,
-      which swapped on a timer to match the light, and the screen ran around the clock for two
-      weeks.
+      The scene answers whoever crosses the camera's view, at once. The whole invasion ran live in
+      Resolume, from a single camera: we set the feed into the scene, mapped it to the screen and
+      calibrated it on site. The screen ran around the clock for two weeks, and TV4's news reported
+      live from beside it.
   - type: image
     src: /projects/vi-kommer-i-fred/arms-up.jpg
     alt: A woman in a red jacket raises her arms to the sky in front of the screen, and on it she does the same under the craft, while a friend takes her picture.

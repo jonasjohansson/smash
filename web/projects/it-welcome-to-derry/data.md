@@ -3,7 +3,7 @@ title: "Welcome to Derry"
 date: 2025-10-22
 smash: true
 category: [digital-out-of-home, live-and-brand-experiences]
-caption: "HBO Max, Sergels torg, Stockholm"
+caption: "Interactive window · Sergels torg, Stockholm"
 tags: []
 credits:
   - role: "Client"
@@ -17,15 +17,15 @@ credits:
   - role: "3D"
     names: "Ash Reed"
   - role: "Technical design"
-    names: "Emile Pascoe"
+    names: "Emile Pascoe, [Jonas Johansson](https://jonasjohansson.se)"
 blocks:
   - type: image
     src: /projects/it-welcome-to-derry/window.jpg
     alt: "People walk past a long curved window where they see themselves in a pale blue version of the same hall, red balloons above them."
   - type: text
     content: >-
-      A window under Sergels torg in Stockholm where a red balloon followed everyone who walked
-      past, made for the HBO series IT: Welcome to Derry.
+      In a passage under Sergels torg, a red balloon follows everyone who walks past a window, for
+      the HBO series IT: Welcome to Derry.
   - type: image
     src: /projects/it-welcome-to-derry/front.jpg
     size: full
@@ -42,22 +42,29 @@ blocks:
     size: half-right
   - type: text
     content: >-
-      In IT, a red balloon means Pennywise is near. For the premiere of the series, in the run-up to
-      Halloween 2025, we took that feeling off the screen and into a public place: the sense that
-      something is following you.
+      IT: Welcome to Derry premiered on 27 October 2025, in the run-up to Halloween, and HBO Max
+      wanted its horror to step out of the screen and be felt in a public place. With Ocean Labs,
+      the team for interactive work at Ocean Outdoor, we built the piece for The Node: Ocean's screens behind
+      a curved glass front in the passage under the fountain at Sergels torg, where people pass from
+      morning to night.
   - type: text
     content: >-
-      The window showed the hall in front of it, live but drained of colour, like a faded copy of
-      the place you stood in. Walk past, and a red balloon hovered close behind you and kept pace.
-      People slowed down, stopped, waved to see if it would follow, and took out their phones to
-      film it.
+      In IT, a red balloon means Pennywise is near. We took that one sign off the screen, with the
+      feeling that comes with it: that something is following you. The window shows the hall in
+      front of it, live but drained of colour, like a faded copy of the place you stand in. Only
+      the balloon keeps its red.
   - type: text
     content: >-
-      It ran on The Node, Ocean Outdoor's screens behind a curved glass front in the passage under the fountain
-      at Sergels torg, where people pass from morning to night. Cameras read the body of everyone in
-      front of the window with skeleton tracking, and the balloons, made in Unreal Engine, followed
-      each person's every move, bobbing gently as they went. Nothing was recorded, as the small print
-      on the screen said. We made it with Ocean Labs, the team for interactive work at Ocean Outdoor.
+      Walk past, and a red balloon hovers close behind your pale copy and keeps pace, bobbing gently
+      as you go. People slow down and look around to work out what is happening, curious and a
+      little uneasy. Then they test it: they stop, wave, swing an arm or point, to see if it will
+      follow. Friends line up so that each gets a balloon of their own. Out come the phones, and
+      some walk away smiling at the screen in their hand, a balloon still behind them in the window.
+  - type: text
+    content: >-
+      The window responds to movement. Cameras read the body of everyone in front of it with
+      skeleton tracking, and each balloon, made in Unreal Engine, follows its person's every move.
+      Nothing is recorded, as the small print on the screen says.
   - type: image
     src: /projects/it-welcome-to-derry/passage.jpg
     alt: "Silhouettes of people crossing in front of the lit window."

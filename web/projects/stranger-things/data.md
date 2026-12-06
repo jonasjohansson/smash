@@ -3,7 +3,7 @@ title: "Stranger Things"
 date: 2025-11-27
 smash: true
 category: [digital-out-of-home, live-and-brand-experiences]
-caption: "Netflix, Hötorgsskraporna, Stockholm"
+caption: "Projection mapping · Hötorget towers, Stockholm"
 tags: []
 credits:
   - role: "Client"
@@ -22,8 +22,8 @@ blocks:
     alt: "A tower at Hötorget covered in red vines of light, seen down a street with string lights and traffic."
   - type: text
     content: >-
-      For one night, four 60-metre projections turned the high-rises at Hötorget into the Upside
-      Down, for the premiere of the fifth season of Stranger Things.
+      For one night, four 60-metre projections turn the towers at Hötorget into the Upside Down,
+      for the premiere of Stranger Things' fifth season.
   - type: image
     src: /projects/stranger-things/towers.jpg
     size: full
@@ -33,20 +33,27 @@ blocks:
     alt: "Looking up at a tower end wall where red vines spread over blue tiles, beside lit office windows."
   - type: text
     content: >-
-      The Hötorget towers stand in a row in the middle of Stockholm, and people see them from
-      everywhere: from Sveavägen, from the square, from the side streets. So we made the four
-      facades work both alone and together. Each had scenes of its own, whole from wherever you
-      caught it, and all four told one story without repeating each other.
+      For Netflix, with Ocean Outdoor, we marked the premiere, in November 2025, on
+      Hötorgsskraporna, the Hötorget towers: five office high-rises built between 1952 and 1966,
+      which stand in a row in the middle of Stockholm and are seen from all over it. We used four of
+      them.
   - type: text
     content: >-
-      Vines crawled over the tiles. Demogorgons broke through the walls, the facade cracking open
-      around them, and a portal opened across all four towers. Sound reached the people passing
-      below on Sveavägen, and in the rain they stopped on the pavements and bridges, looked up and
-      filmed.
+      People catch the towers from everywhere: from Sveavägen, from the square, from the side
+      streets. So we made the four facades work both alone and together. Each had scenes of its
+      own, whole from wherever you caught it, and all four told one story without repeating each
+      other. In the series, the Upside Down breaks into an ordinary town; here it had to come out of
+      the buildings, not lie on them.
   - type: text
     content: >-
-      We fitted the film to every facade and used forced perspective, so the creatures seemed to
-      burst out of the buildings and cast shadows on them, instead of lying flat on the surface.
+      Vines of red and blue light crawl over the tiles. Demogorgons break through the walls, the
+      facades cracking open around them, a creature's shadow climbs a tower, and a portal opens
+      across all four. Sound reaches the people passing below on Sveavägen. In the rain they stop
+      on the pavements and bridges, under umbrellas, look up and film.
+  - type: text
+    content: >-
+      We fitted the film to every facade and used forced perspective, so the creatures seem to
+      burst out of the buildings and cast shadows on them rather than lie flat on the surface.
   - type: image
     src: /projects/stranger-things/vines.jpg
     alt: "The end wall of a tower glows blue with vines and the Netflix logo, the city lights behind it."

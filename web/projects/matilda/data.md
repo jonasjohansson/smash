@@ -2,7 +2,7 @@
 title: "Matilda"
 date: 2024-11-02
 smash: true
-caption: "Short film"
+caption: "Animated short film · for Surge"
 tags: []
 credits:
   - role: "Client"
@@ -29,8 +29,8 @@ blocks:
     alt: "A pig stands among flowers in a sunlit forest, looking at a butterfly."
   - type: text
     content: >-
-      Matilda and the Brave Escape, a seven-minute animated film about a pregnant pig who escaped from
-      a farm in the UK in 2021 to give birth in the woods nearby. Narrated by Bella Ramsey.
+      In seven animated minutes, Matilda and the Brave Escape tells the true story of a pregnant pig
+      who escaped to give birth in the woods. Bella Ramsey narrates.
   - type: video
     src: /projects/matilda/farm.mp4
     poster: /projects/matilda/farm-poster.jpg
@@ -43,14 +43,23 @@ blocks:
     size: half-right
   - type: text
     content: >-
-      Matilda is real. She got out of a farm in Nottinghamshire, had ten piglets in the woods, and
-      after a public campaign was taken in by Surge Sanctuary, where she lives with her children. Ed Winters and Surge wanted her courage seen by as
-      many people as possible, so the film is told as a children’s story in verse, for every age.
+      Matilda is real. In 2021 she got out of a farm in Nottinghamshire, England, and had ten
+      piglets in the woods nearby. She was taken back to the farm, and only after a public campaign
+      was she taken in by Surge Sanctuary, where she lives with her children. Ed Winters and Surge
+      wanted her courage seen by as many people as possible, and came to us for the film.
   - type: text
     content: >-
-      We directed the film and produced its animation. It is a poem, told in painterly images made
-      entirely in Unreal Engine, where we built our own workflow to reach that stylised look. Pixune
-      Studios animated the pigs.
+      It had to speak to every age, so it is told as a children’s story in verse: a poem, in
+      painterly images. Matilda is never given human traits. The pigs look and move like pigs, so
+      she appears as the individual she is, and her courage needs no costume. We directed the film
+      and produced its animation, made entirely in Unreal Engine, where we built our own workflow to
+      reach that stylised look. Pixune Studios animated the pigs.
+  - type: text
+    content: >-
+      The film first imagines her life on the farm: a dark stall, light falling on her face. Then,
+      pregnant, she breaks through the electric fence and runs through the fields at night, into
+      woods full of sun and flowers, where her piglets are born. Bella Ramsey reads the poem over
+      Joseph Wilkinson’s music, and real footage of Matilda and her piglets is part of the film.
   - type: text
     content: >-
       It was released on YouTube on 1 November 2024, World Vegan Day. In 2025 it won the Webby

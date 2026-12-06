@@ -3,7 +3,7 @@ title: Danny Saucedo
 date: 2024-01-01
 smash: true
 category: live-and-brand-experiences
-caption: "Melodifestivalen"
+caption: "Stage design · Melodifestivalen, Eskilstuna and Stockholm"
 thumb: /projects/danny-saucedo/03.jpg
 color: '#9b2500'
 tags:
@@ -22,37 +22,43 @@ credits:
     names: "Ash Reed, [Erik Norrhede](https://www.eriknorrhede.com/)"
   - role: "Post-production"
     names: "[Daniel Bladini](https://danielbladini.com/), [Robin Sällström](https://robinsallstrom.com/)"
-  - role: "Maquette"
+  - role: "Scenography and maquette"
     names: "[Rose Hallgren](https://rosehallgren.se/)"
 blocks:
   - type: image
     src: /projects/danny-saucedo/01.jpg
     alt: A silhouetted performer stands inside nested orange arches that extend into the dark stage.
   - type: text
-    content: Projection mapping and stage design for Danny Saucedo's "Happy That You Found Me" in [Melodifestivalen](https://en.wikipedia.org/wiki/Melodifestivalen) 2024.
+    content: >-
+      A Romanesque gate anchors Danny Saucedo's "Happy That You Found Me", while the light around it
+      moves from moonlight to open sky. Projection mapping and stage design for
+      [Melodifestivalen](https://en.wikipedia.org/wiki/Melodifestivalen) 2024.
   - type: image
     src: /projects/danny-saucedo/02.jpg
   - type: text
     content: >-
-      Melodifestivalen is Sweden's selection for Eurovision. Working closely with Danny, we built his
-      performance around an arch and a story of lost civilisations, with sacred geometry and ethereal
-      patterns chosen to reflect his inner journey.
+      Melodifestivalen is Sweden's selection for Eurovision. For Danny's entry in 2024 we designed
+      the stage and everything shown on it, working closely with Danny himself. At its centre stood
+      a physical Romanesque gate with a staircase, built to be projection mapped, with LED walls and
+      an LED floor around it.
+  - type: text
+    content: >-
+      We built the performance around the arch and a story of lost civilisations, with sacred
+      geometry and weightless patterns chosen to reflect Danny's inner world. The gate is real, so
+      the story could begin in stone and end in sky.
   - type: text
     content: >-
       The visuals move from a moonlit Romanesque evening to a garden like Elysium, and build to a
-      climax where the gate falls back into open sky.
+      climax where the gate falls back into open sky. Danny performed the song twice: at his heat in
+      Eskilstuna on 24 February 2024, which he won, going straight to the final at Friends Arena in
+      Stockholm on 9 March. Each night, more than three million people watched live.
   - type: text
     content: >-
-      The stage had three LED walls of 8 x 4.5 m at 3200 x 1800 pixels each, a 7.9 x 9.1 m LED floor
-      at 1664 x 1920 pixels, and a physical Romanesque gate with a staircase, built for projection
-      mapping. We tested the visuals on a physical maquette, and built a custom
-      [Unity](https://unity.com/) camera tool with the stage inside it, so the director of photography
-      could plan the shots.
-  - type: text
-    content: >-
-      Danny won his heat in Eskilstuna on 24 February 2024 and went straight to the final at Friends
-      Arena in Stockholm on 9 March. Each of the two nights, more than three million people watched
-      live.
+      Before the shows, we tested the visuals on a physical maquette, and built a custom
+      [Unity](https://unity.com/) camera tool with the stage inside it, so the director of
+      photography could plan the shots. The stage itself had three LED walls of 8 by 4.5 metres,
+      3,200 by 1,800 pixels each, a 7.9 by 9.1 metre LED floor at 1,664 by 1,920 pixels, and the
+      mapped gate.
   - type: image
     src: /projects/danny-saucedo/03.jpg
   - type: image
