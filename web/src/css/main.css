@@ -220,6 +220,11 @@ body::after {
 .about-intro-wrap > .about-intro:last-child .about-head { color: transparent; }
 /* Plain (landing.njk): the headline in SMASH yellow on the ground. */
 .about-intro-wrap.is-plain { background: var(--ground); }
+/* Knocked out, the screen of the intro and the offerings lets the picture
+   through where the headline's letters are: the knockout layers are the
+   intro's ground, the cards' row has its own. */
+.about-first:has(> .about-intro-wrap:not(.is-plain)) { background: none; }
+.about-first:has(> .about-intro-wrap:not(.is-plain)) > .row.pillars { background: var(--ground); }
 .is-plain > .about-knock { display: none; }
 .is-plain > .about-intro:last-child .about-head { color: var(--accent); }
 .home:not(.can-dive) .about { display: none; }
