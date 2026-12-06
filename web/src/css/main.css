@@ -348,7 +348,7 @@ body::after {
 @media (max-width: 1100px) {
   .method-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .method-story { grid-column: 1 / span 12; }
-  .method-loop { grid-column: 1 / span 8; max-width: 560px; }
+  .method-loop { grid-column: 1 / -1; margin: clamp(24px, 7vw, 72px) 0; padding: 0; } /* under the story, the whole width, with air above and below (Jonas, 2026-12-06) */
 }
 @media (max-width: 720px) {
   .method-steps { grid-template-columns: minmax(0, 1fr); }
