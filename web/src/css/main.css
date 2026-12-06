@@ -28,6 +28,8 @@
   --ground: var(--black); /* the projects' ground */
   --tile: #31231a; /* a picture's place while it loads */
   --accent: #ece5d8; /* a soft warm white, tried in place of SMASH yellow (#f7be04) */
+  --page: #1a110b; /* a project's page, darker than the landing's brown (the colour tester can set it, colours.js) */
+  --page-tint: 6%; /* how much of the project's own colour it takes */
   --on-accent: #111; /* type on the accent */
   --hero-pad: var(--margin); /* round a hero, as round the mark on the landing */
   --radius: 6px; /* a card's corners: the offerings, the projects' thumbnails */
@@ -54,9 +56,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-/* No text selection anywhere but in fields (Jonas, 2026-12-06). */
-html { -webkit-user-select: none; user-select: none; }
-:is(input, textarea, [contenteditable]) { -webkit-user-select: text; user-select: text; }
+/* Text can be selected again (Jonas, 2026-12-06: "it should be possible to select text actually"). */
 body {
   margin: 0;
   background: var(--bg);
@@ -170,7 +170,8 @@ body::after {
    stems read, as wide as it is. */
 .landed-logo.is-newer { width: auto; }
 .landed-logo.is-newer svg { width: auto; height: clamp(22px, 2.6vw, 40px); }
-.landed-logo.is-visible { visibility: visible; pointer-events: auto; }
+/* Off for now (Jonas, 2026-12-06): the logo stays hidden, never shown with the studio; it still keeps its room,
+   so the studio settles where it did. To bring it back: .landed-logo.is-visible { visibility: visible; pointer-events: auto; } */
 .landed-logo:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 @media (prefers-reduced-motion: reduce) { .landed-logo { transform: none; } }
 .slide {
@@ -379,16 +380,19 @@ body::after {
     transparent var(--fade));
   pointer-events: none;
 }
-/* A quiet four-column roster, on the same page margins as the studio. */
-.clients-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(40px, 5.5vw, 96px) var(--gutter); margin: 0; padding: 0 var(--margin); list-style: none; }
+/* A quiet roster, six to a row (Jonas, 2026-12-06; four on a tablet, three on a phone), on the same page margins as the studio. */
+.clients-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(28px, 3.6vw, 64px) var(--gutter); margin: 0; padding: 0 var(--margin); list-style: none; }
 .clients-grid > li { display: flex; align-items: center; justify-content: center; min-width: 0; }
-.client { display: flex; align-items: center; justify-content: center; width: 100%; min-height: clamp(100px, 11vw, 176px); }
+.client { display: flex; align-items: center; justify-content: center; width: 100%; min-height: clamp(72px, 8vw, 128px); }
 .client:focus-visible { outline: 1px solid var(--accent); outline-offset: 8px; }
 /* Balance the visual weight: tall marks get more height than long wordmarks.
    All remain light on the studio's brown, with room around each logo. */
-.client img { display: block; width: auto; max-width: 78%; height: calc(clamp(32px, 4vw, 64px) * pow(var(--ratio, 3) / 3, -0.35)); object-fit: contain; filter: brightness(0) invert(0.95); }
+.client img { display: block; width: auto; max-width: 78%; height: calc(clamp(26px, 3vw, 50px) * pow(var(--ratio, 3) / 3, -0.35)); object-fit: contain; filter: brightness(0) invert(0.95); }
+@media (max-width: 1100px) {
+  .clients-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 @media (max-width: 720px) {
-  .clients-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .clients-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 /* The way in (cta.njk), at the foot of the studio and of each offering, as
@@ -533,7 +537,7 @@ html::-webkit-scrollbar { display: none; }
 /* Tinted a little with the colour of the project being read (its data.md's,
    or its cover's), which main.js sets as --tint while the feed scrolls; the
    change comes slowly, so it is felt more than seen. */
-.project-page { --bg: color-mix(in oklab, #1a110b 94%, var(--tint, #1a110b)); } /* darker than the landing's brown, and only a breath of the tint, so the title's picture stands out */
+.project-page { --bg: color-mix(in oklab, var(--page) calc(100% - var(--page-tint)), var(--tint, var(--page))); } /* darker than the landing's brown, and only a breath of the tint, so the title's picture stands out */
 .project-page, .project-page .project { transition: background-color 1.6s var(--ease); }
 
 /* Every project on the same ground, a line between each (they follow one
@@ -622,7 +626,7 @@ main > .project ~ .project::before { content: ""; position: absolute; top: 0; le
 .prose a, .credits a, .lead a { text-decoration: underline var(--accent) 2px; text-underline-offset: 0.2em; }
 /* In a project, its links take its own colour (its picture's, data.md
    color), lifted to read on the dark ground (Jonas, 2026-12-06). */
-.project { --link: oklch(from var(--project, var(--accent)) max(l, 0.78) max(c, 0.11) h); }
+.project { --link: var(--link-fixed, oklch(from var(--project, var(--accent)) max(l, 0.78) max(c, 0.11) h)); } /* one colour for every project's links when the colour tester sets it */
 .project :is(.prose, .lead, .credits-list) a { color: var(--link); text-decoration-color: var(--link); }
 .project { --prose: clamp(23px, 2.7vw, 36px); } /* capped on large screens */
 .row-section .prose, .row-split .prose { max-width: none; font: 400 var(--prose) / 1.16 var(--serif); }

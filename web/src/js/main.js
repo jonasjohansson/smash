@@ -46,6 +46,20 @@ const tester = LOCAL
     .catch((e) => { console.error('[type tester]', e); return null; })
   : null;
 
+// The colour tester (colours.js): the site's colours tried on its pages, a
+// round button beside the Aa. On our own machines, and anywhere with ?colours=1
+// (kept in this browser; ?colours=0 puts it away). It works on the H panel's
+// colours (`colourState`, set where those are read, below).
+const COLOURS_ON = (() => {
+  const q = new URLSearchParams(location.search).get('colours');
+  try {
+    if (q === '0') localStorage.removeItem('smash-colours-on');
+    else if (q !== null) localStorage.setItem('smash-colours-on', '1');
+    return LOCAL || localStorage.getItem('smash-colours-on') === '1';
+  } catch { return LOCAL; }
+})();
+let colourState = null; // { params, save }
+
 // The site's mark: thinner slots, rounder bends, square ends set further in
 // than mark.js's own (which the identity pages keep).
 const MARK_DEFAULTS = { ...DEFAULTS, stroke: 12, corner: 16, caps: 'square', inset: 59 };
@@ -97,9 +111,11 @@ const DIVE_DEFAULTS = {
 // lavender, coral, lime or blue-gray, and a light concrete ground.
 const SOFT_BLACK = '#26272a';
 const BLUE_GRAY = '#b5bec6';
-const SMASH_COLOURS = { ground: '#251a12', ink: '#f3efe8', accent: '#f7be04' };
+// (The accent is main.css's soft warm white since 2026-12-06; the yellow is a palette of its own.)
+const SMASH_COLOURS = { ground: '#251a12', ink: '#f3efe8', accent: '#ece5d8' };
 const PALETTES = {
-  smash: { name: 'Brown · Yellow', ...SMASH_COLOURS },
+  smash: { name: 'Brown · Warm white', ...SMASH_COLOURS },
+  'brown-yellow': { name: 'Brown · Yellow', ground: '#251a12', ink: '#f3efe8', accent: '#f7be04' },
   'gray-lavender': { name: 'Gray · Lavender', ground: SOFT_BLACK, ink: '#e6e8ea', accent: '#a68bfa' },
   'gray-gray': { name: 'Gray · Blue-gray', ground: SOFT_BLACK, ink: '#e6e8ea', accent: BLUE_GRAY },
   'gray-coral': { name: 'Gray · Coral', ground: SOFT_BLACK, ink: '#e6e8ea', accent: '#ef5a43' },
@@ -118,7 +134,11 @@ const PALETTES = {
   concrete: { name: 'Concrete', ground: '#d9d6cf', ink: '#161616', accent: '#1f3cff' },
   mono: { name: 'Mono', ground: '#000000', ink: '#ffffff', accent: '#ffffff' },
 };
-const GROUND_DEFAULTS = { palette: 'smash', ...SMASH_COLOURS, kept: [], whiteAccent: false, grain: 0.08, grainGround: 0.14 };
+// A project's page (its own ground, and how much of the project's colour it
+// takes) and the links' colour (each project's own, or one for all): main.css's,
+// set otherwise only by the colour tester (colours.js).
+const PAGE_COLOURS = { page: '#1a110b', pageTint: 6, linkOwn: true, link: '#f7be04' };
+const GROUND_DEFAULTS = { palette: 'smash', ...SMASH_COLOURS, ...PAGE_COLOURS, kept: [], whiteAccent: false, grain: 0.08, grainGround: 0.14 };
 
 const isHex = (c) => /^#[0-9a-f]{6}$/i.test(c ?? '');
 const rgb = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)).join(' ');
@@ -146,6 +166,11 @@ function stepPalette(p, dir) {
 
 function paintGround(p) {
   const root = document.documentElement.style;
+  // (Told to the colour tester, so its panel follows C and the H panel.)
+  queueMicrotask(() => document.dispatchEvent(new CustomEvent('smash:colours')));
+  if (isHex(p?.page) && p.page.toLowerCase() !== PAGE_COLOURS.page) root.setProperty('--page', p.page); else root.removeProperty('--page');
+  if (typeof p?.pageTint === 'number' && p.pageTint !== PAGE_COLOURS.pageTint) root.setProperty('--page-tint', `${p.pageTint}%`); else root.removeProperty('--page-tint');
+  if (p?.linkOwn === false && isHex(p.link)) root.setProperty('--link-fixed', p.link); else root.removeProperty('--link-fixed');
   for (const [k, v] of [['grain', '--grain'], ['grainGround', '--grain-ground']]) {
     if (typeof p?.[k] === 'number') root.setProperty(v, p[k]);
     else root.removeProperty(v);
@@ -309,6 +334,7 @@ if (stage && framesEl) {
     const changed = Object.fromEntries(Object.entries(params).filter(([k, v]) => v !== BASE[k]));
     try { localStorage.setItem(STORE, JSON.stringify(changed)); } catch {}
   };
+  colourState = { params, save };
 
   const slow = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // The rows' words are in the page (for screen readers too); the email's link
@@ -1337,6 +1363,7 @@ if (!stage) {
     const changed = Object.fromEntries(Object.entries(params).filter(([k, v]) => v !== BASE[k]));
     try { localStorage.setItem(STORE, JSON.stringify(changed)); } catch {}
   };
+  colourState = { params, save };
   const marked = document.querySelector('[data-mark]');
   const drawOne = (el) => {
     el.style.webkitMaskImage = el.style.maskImage = toDataUrl(buildMark({ ...params, info: false }, el.clientWidth, el.clientHeight));
@@ -1471,3 +1498,10 @@ document.addEventListener('click', (e) => {
   e.preventDefault();
   scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 });
+
+// The colour tester, now that the page's colours are read (above).
+if (COLOURS_ON && colourState) {
+  import(`./colours.js${build}`)
+    .then((m) => m.start({ ...colourState, paint: paintGround, palettes: () => paletteList(colourState.params), usePalette, defaults: GROUND_DEFAULTS }))
+    .catch((e) => console.error('[colour tester]', e));
+}
