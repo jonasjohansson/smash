@@ -14,6 +14,7 @@
 @font-face { font-family: "Season Mix"; font-weight: 400; font-style: italic; font-display: swap; src: url(/fonts/SeasonMix-RegularItalic.woff) format("woff"); }
 
 :root {
+  --logo-w: clamp(48px, 5.2vw, 80px); /* the SMASH logo in the corner (index.njk); the strip ends above it */
   /* A dark, warm brown with light text, in light and dark mode alike (the H
      panel can set another, ?palette= too); SMASH yellow round the mark on the
      landing. The gray and lavender of October 2026, after CM.SUPPLY's round 4,
@@ -53,6 +54,9 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+/* No text selection anywhere but in fields (Jonas, 2026-12-06). */
+html { -webkit-user-select: none; user-select: none; }
+:is(input, textarea, [contenteditable]) { -webkit-user-select: text; user-select: text; }
 body {
   margin: 0;
   background: var(--bg);
@@ -499,9 +503,11 @@ main > .project ~ .project .has-hero .project-title { padding-top: calc(var(--ro
 @supports (text-box: trim-both cap alphabetic) {
   .has-hero .project-title { margin-top: calc(0.7em * (var(--hght, 471) / 471 - 1)); }
 }
-/* The picture's darks lifted (screened over a warm grey), so the letters
-   read against the ground even where the picture is night. */
-.has-hero .project-title span { display: inline-block; color: transparent; background: var(--fill) center / cover no-repeat, #3b332d; background-blend-mode: screen; -webkit-background-clip: text; background-clip: text; }
+/* Only the picture's darkest parts lifted to a warm grey (lighten, not
+   screen, which washed the whole picture out: Jonas, 2026-12-06), so the
+   letters read against the ground even where the picture is night, and keep
+   the picture's own colour and contrast elsewhere. */
+.has-hero .project-title span { display: inline-block; color: transparent; background: var(--fill) center / cover no-repeat, #3b332d; background-blend-mode: lighten; -webkit-background-clip: text; background-clip: text; }
 /* The hero runs edge to edge; everything under it keeps the page's margin,
    pictures on their own, two to a row and beside text alike, with the same
    width again between them (the gutter is the margin). */
@@ -600,7 +606,7 @@ main > .project ~ .project .has-hero .project-title { padding-top: calc(var(--ro
 .strip.is-shown, .strip.is-held { transform: translateX(0); }
 .strip-zone { position: fixed; z-index: 29; top: 0; right: 0; bottom: 0; width: 28px; }
 /* The column fades out toward the top and the bottom, under Home and the Index. */
-.strip-col { position: absolute; inset: 0; overflow: hidden; -webkit-mask: linear-gradient(transparent, #000 16%, #000 84%, transparent); mask: linear-gradient(transparent, #000 16%, #000 84%, transparent); }
+.strip-col { position: absolute; inset: 0 0 calc(var(--logo-w) * 0.86 + 2 * var(--margin)) 0; overflow: hidden; -webkit-mask: linear-gradient(transparent, #000 16%, #000 84%, transparent); mask: linear-gradient(transparent, #000 16%, #000 84%, transparent); }
 .strip-track { position: absolute; top: 50%; right: var(--margin); display: flex; flex-direction: column; gap: calc(var(--gutter) / 2); padding: 6px 0; will-change: transform; }
 .strip-item { position: relative; flex: none; width: var(--thumb-w); height: calc(var(--thumb-w) / 1.5); overflow: hidden; border-radius: 4px; background: var(--tile); opacity: 0.5; transition: opacity 0.3s, transform 0.3s var(--ease); }
 .strip-item img { width: 100%; height: 100%; object-fit: cover; }
@@ -620,9 +626,9 @@ main > .project ~ .project .has-hero .project-title { padding-top: calc(var(--ro
 .strip-home { position: fixed; top: var(--margin); right: var(--margin); width: var(--thumb-w); box-sizing: border-box; }
 /* The Index: the SMASH logo in the bottom right corner, on a project's page
    and an offering's, above the strip. */
-.index-logo { position: fixed; z-index: 32; right: max(var(--margin), env(safe-area-inset-right)); bottom: max(var(--margin), env(safe-area-inset-bottom)); width: clamp(48px, 5.2vw, 80px); padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer; filter: drop-shadow(0 2px 10px rgb(0 0 0 / 0.45)); }
+.index-logo { position: fixed; z-index: 32; right: max(var(--margin), env(safe-area-inset-right)); bottom: max(var(--margin), env(safe-area-inset-bottom)); width: var(--logo-w); padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer; filter: drop-shadow(0 2px 10px rgb(0 0 0 / 0.45)); }
 .index-logo svg { display: block; width: 100%; height: auto; }
-.index-logo:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.index-logo:focus, .index-logo:focus-visible { outline: none; } /* no frame round it, not even after Esc */
 
 /* The index (index.njk): every project at once, by offering, over the page,
    which holds still under it. */
