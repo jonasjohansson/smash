@@ -48,6 +48,12 @@ const MARK_DEFAULTS = { ...DEFAULTS, stroke: 12, corner: 16, caps: 'square', ins
 const AHEAD = 24;
 const PARALLEL = 6;
 const HOLD = 3000; // ms per image just before the dive lands
+// The cut's tempo set by the scroll: at rest, slow, each picture fading into
+// the next; the further into the dive, and the faster the scroll, the quicker,
+// up to the cut's own speed (params.speed), hard cuts. (Jonas, 2026-12-06.)
+const AT_REST = 1700; // ms a picture stays with the page still at the mark
+const FADE = 800; // ms a picture takes to fade in at rest; none once a cut is this quick or quicker:
+const CUT_FROM = 260;
 
 const DIVE_DEFAULTS = {
   film: false, // the reel (cut from the project films) behind the mark at all; off, the fast cut of every picture runs all the way
@@ -592,8 +598,15 @@ if (stage && framesEl) {
   };
   const loadMedia = () => { if (videoAtStart()) wantReel(); else load(); };
 
+  // The picture going, while the next fades in over it (render).
+  let fading = null; // { from, start, dur }
+  let fadeFor = 0; // ms the next picture fades in, from the tempo (tick)
   function show(picture, i, slug) {
-    if (current !== picture) current?.close?.();
+    if (current !== picture) {
+      if (fading) fading.from?.close?.();
+      fading = current && fadeFor > 0 && !glass ? { from: current, start: performance.now(), dur: fadeFor } : null;
+      if (!fading) current?.close?.();
+    }
     current = picture;
     shown = i;
     onScreen = slug;
@@ -640,7 +653,20 @@ if (stage && framesEl) {
     if (!current) return;
     // A soft vignette on the pictures and the film once they fill the screen:
     // none in the mark at rest, coming in as the dive goes through it.
-    cover(current, view.image);
+    if (fading) {
+      const p = Math.min(1, (performance.now() - fading.start) / fading.dur);
+      if (p < 1) {
+        cover(fading.from, view.image);
+        ctx.globalAlpha = p * p * (3 - 2 * p); // eased in and out
+        cover(current, view.image);
+        ctx.globalAlpha = 1;
+        dirty = true; // and again next frame, until it is through
+      } else {
+        fading.from?.close?.();
+        fading = null;
+        cover(current, view.image);
+      }
+    } else cover(current, view.image);
     const vignette = ap ? 0 : (params.vignette || 0) * view.e;
     if (vignette > 0) {
       const v = ctx.createRadialGradient(cw / 2, ch / 2, Math.min(cw, ch) * 0.3, cw / 2, ch / 2, Math.hypot(cw, ch) / 2);
@@ -728,6 +754,15 @@ if (stage && framesEl) {
   let refresh = 1000 / 60;
   let prev = 0;
   let ticks = 0;
+  // How fast the page is scrolling, px per ms, eased off in tick.
+  let speedNow = 0;
+  let lastY = scrollY, lastT = performance.now();
+  addEventListener('scroll', () => {
+    const t = performance.now();
+    const v = Math.abs(scrollY - lastY) / Math.max(1, t - lastT);
+    if (v < 20) speedNow = Math.max(speedNow, v); // not a jump
+    lastY = scrollY; lastT = t;
+  }, { passive: true });
 
   function tick(now) {
     const dt = prev ? Math.min(now - prev, 50) : 0;
@@ -744,7 +779,16 @@ if (stage && framesEl) {
     // With `land`, the cut slows on a log scale as the dive goes in, and stops
     // once the scroll reaches the end of the dive (the picture follows a moment
     // later); without, it runs on at its pace.
-    const base = slow ? 2500 : params.speed;
+    // The tempo: from AT_REST at the mark down to the cut's own speed, by how far
+    // the dive has gone (on a log scale) and by how fast the page is moving,
+    // whichever is quicker; the scroll's speed eases off when it stops.
+    speedNow *= Math.exp(-dt / 400);
+    const deep = Math.min(1, view.t * 1.6);
+    const byDive = AT_REST * Math.pow(params.speed / AT_REST, deep);
+    const byScroll = AT_REST / (1 + speedNow * 14);
+    const tempo = Math.max(params.speed, Math.min(byDive, byScroll));
+    fadeFor = tempo > CUT_FROM ? Math.min(FADE, tempo * 0.55) : 0;
+    const base = slow ? 2500 : tempo;
     const landed = dives && params.land && target >= 1;
     const hold = landed ? 1 : dives && params.land ? view.e : 0;
     const every = Math.max(1, Math.round((base * Math.pow(Math.max(1, HOLD / base), hold)) / refresh));
@@ -784,7 +828,7 @@ if (stage && framesEl) {
       if (onReel && !reel.paused) dirty = true;
     }
 
-    if (dirty && !glass) { render(); dirty = false; }
+    if (dirty && !glass) { dirty = false; render(); } // render may ask for the next frame (a fade)
     requestAnimationFrame(tick);
   }
 
@@ -963,8 +1007,8 @@ if (stage && framesEl) {
       else pane.hidden = !pane.hidden;
       remember(!pane.hidden);
     }
-    if (key === 'a' || key === 's') {
-      if (key === 'a') params.invert = !params.invert;
+    if (key === 'a' || key === 'i' || key === 's') {
+      if (key === 'a' || key === 'i') params.invert = !params.invert; // I too, as on the landing (Jonas, 2026-12-06)
       if (key === 's') params.light = !params.light;
       pane?.refresh();
       drawMark();
