@@ -528,6 +528,9 @@ if (stage && framesEl) {
   // Where the dive is through: `overlap` screens past the end of the track,
   // so the page below has begun to scroll up while the mark is still passing.
   const diveEnd = () => trackEl.offsetHeight - innerHeight + params.overlap * innerHeight;
+  // The height of the studio's foot, its fade into the picture (main.css .about::after).
+  const aboutEl = document.querySelector('.about');
+  const footFade = () => (aboutEl ? parseFloat(getComputedStyle(aboutEl, '::after').height) || 0 : 0);
   let diveLength = 0; // px, as track() last measured it
 
   function track() {
@@ -538,8 +541,11 @@ if (stage && framesEl) {
     const at = loopEl ? loopEl.getBoundingClientRect().top + scrollY : Infinity;
     if (scrollY >= at) scrollTo({ top: scrollY - at, behavior: 'instant' });
     // The footer going up: under it, the mark at rest again, the film in it.
-    // It was still covered a moment ago, so the dive comes back out at once.
-    const tail = scrollY + innerHeight > at;
+    // It was still covered a moment ago, so the dive comes back out at once:
+    // as soon as the studio's foot, which fades into it, comes up (not when
+    // the fade is past, which showed the fade over plain brown and then the
+    // picture all at once: Jonas, 2026-12-06).
+    const tail = scrollY + innerHeight > at - footFade();
     const max = trackEl.offsetHeight - innerHeight;
     const end = diveEnd();
     diveLength = end;

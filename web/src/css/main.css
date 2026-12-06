@@ -675,12 +675,11 @@ main > .project ~ .project::before { content: ""; position: absolute; top: 0; le
 .credit { display: contents; }
 .credit dt { color: var(--muted); }
 .credit dd { margin: 0; color: var(--ink); }
-/* A line a role: several names stay on it, never broken onto a second line
-   just for being a second name (Jonas, 2026-12-06); the list takes the page's
-   width for that, on a phone they may wrap. */
+/* A line a role: the list takes the page's width, so several names stay on
+   one line, never broken onto a second just for being a second name; a line
+   too long for the page wraps rather than running off it (Jonas, 2026-12-06). */
 @media (min-width: 721px) {
   .credits-list { grid-column: 1 / -1; }
-  .credit dd { white-space: nowrap; }
 }
 .credit dd a { text-decoration: underline var(--accent) 2px; text-underline-offset: 0.2em; }
 @media (max-width: 720px) {
