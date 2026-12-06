@@ -2,9 +2,19 @@
    over the foot of its picture (its film plays while pointed at, main.js).
    Opened by the Index button (the strip on a project's page, the corner of
    an offering's) or the I key; closed by its × or Esc. On a project's page a
-   card goes there as a name on the strip does (main.js). #}
+   card goes there as a name on the strip does (main.js). Along its top, held
+   there as it scrolls: the way home, how to reach the studio, and the ×. #}
 <dialog class="index-sheet" id="index" aria-label="All projects">
-  <button class="index-close" type="button" data-index-close aria-label="Close">×</button>
+  <div class="index-bar">
+    <a class="index-open" href="/">Home</a>
+    <p class="index-contact">
+      <a href="mailto:hello@smash.studio">hello@smash.studio</a>
+      <a href="https://www.instagram.com/studio.smash/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.linkedin.com/company/smashstudiosthlm/" target="_blank" rel="noopener">LinkedIn</a>
+      <span>Åsögatan, Stockholm</span>
+    </p>
+    <button class="index-close" type="button" data-index-close aria-label="Close">×</button>
+  </div>
   {% for c in categories %}
   <section class="index-group">
     <h2 class="index-name"><a href="/{{ c.slug }}/">{{ c.name }}</a></h2>

@@ -578,44 +578,50 @@ main > .project ~ .project .has-hero .project-title { padding-top: calc(var(--ro
 .project .row-section + .row-credits { margin-top: var(--prose); } /* with no pictures, they read on from the words */
 .project .row-credits + .row { margin-top: calc(var(--row-gap) * 2); }
 
-/* The strip of every project (strip.js) at the foot of a project's page: a
-   row of small pictures on a shade, the one being read in the middle, lit,
-   the others dimmer; up with the scrolling or the pointer at the foot of the
-   screen, down again after. The Index at its right end. */
+/* The strip of every project (strip.js) down the right edge of a project's
+   page: a column of small pictures on a shade, the one being read halfway
+   down, lit, the others dimmer, fading out to top and bottom; in with the
+   scrolling or the pointer at the right edge, out again after. Home over it,
+   the Index under it. */
 .strip {
-  --thumb-h: clamp(44px, 5.2vw, 72px);
+  --thumb-w: clamp(64px, 6.4vw, 104px);
   position: fixed;
   z-index: 30;
-  left: 0;
+  top: 0;
   right: 0;
   bottom: 0;
-  height: calc(var(--thumb-h) + 2 * var(--margin) + 24px);
-  padding-bottom: env(safe-area-inset-bottom);
-  background: linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / 0.55));
-  transform: translateY(100%);
+  width: calc(var(--thumb-w) + 2 * var(--margin) + 8px);
+  padding-right: env(safe-area-inset-right);
+  background: linear-gradient(to right, rgb(0 0 0 / 0), rgb(0 0 0 / 0.5));
+  transform: translateX(100%);
   transition: transform 0.45s var(--ease);
   -webkit-user-select: none;
   user-select: none;
 }
-.strip.is-shown, .strip.is-held { transform: translateY(0); }
-.strip-zone { position: fixed; z-index: 29; left: 0; right: 0; bottom: 0; height: 28px; }
-.strip-track { position: absolute; left: 50%; bottom: var(--margin); display: flex; gap: calc(var(--gutter) / 2); will-change: transform; }
-.strip-item { position: relative; flex: none; width: calc(var(--thumb-h) * 1.5); height: var(--thumb-h); overflow: hidden; border-radius: 4px; background: var(--tile); opacity: 0.5; transition: opacity 0.3s, transform 0.3s var(--ease); }
+.strip.is-shown, .strip.is-held { transform: translateX(0); }
+.strip-zone { position: fixed; z-index: 29; top: 0; right: 0; bottom: 0; width: 28px; }
+/* The column fades out toward the top and the bottom, under Home and the Index. */
+.strip-col { position: absolute; inset: 0; overflow: hidden; -webkit-mask: linear-gradient(transparent, #000 16%, #000 84%, transparent); mask: linear-gradient(transparent, #000 16%, #000 84%, transparent); }
+.strip-track { position: absolute; top: 50%; right: var(--margin); display: flex; flex-direction: column; gap: calc(var(--gutter) / 2); padding: 6px 0; will-change: transform; }
+.strip-item { position: relative; flex: none; width: var(--thumb-w); height: calc(var(--thumb-w) / 1.5); overflow: hidden; border-radius: 4px; background: var(--tile); opacity: 0.5; transition: opacity 0.3s, transform 0.3s var(--ease); }
 .strip-item img { width: 100%; height: 100%; object-fit: cover; }
 .strip-item[aria-current] { opacity: 1; outline: 2px solid var(--accent); outline-offset: 2px; }
-@media (hover: hover) { .strip-item:hover { opacity: 1; transform: translateY(-3px); } }
-/* Pointed at, a larger picture over it: the film where there is one, and
+@media (hover: hover) { .strip-item:hover { opacity: 1; transform: translateX(-3px); } }
+/* Pointed at, a larger picture beside it: the film where there is one, and
    the name in the titles' capitals. */
-.strip-peek { position: fixed; z-index: 31; bottom: calc(var(--thumb-h) + 2 * var(--margin) + 16px); width: clamp(220px, 22vw, 340px); opacity: 0; transform: translateY(8px); transition: opacity 0.2s, transform 0.25s var(--ease); pointer-events: none; }
+.strip-peek { position: fixed; z-index: 31; right: calc(var(--thumb-w) + 2 * var(--margin) + 16px); width: clamp(220px, 22vw, 340px); opacity: 0; transform: translateX(8px); transition: opacity 0.2s, transform 0.25s var(--ease); pointer-events: none; }
 .strip-peek.is-open { opacity: 1; transform: none; }
 .strip-peek-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius); background: var(--tile); box-shadow: 0 16px 40px rgb(0 0 0 / 0.5); }
 .strip-peek-media :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .strip-peek-media video { opacity: 0; transition: opacity 0.3s; }
 .strip-peek.has-film video { opacity: 1; }
 .strip-peek-name { display: block; margin-top: 10px; font: 400 clamp(22px, 2vw, 34px) / 0.92 var(--display); text-transform: uppercase; color: var(--accent); text-shadow: 0 2px 14px rgb(0 0 0 / 0.6); }
-/* The Index: at the strip's right end, and in an offering's corner. */
-.index-open { padding: 0.55em 1em 0.45em; border: 1px solid currentColor; border-radius: 999px; background: color-mix(in oklab, var(--ground) 70%, transparent); color: var(--accent); font: 400 12px / 1 var(--font); letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-.strip-index { position: absolute; right: var(--margin); bottom: calc(var(--margin) + var(--thumb-h) / 2 - 0.85em); }
+/* Home and the Index: pills over and under the column, and the Index in an
+   offering's corner. */
+.index-open { padding: 0.55em 1em 0.45em; border: 1px solid currentColor; border-radius: 999px; background: color-mix(in oklab, var(--ground) 70%, transparent); color: var(--accent); font: 400 12px / 1 var(--font); letter-spacing: 0.06em; text-align: center; text-transform: uppercase; cursor: pointer; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.strip-home, .strip-index { position: fixed; right: var(--margin); width: var(--thumb-w); box-sizing: border-box; }
+.strip-home { top: var(--margin); }
+.strip-index { bottom: var(--margin); }
 .index-corner { position: fixed; z-index: 30; right: var(--margin); bottom: var(--margin); }
 
 /* The index (index.njk): every project at once, by offering, over the page,
@@ -625,7 +631,12 @@ main > .project ~ .project .has-hero .project-title { padding-top: calc(var(--ro
 .index-sheet::backdrop { background: rgb(0 0 0 / 0.4); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .index-sheet[open] { animation: index-in 0.35s var(--ease); }
 @keyframes index-in { from { opacity: 0; transform: translateY(12px); } }
-.index-close { position: sticky; z-index: 2; top: 0; float: right; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font: 300 40px / 1 var(--font); cursor: pointer; }
+/* Along its top, held there as it scrolls: Home, the studio's address and
+   links, and the ×. */
+.index-bar { position: sticky; z-index: 2; top: calc(-1 * var(--margin)); display: flex; align-items: center; gap: clamp(14px, 2vw, 32px); margin: calc(-1 * var(--margin)) calc(-1 * var(--margin)) var(--gutter); padding: var(--margin); background: color-mix(in oklab, var(--ground) 96%, transparent); }
+.index-contact { display: flex; flex-wrap: wrap; gap: 0.4em 1.4em; margin: 0; font: 400 clamp(14px, 1.1vw, 17px) / 1.3 var(--font); color: var(--muted); }
+.index-contact a { color: var(--ink); text-decoration: underline var(--accent) 1px; text-underline-offset: 0.2em; }
+.index-close { flex: none; margin-left: auto; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font: 300 40px / 1 var(--font); cursor: pointer; }
 .index-group + .index-group { margin-top: clamp(32px, 4vw, 64px); }
 .index-name { margin: 0 0 var(--gutter); font: 400 clamp(36px, 4.6vw, 80px) / 0.92 var(--display); text-transform: uppercase; color: var(--accent); }
 .index-cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gutter); }

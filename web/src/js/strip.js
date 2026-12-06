@@ -1,10 +1,11 @@
-// The strip: every project as a small picture in a row along the foot of a
-// project's page, in the order the feed goes round them (#titles), the one
-// being read in the middle, lit; the row slides along as the page scrolls.
-// It comes up with the scrolling, or with the pointer at the foot of the
-// screen, and goes down again a moment after. Pointed at, a picture grows a
-// larger one over it with the project's name and its film; picked, it goes
-// to that project (`pick`, main.js). At its end, the Index (index.njk).
+// The strip: every project as a small picture in a column down the right
+// edge of a project's page, in the order the feed goes round them (#titles),
+// the one being read halfway down, lit; the column slides as the page
+// scrolls. It comes in with the scrolling, or with the pointer at the right
+// edge, and goes out again a moment after. Pointed at, a picture grows a
+// larger one beside it with the project's name and its film; picked, it goes
+// to that project (`pick`, main.js). Over it, the way home; under it, the
+// Index (index.njk).
 // The feed has no end, so neither has the row: it runs round.
 
 const LINGER = 1600; // ms the strip stays after the scrolling stops
@@ -40,6 +41,10 @@ export function createStrip(list, position, pick) {
       items.push(a);
     });
   }
+  const home = document.createElement('a');
+  home.className = 'index-open strip-home';
+  home.href = '/';
+  home.textContent = 'Home';
   const index = document.createElement('button');
   index.className = 'index-open strip-index';
   index.type = 'button';
@@ -48,7 +53,10 @@ export function createStrip(list, position, pick) {
   const peek = document.createElement('div');
   peek.className = 'strip-peek';
   peek.innerHTML = '<div class="strip-peek-media"><img alt=""><video muted loop playsinline preload="none"></video></div><span class="strip-peek-name"></span>';
-  nav.append(track, peek, index);
+  const col = document.createElement('div'); // the column's window, faded at its ends (main.css)
+  col.className = 'strip-col';
+  col.append(track);
+  nav.append(col, peek, home, index);
   document.body.append(zone, nav);
 
   let shown = 0;
@@ -57,7 +65,7 @@ export function createStrip(list, position, pick) {
   let leave = 0;
   let loaded = false;
 
-  const pitch = () => items[1].offsetLeft - items[0].offsetLeft;
+  const pitch = () => items[1].offsetTop - items[0].offsetTop;
 
   function draw() {
     let diff = position() - shown;
@@ -66,7 +74,7 @@ export function createStrip(list, position, pick) {
     const at = ((shown % n) + n) % n;
     const front = Math.round(at) % n;
     const p = pitch();
-    track.style.transform = `translateX(${-(n + at) * p - items[0].offsetWidth / 2}px)`;
+    track.style.transform = `translateY(${-(n + at) * p - items[0].offsetHeight / 2}px)`;
     items.forEach((a, j) => {
       const on = j % n === front;
       if (on !== a.hasAttribute('aria-current')) a.toggleAttribute('aria-current', on);
@@ -114,8 +122,8 @@ export function createStrip(list, position, pick) {
       peekFilm.play().then(() => peek.classList.add('has-film')).catch(() => {});
     } else peekFilm.removeAttribute('src');
     const box = a.getBoundingClientRect();
-    const w = peek.offsetWidth;
-    peek.style.left = `${Math.max(8, Math.min(innerWidth - w - 8, box.left + box.width / 2 - w / 2))}px`;
+    const h = peek.offsetHeight;
+    peek.style.top = `${Math.max(8, Math.min(innerHeight - h - 8, box.top + box.height / 2 - h / 2))}px`;
     peek.classList.add('is-open');
   }
   function closePeek() {
