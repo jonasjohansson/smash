@@ -2,6 +2,7 @@
 title: IMBOX
 date: 2025-01-01
 smash: true
+unlisted: true
 category: screens
 caption: "IMBOX Protection"
 tags: []

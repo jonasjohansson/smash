@@ -2,6 +2,7 @@
 title: Mythology
 date: 2024-10-04
 smash: true
+unlisted: true
 category: buildings
 caption: "Alingsås Museum"
 tags: []

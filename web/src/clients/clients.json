@@ -55,7 +55,8 @@
   {
     "name": "Knauf",
     "logo": "/clients/knauf.svg",
-    "project": "knauf-ceiling-solutions"
+    "project": "knauf-ceiling-solutions",
+    "hidden": true
   },
   {
     "name": "Reitan Convenience",
@@ -95,7 +96,8 @@
   {
     "name": "Raoul Wallenberg Academy",
     "project": "heroes",
-    "logo": "/clients/raoul-wallenberg-academy.svg"
+    "logo": "/clients/raoul-wallenberg-academy.svg",
+    "hidden": true
   },
   {
     "name": "World Jewish Congress",
@@ -105,7 +107,8 @@
   },
   {
     "name": "Nobel Foundation",
-    "logo": "/clients/nobel-foundation.svg"
+    "logo": "/clients/nobel-foundation.svg",
+    "hidden": true
   },
   {
     "name": "Nobel Prize Museum",
@@ -120,7 +123,8 @@
   {
     "name": "Hospital Sant Joan de Déu Barcelona",
     "logo": "/clients/sant-joan-de-deu.svg",
-    "project": "sjd-childrens-hospital"
+    "project": "sjd-childrens-hospital",
+    "hidden": true
   },
   {
     "name": "Allt Ljus på Uppsala",
@@ -130,11 +134,13 @@
   {
     "name": "Lights in Alingsås",
     "logo": "/clients/lights-in-alingsas.png",
-    "project": "mythology"
+    "project": "mythology",
+    "hidden": true
   },
   {
     "name": "LUMA Projection Arts Festival",
     "logo": "/clients/luma.png",
-    "project": "elemental"
+    "project": "elemental",
+    "hidden": true
   }
 ]

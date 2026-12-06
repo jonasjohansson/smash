@@ -2,6 +2,7 @@
 title: Orpheus Sings
 date: 2026-10-02
 smash: true
+unlisted: true
 category: buildings
 caption: "Nolhaga Slott, Alingsås"
 tags: []

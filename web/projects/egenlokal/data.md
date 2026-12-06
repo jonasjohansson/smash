@@ -2,6 +2,7 @@
 title: EgenLokal
 date: 2020-02-14
 smash: true
+unlisted: true
 caption: "For EgenLokal, across Sweden"
 tags: []
 credits:

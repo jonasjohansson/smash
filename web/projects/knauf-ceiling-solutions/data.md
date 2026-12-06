@@ -2,6 +2,7 @@
 title: Knauf Ceiling Solutions
 date: 2025-09-04
 smash: true
+unlisted: true
 caption: "Key visual, with Very Good Looking"
 tags: []
 credits:

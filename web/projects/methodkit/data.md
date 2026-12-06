@@ -2,6 +2,7 @@
 title: MethodKit
 date: 2023-03-30
 smash: true
+unlisted: true
 caption: "MethodKit and DW Akademie"
 tags: []
 credits:
