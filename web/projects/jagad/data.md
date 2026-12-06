@@ -2,7 +2,7 @@
 title: Jagad
 date: 2026-02-26
 smash: true
-category: originals
+category: buildings
 caption: "Kanal 5, Stockholm"
 tags:
   - mapping

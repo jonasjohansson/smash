@@ -2,7 +2,7 @@
 title: Movies in Lights
 date: 2025-10-03
 smash: true
-category: originals
+category: buildings
 caption: "Alingsås Museum"
 tags: []
 credits:

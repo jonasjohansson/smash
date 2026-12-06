@@ -2,7 +2,7 @@
 title: Dome Conductor
 date: 2025-09-07
 smash: true
-category: experience-design
+category: spaces
 caption: "Wisdome Stockholm"
 tags:
   - av

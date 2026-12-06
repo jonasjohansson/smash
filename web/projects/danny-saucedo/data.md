@@ -2,7 +2,7 @@
 title: Danny Saucedo
 date: 2024-01-01
 smash: true
-category: originals
+category: spaces
 caption: "Melodifestivalen"
 thumb: /projects/danny-saucedo/03.jpg
 color: '#9b2500'

@@ -2,7 +2,7 @@
 title: "Become the Robots"
 date: 2025-03-03
 smash: true
-category: digital-interactive
+category: spaces
 caption: "Mobile World Congress, Barcelona"
 tags: []
 credits:

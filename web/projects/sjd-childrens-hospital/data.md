@@ -2,7 +2,7 @@
 title: "SJD Hospital"
 date: 2022-06-15
 smash: true
-category: experience-design
+category: spaces
 caption: "Pediatric Cancer Center, Barcelona"
 tags: []
 credits:

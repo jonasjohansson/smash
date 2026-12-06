@@ -2,7 +2,7 @@
 title: Mythology
 date: 2024-10-04
 smash: true
-category: originals
+category: buildings
 caption: "Alingsås Museum"
 tags: []
 credits:

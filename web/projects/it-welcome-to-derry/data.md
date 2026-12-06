@@ -2,7 +2,7 @@
 title: "Welcome to Derry"
 date: 2025-10-22
 smash: true
-category: digital-interactive
+category: screens
 caption: "HBO Max, Sergels torg, Stockholm"
 tags: []
 credits:

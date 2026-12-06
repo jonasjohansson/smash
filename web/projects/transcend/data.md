@@ -1,7 +1,7 @@
 ---
 title: Transcend
 date: 2017-01-01
-category: digital-interactive
+category: spaces
 caption: "Urban Burn Stockholm"
 color: '#cc1c65'
 tags:

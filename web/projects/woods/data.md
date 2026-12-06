@@ -2,7 +2,7 @@
 title: "WOOD/S"
 date: 2025-01-01
 smash: true
-category: experience-design
+category: spaces
 caption: "Wisdome, Tekniska museet, Stockholm"
 tags: []
 credits:

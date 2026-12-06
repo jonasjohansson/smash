@@ -2,7 +2,7 @@
 title: "To Those Who Wait"
 date: 2026-11-06
 smash: true
-category: originals
+category: buildings
 caption: "Uppsala Konsert & Kongress"
 tags: []
 credits:

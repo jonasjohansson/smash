@@ -1,0 +1,24 @@
+---
+pagination:
+  data: moved
+  size: 1
+  alias: m
+moved:
+  - { from: experience-design, to: spaces }
+  - { from: digital-interactive, to: screens }
+  - { from: originals, to: buildings }
+permalink: "/{{ m.from }}/"
+eleventyExcludeFromCollections: true
+---
+{# The offerings were renamed by where the work is (2026-12-06): old links go to the new ones. #}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SMASH</title>
+  <meta http-equiv="refresh" content="0; url=/{{ m.to }}/">
+  <link rel="canonical" href="/{{ m.to }}/">
+  <script>location.replace('/{{ m.to }}/' + location.search + location.hash);</script>
+</head>
+<body></body>
+</html>

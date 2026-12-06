@@ -2,7 +2,7 @@
 title: "Paper Tails"
 date: 2025-12-05
 smash: true
-category: originals
+category: buildings
 caption: "Let’s Glow SF, San Francisco"
 tags: []
 credits:

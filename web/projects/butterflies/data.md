@@ -2,7 +2,7 @@
 title: Butterflies
 date: 2026-05-05
 smash: true
-category: experience-design
+category: spaces
 caption: "NextM, Stockholm"
 tags: []
 credits:

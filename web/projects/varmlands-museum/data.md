@@ -2,7 +2,7 @@
 title: "The Future Lab"
 date: 2019-06-01
 smash: true
-category: experience-design
+category: spaces
 caption: "Värmlands Museum, Karlstad"
 tags: []
 credits:

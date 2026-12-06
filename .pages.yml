@@ -64,12 +64,12 @@ content:
         description: Its offering's page lists it; left empty, the index lists it under More work. A new offering needs adding here too.
         options:
           values:
-            - name: experience-design
-              label: Experience Design
-            - name: digital-interactive
-              label: Digital Interactive
-            - name: originals
-              label: Originals
+            - name: screens
+              label: Screens
+            - name: buildings
+              label: Buildings
+            - name: spaces
+              label: Spaces
       - name: caption
         label: Caption
         type: string

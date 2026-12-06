@@ -2,7 +2,7 @@
 title: IMBOX
 date: 2025-01-01
 smash: true
-category: experience-design
+category: screens
 caption: "IMBOX Protection"
 tags: []
 credits:
