@@ -18,7 +18,7 @@ credits:
     names: "Ash Reed"
   - role: "Technical design"
     names: "Emile Pascoe"
-  - role: "Photography and film"
+  - role: "Documentation"
     names: "[Tice](https://ticelerner.com/)"
 blocks:
   - type: image

@@ -16,7 +16,7 @@ credits:
     names: "[Jonas Johansson](https://jonasjohansson.se)"
   - role: "Music"
     names: "[Alexander Wallin](https://alexanderwallin.com/)"
-  - role: "Photography and film"
+  - role: "Documentation"
     names: "[Glidephotos](https://glidephotos.com/), Ash Reed and others"
 blocks:
   - type: image

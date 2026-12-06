@@ -19,7 +19,7 @@ credits:
     names: "Ash Reed"
   - role: "Cinematography"
     names: "[Oliver Akermo](https://www.oliverakermo.com/)"
-  - role: "Photography"
+  - role: "Documentation"
     names: "[IVAR Studios](https://ivar.studio/sv/projects/dome-conductor/)"
 blocks:
   - type: image

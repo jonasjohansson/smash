@@ -16,7 +16,7 @@ credits:
     names: "Ash Reed"
   - role: "Technical design"
     names: "Emile Pascoe"
-  - role: "Photography and film"
+  - role: "Documentation"
     names: "SMASH"
 blocks:
   - type: image

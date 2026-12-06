@@ -18,7 +18,7 @@ credits:
     names: "Ash Reed"
   - role: "Technical design"
     names: "Emile Pascoe"
-  - role: "Photography"
+  - role: "Documentation"
     names: "@expiredchickensoup"
 blocks:
   - type: image

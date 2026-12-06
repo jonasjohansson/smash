@@ -16,10 +16,8 @@ credits:
     names: "Ash Reed"
   - role: "Technical design"
     names: "Emile Pascoe"
-  - role: "Photography and film of the wall"
-    names: "[Patrik Gunnar Helin](https://patrikgunnarhelin.com/)"
-  - role: "Other films and pictures"
-    names: "SMASH"
+  - role: "Documentation"
+    names: "[Patrik Gunnar Helin](https://patrikgunnarhelin.com/), SMASH"
 blocks:
   - type: image
     src: /projects/mythology/museum.jpg

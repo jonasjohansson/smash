@@ -18,7 +18,7 @@ credits:
     names: "Ash Reed"
   - role: "Technical design"
     names: "Emile Pascoe"
-  - role: "Film"
+  - role: "Documentation"
     names: "[A3 Visual](https://a3visual.com/)"
 blocks:
   - type: image

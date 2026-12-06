@@ -16,7 +16,7 @@ credits:
     names: "Ash Reed"
   - role: "Technical design"
     names: "Emile Pascoe"
-  - role: "Photography"
+  - role: "Documentation"
     names: "[Lights in Alingsås](https://www.lightsinalingsas.se/en/)"
 blocks:
   - type: image

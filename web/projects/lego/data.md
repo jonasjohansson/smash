@@ -15,7 +15,7 @@ credits:
     names: "Veronica Reed"
   - role: "3D and animation"
     names: "Ash Reed"
-  - role: "Film"
+  - role: "Documentation"
     names: "In-store recordings of the installations"
 blocks:
   - type: image

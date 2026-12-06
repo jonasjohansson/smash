@@ -20,7 +20,7 @@ credits:
     names: "Emile Pascoe"
   - role: "Animation"
     names: "Harry Clarke"
-  - role: "Photography and film"
+  - role: "Documentation"
     names: "[Lights in Alingsås](https://www.lightsinalingsas.se/en/), SMASH"
 blocks:
   - type: image
