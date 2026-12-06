@@ -1207,10 +1207,10 @@ if (document.querySelector('.has-hero .project-title')) {
 }
 
 // The index of every project (index.njk), on a project's page and an
-// offering's: opened by an Index button or the I key, closed by its × or Esc
-// or a click beside its cards. The page under it holds still while it is
-// open. On a project's page a card goes there as the strip does (`picking`,
-// set below); elsewhere it is a link.
+// offering's: opened by an Index button or the I key, closed by its × or Esc,
+// never by a click beside its cards (Jonas, 2026-12-06). The page under it
+// holds still while it is open. On a project's page a card goes there as the
+// strip does (`picking`, set below); elsewhere it is a link.
 let picking = null;
 const sheet = document.getElementById('index');
 if (sheet) {
@@ -1241,7 +1241,7 @@ if (sheet) {
   sheet.addEventListener('close', () => document.documentElement.classList.remove('has-index'));
   document.addEventListener('click', (e) => {
     if (e.target.closest?.('[data-index-open]')) open();
-    else if (e.target.closest?.('[data-index-close]') || e.target === sheet) close();
+    else if (e.target.closest?.('[data-index-close]')) close();
   });
   addEventListener('keydown', (e) => {
     if (e.key.toLowerCase() !== 'i' || e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input, textarea, [contenteditable]')) return;
