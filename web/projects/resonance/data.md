@@ -68,12 +68,10 @@ blocks:
     alt: Four people on the four pads, green, orange, blue and pink, and the whole facade above them flooded in gold, pink and green.
   - type: text
     content: >-
-      The facade answers each step as it lands. The pads were built to take snow, rain, frost and
-      a great deal of jumping, with lights inside; we drone-scanned the building for a digital
-      replica and tested the projection on a laser-cut scale model. The tools:
-      [Arduino](https://www.arduino.cc/) boards in the pads, wired over USB into an [Unreal
-      Engine](https://www.unrealengine.com/) project. In 2026 Resonance travelled to
-      [BLINK](/resonance-blink/) in Cincinnati, refitted to a new building.
+      The pads were built to take snow, rain, frost and a great deal of jumping, with lights inside,
+      and the facade, run live in [Unreal Engine](https://www.unrealengine.com/), answers each step
+      as it lands. We drone-scanned the building and tested the projection on a laser-cut scale
+      model. In 2026 Resonance travelled to [BLINK](/resonance-blink/) in Cincinnati.
   - type: image
     src: /projects/resonance/02.jpg
     alt: Someone in a long coat dances across the pads, the facade behind lit in orange, white and purple.

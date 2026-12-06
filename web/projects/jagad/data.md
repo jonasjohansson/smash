@@ -38,9 +38,9 @@ blocks:
       and Centas, and it was played on the facade for three nights in late February 2026.
   - type: text
     content: >-
-      To launch a show about a hunt, we handed the hunt to the people on the street. We rebuilt
-      a classic top-down chase game onto the building itself: the windows became the blocks,
-      and the gaps between them became the streets.
+      To launch a show about a hunt, we handed the hunt to the people on the street. We laid a
+      classic top-down chase game over the building itself: the windows became the blocks, and the
+      gaps between them became the streets.
   - type: text
     content: >-
       Up to four players stand at a table of glowing joysticks on the pavement, each steering a
@@ -102,8 +102,7 @@ blocks:
     alt: The street at night from the air, the facade with the title Jagad glowing in the middle.
   - type: text
     content: >-
-      The fugitives run on their own, dodging the hunters, so no two rounds play out the same;
-      the game runs live on the facade, played on custom arcade controllers. Over three nights
-      hundreds queued up, some to chase down their own avatar. A [web
+      The fugitives run on their own, dodging the hunters, so no two rounds play out the same. Over
+      three nights hundreds queued up, some to chase down their own avatar, and a [web
       version](https://jagad.jonasjohansson.se/) let anyone play from a phone.
 ---

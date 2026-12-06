@@ -31,16 +31,15 @@ blocks:
   - type: text
     content: >-
       A Romanesque gate anchors Danny Saucedo's "Happy That You Found Me", while the light around it
-      moves from moonlight to open sky. Projection mapping and stage design for
-      [Melodifestivalen](https://en.wikipedia.org/wiki/Melodifestivalen) 2024.
+      moves from moonlight to open sky.
   - type: image
     src: /projects/danny-saucedo/02.jpg
   - type: text
     content: >-
-      Melodifestivalen is Sweden's selection for Eurovision. For Danny's entry in 2024 we designed
-      the stage and everything shown on it, working closely with Danny himself. At its centre stood
-      a physical Romanesque gate with a staircase, built to be projection mapped, with LED walls and
-      an LED floor around it.
+      [Melodifestivalen](https://en.wikipedia.org/wiki/Melodifestivalen) is Sweden's selection for
+      Eurovision. For Danny's entry in 2024 we designed the stage and everything shown on it,
+      working closely with Danny himself. At its centre stood a physical Romanesque gate with a
+      staircase, built to be projection mapped, with LED walls and an LED floor around it.
   - type: text
     content: >-
       We built the performance around the arch and a story of lost civilisations, with sacred
@@ -56,9 +55,8 @@ blocks:
     content: >-
       Before the shows, we tested the visuals on a physical maquette, and built a custom
       [Unity](https://unity.com/) camera tool with the stage inside it, so the director of
-      photography could plan the shots. The stage itself had three LED walls of 8 by 4.5 metres,
-      3,200 by 1,800 pixels each, a 7.9 by 9.1 metre LED floor at 1,664 by 1,920 pixels, and the
-      mapped gate.
+      photography could plan the shots. The stage itself had three LED walls of 8 by 4.5 metres, an
+      LED floor and the mapped gate.
   - type: image
     src: /projects/danny-saucedo/03.jpg
   - type: image

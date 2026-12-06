@@ -52,11 +52,11 @@ blocks:
     alt: "Two people on the pavement look up at the tower, where red trees are projected high on the concrete."
   - type: text
     content: >-
-      People stop at the corner and look up while the traffic passes under a scene that turns from
-      mountains to leaves. A red fox looks out from the ferns below a giant redwood, an owl spreads
-      its wings and flies down the tower, waterfalls run down a cliff, and a single red leaf drifts
-      on still water as summer turns. At the very end the view tilts up to a bridge and the city,
-      close beside all that nature, and the loop begins again. The images were made in Unreal Engine, with our own
+      At the corner, the traffic passes under a scene that turns from mountains to leaves. A red fox
+      looks out from the ferns below a giant redwood, an owl spreads its wings and flies down the
+      tower, waterfalls run down a cliff, and a single red leaf drifts on still water as summer
+      turns. At the very end the view tilts up to a bridge and the city, close beside all that
+      nature, and the loop begins again. The images were made in Unreal Engine, with our own
       techniques for a hand-drawn look.
   - type: image
     src: /projects/path-of-the-sun/rooftop.jpg

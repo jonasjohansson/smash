@@ -62,12 +62,10 @@ blocks:
     alt: "A pine forest in low sun surrounds the audience, then trees and a forest machine turn into lines of blue light."
   - type: text
     content: >-
-      The film wraps around the audience and over their heads. They sit beneath a forest canopy and
-      move low through a summer forest, find themselves in a clearing in daylight and on a city
-      street as the windows light up, look out over oil pumps at dusk, pass through a ring of light
-      on to an airfield, watch
-      pines and a forest machine turn into lines of blue light, and stand on the shore of a still
-      lake in low sun. It was rendered in 8K, most of it in Unreal Engine, to fill the whole dome.
+      The film wraps around the audience and over their heads. They sit beneath a forest canopy,
+      move low through a summer forest, look out over oil pumps at dusk, watch pines and a forest
+      machine turn into lines of blue light, and end on the shore of a still lake in low sun. It was
+      rendered in 8K, most of it in Unreal Engine, to fill the whole dome.
   - type: image
     src: /projects/woods/lake.jpg
     alt: "A still lake with the sun low behind the trees on the far shore, across the dome above the audience."

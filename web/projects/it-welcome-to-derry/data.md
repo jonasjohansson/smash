@@ -57,9 +57,8 @@ blocks:
     content: >-
       Walk past, and a red balloon hovers close behind your pale copy and keeps pace, bobbing gently
       as you go. People slow down and look around to work out what is happening, curious and a
-      little uneasy. Then they test it: they stop, wave, swing an arm or point, to see if it will
-      follow. Friends line up so that each gets a balloon of their own. Out come the phones, and
-      some walk away smiling at the screen in their hand, a balloon still behind them in the window.
+      little uneasy. Then they test it: they stop, wave and point to see if it follows. Friends line
+      up so that each gets a balloon of their own. Out come the phones.
   - type: text
     content: >-
       The window responds to movement. Cameras read the body of everyone in front of it with

@@ -33,10 +33,9 @@ blocks:
     alt: "Looking up at a tower end wall where red vines spread over blue tiles, beside lit office windows."
   - type: text
     content: >-
-      For Netflix, with Ocean Outdoor, we marked the premiere, in November 2025, on
-      Hötorgsskraporna, the Hötorget towers: five office high-rises built between 1952 and 1966,
-      which stand in a row in the middle of Stockholm and are seen from all over it. We used four of
-      them.
+      For Netflix and with Ocean Outdoor, we marked the premiere in November 2025 on
+      Hötorgsskraporna, the Hötorget towers: five office high-rises from 1952 to 1966 that stand in
+      a row in the middle of Stockholm, seen from all over it. We used four of them.
   - type: text
     content: >-
       People catch the towers from everywhere: from Sveavägen, from the square, from the side
@@ -52,8 +51,8 @@ blocks:
       on the pavements and bridges, under umbrellas, look up and film.
   - type: text
     content: >-
-      We fitted the film to every facade and used forced perspective, so the creatures seem to
-      burst out of the buildings and cast shadows on them rather than lie flat on the surface.
+      We fitted the film to every facade and used forced perspective, so the creatures seem to burst
+      out of the buildings and cast shadows on them.
   - type: image
     src: /projects/stranger-things/vines.jpg
     alt: "The end wall of a tower glows blue with vines and the Netflix logo, the city lights behind it."

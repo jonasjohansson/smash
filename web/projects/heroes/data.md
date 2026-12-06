@@ -35,11 +35,11 @@ blocks:
     content: >-
       The World Jewish Congress and the Raoul Wallenberg Academy asked us for a tribute to two
       humanitarians whose heroism came from diplomacy, discussion and the impact of a pen. It was
-      shown during
-      [Nobel Week Lights](https://www.nobelprizemuseum.se/en/nobel-week-lights/previous-editions/festival-2022/heroes/)
-      from 3 to 11 December 2022, on the facade of
-      [Stockholms Stora Synagoga](https://en.wikipedia.org/wiki/Great_Synagogue_(Stockholm)),
-      completed in 1870 close to Kungsträdgården, and watched from the street below.
+      shown during [Nobel Week
+      Lights](https://www.nobelprizemuseum.se/en/nobel-week-lights/previous-editions/festival-2022/heroes/)
+      from 3 to 11 December 2022, on the facade of [Stockholms Stora
+      Synagoga](https://en.wikipedia.org/wiki/Great_Synagogue_(Stockholm)), completed in 1870 close
+      to Kungsträdgården.
   - type: text
     content: >-
       [Raoul Wallenberg](https://en.wikipedia.org/wiki/Raoul_Wallenberg) saved tens of thousands of
@@ -56,21 +56,20 @@ blocks:
     alt: A small group stands in the dark street while the projection grows over the synagogue's facade.
   - type: text
     content: >-
-      People gather in the dark street below and look up. Over eight minutes the scenes move from
-      the birth of a particle through a bicycle leaning inside the window's arches, the UN Charter,
-      a city and a face drawn in light, to creeping vines and a tree of light around the two men. A
-      pen of light writes Hammarskjöld's words across the wall; a hand of light reaches up through
-      the window above rippling water. Beneath it all runs a looping soundscape by Joseph Wilkinson.
+      People gather in the dark street below and look up. The scenes move from the birth of a
+      particle through the UN Charter, a city and a face drawn in light, to creeping vines and a
+      tree of light around the two men. A pen of light writes Hammarskjöld's words across the wall;
+      a hand of light reaches up through the window above rippling water. Beneath it all runs a
+      looping soundscape by Joseph Wilkinson.
   - type: image
     src: /projects/heroes/02.jpg
     alt: The synagogue seen from a drone at night, its facade lit by the black and white projection above the dark street.
   - type: text
     content: >-
       The animation is fitted tight to the building's ornate architecture, in black and white and
-      high contrast. Statues of both men were 3D scanned and the synagogue captured by drone, which
-      gave us exact geometry to work with. In January 2023 the piece returned for Holocaust
-      Remembrance Day, on the facade of the Swedish History Museum, in a version with a part for
-      Elie Wiesel.
+      high contrast. Statues of both men were 3D scanned and the synagogue captured by drone, for
+      exact geometry. In January 2023 the piece returned for Holocaust Remembrance Day, on the
+      facade of the Swedish History Museum, in a version with a part for Elie Wiesel.
   - type: image
     src: /projects/heroes/above.jpg
     alt: The synagogue seen from above at night, its facade covered in a black and white projection.

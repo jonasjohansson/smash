@@ -40,10 +40,9 @@ blocks:
   - type: text
     content: >-
       Mobile World Congress ran from 26 to 29 February 2024 at the Fira Gran Via in Barcelona, and
-      Ericsson's stand there showed 6G technology straight from the labs. The largest of its four
-      areas was given to programmable networks. Our screen stood in that area, under the heading
-      Network evolution, and started from a simple question: a new network is being rolled out, so
-      what will it change?
+      Ericsson's stand there showed 6G technology straight from the labs. Our screen stood in its
+      largest area, on programmable networks, under the heading Network evolution, and started from
+      a simple question: a new network is being rolled out, so what will it change?
   - type: text
     content: >-
       Networks are hard to picture, so we drew their complexity in light, in keeping with Ericsson's

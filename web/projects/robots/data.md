@@ -58,9 +58,8 @@ blocks:
     content: >-
       The robots lived on tall screens in oval wooden frames, under a timber roof. You picked one
       and moved, and it moved with you, arms, legs and all: lift a knee, stretch, kick, wave. Beside
-      it, the screen told you in Spanish what robots do in that field, from robot-assisted surgery,
-      a market expected to pass 14 billion dollars by 2026, to robots that defuse explosives from a
-      safe distance.
+      it, the screen told you in Spanish what robots do in that field, from robot-assisted surgery
+      to robots that defuse explosives from a safe distance.
   - type: text
     content: >-
       The movements were read live with skeleton tracking, so you only had to step up and move. It

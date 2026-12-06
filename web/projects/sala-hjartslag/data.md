@@ -45,9 +45,9 @@ blocks:
       on the curved corner of the bank's building near the square.
   - type: text
     content: >-
-      We came up with the idea, shaped the story and designed the look. It comes from the paper
-      dioramas of old, so the corner of a bank turns into a moonlit paper theatre. The landscapes
-      mix 3D-scanned landmarks with places that people in Sala told us about.
+      We came up with the idea, the story and the look, after the paper dioramas of old: the corner
+      of a bank turns into a moonlit paper theatre. The landscapes mix 3D-scanned landmarks with
+      places that people in Sala told us about.
   - type: text
     content: >-
       Estrid narrates. A paper miner walks through the mine, and the curved wall seems to open

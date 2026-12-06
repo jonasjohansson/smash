@@ -36,11 +36,11 @@ blocks:
       stands on Stortorget in the Old Town, in the 18th-century Stock Exchange building.
   - type: text
     content: >-
-      We made the projections for the wall behind the speakers and the guests. Guests gather and
-      talk in front of it, and speakers stand at the lectern with golden grass of light behind them.
-      Golden particles flow slowly through rocks and nature, through a cliff of burning trees and a
-      field of stems with a light at each tip, and gather into the shapes of the prizes: a double
-      helix, a solar system, two hands that meet.
+      We made the projections for the wall behind the stage. Guests gather and talk in front of it,
+      and speakers stand at the lectern with golden grass of light behind them. Golden particles
+      flow slowly through rocks and nature, through a cliff of burning trees and a field of stems
+      with a light at each tip, and gather into the shapes of the prizes: a double helix, a solar
+      system, two hands that meet.
   - type: image
     src: /projects/nobel-calling/sun.jpg
     alt: "A glowing sphere in rings of gold, small lights around it."

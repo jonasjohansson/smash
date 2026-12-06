@@ -40,8 +40,7 @@ blocks:
   - type: text
     content: >-
       The film runs 28 seconds. We drew the storyboard and made everything in it in 3D: the gloves,
-      the knit and the skin. We delivered it with captions and without, and as a vertical cut for
-      phones.
+      the knit and the skin.
   - type: video
     src: /projects/drye/irritation.mp4
     poster: /projects/drye/irritation-poster.jpg

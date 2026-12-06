@@ -46,10 +46,9 @@ blocks:
   - type: text
     content: >-
       Walk past, and the screen shows you the square you are standing in, live, under a craft that
-      fills the sky, with the castle behind you. People stop. They point up at the sky, raise their
-      arms to it, kneel to film the screen, take each other's picture under the invasion and reach
-      out to it. The scene has a version for day and one for night, and a timer swaps them as the
-      light changes.
+      fills the sky. People stop. They point up at the sky, raise their arms to it, kneel to film
+      the screen, take each other's picture under the invasion and reach out to it. The scene has a
+      version for day and one for night, and a timer swaps them as the light changes.
   - type: image
     src: /projects/vi-kommer-i-fred/bus.jpg
     alt: A red city bus passes behind the screen, which shows the square with a passer-by standing under the craft.

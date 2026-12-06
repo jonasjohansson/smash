@@ -41,7 +41,7 @@ blocks:
       WPP Media's brief to us asked for a sense of wonder and discovery, playful but never childish,
       with the organic and the artificial side by side. A bionic butterfly is both at once.
       Everything else in that jungle was on a screen, so we flew ours in the room itself, over the
-      people in it, as part of that world.
+      audience.
   - type: image
     src: /projects/butterflies/green.jpg
     size: half-left
