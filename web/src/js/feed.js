@@ -57,7 +57,7 @@ function offeringHead(slug) {
 // The titles' typeface. Its stylesheet (main.css, data-info-font) has to be in
 // before the typeface can be asked for, and WebKit runs this module before it
 // is: asked too soon, the answer is that there is no such typeface yet.
-const FONT = 'Druk, "Druk Fill"'; // Anton for what Druk's trial lacks (main.css)
+const FONT = 'Druk, "Druk Fill"'; // what Druk's Heavy lacks (main.css)
 const sheet = new Promise((resolve) => {
   const link = document.querySelector('link[data-info-font]');
   if (!link || link.sheet) return resolve();

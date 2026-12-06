@@ -3,11 +3,16 @@
 
 /* The pairing of gentilhomme.com: Neue Montreal throughout, Season Mix for
    the large texts that tell a project; Druk for the titles and the masks.
-   Druk Heavy is the trial (no licence yet), which lacks & @ / and Å Ä Ö:
-   Anton, its web stand-in until now, sets those, scaled to Druk's capitals
-   (cap heights 744 and 859 in 1000). */
+   Druk is licensed (Jonas, 2026-12-06: "we have it all"). Its Heavy is set
+   from the trial's outlines, the finished drawing, kerned; what the trial
+   lacks (& @ / ( ) and the rest) comes from the licensed web build of Druk
+   Heavy, and Å Ä Ö and the other accented capitals, which neither has, from
+   Anton; both scaled to Druk's capitals (cap heights 744, 694 and 859 in
+   1000). "Druk Fill" is the two: the later rule, Anton, is tried first, for
+   its range only. */
 @font-face { font-family: "Druk"; font-weight: 400; font-style: normal; font-display: block; src: url(/fonts/Druk-Heavy-Trial.woff2) format("woff2"); }
-@font-face { font-family: "Druk Fill"; font-weight: 400; font-style: normal; font-display: block; size-adjust: 86.6%; src: url(/fonts/Anton-Regular.woff2) format("woff2"); }
+@font-face { font-family: "Druk Fill"; font-weight: 400; font-style: normal; font-display: block; size-adjust: 107.2%; src: url(/fonts/Druk-Heavy.woff2) format("woff2"); }
+@font-face { font-family: "Druk Fill"; font-weight: 400; font-style: normal; font-display: block; size-adjust: 86.6%; unicode-range: U+00C0-00C5, U+00C7-00CF, U+00D1-00D6, U+00D9-00DD, U+0100-017F; src: url(/fonts/Anton-Regular.woff2) format("woff2"); }
 @font-face { font-family: "Anton"; font-weight: 400; font-style: normal; font-display: block; src: url(/fonts/Anton-Regular.woff2) format("woff2"); }
 @font-face { font-family: "Neue Montreal"; font-weight: 400; font-style: normal; font-display: swap; src: url(/fonts/NeueMontreal-Regular.woff) format("woff"); }
 @font-face { font-family: "Season Mix"; font-weight: 400; font-style: normal; font-display: swap; src: url(/fonts/SeasonMix-Regular.woff) format("woff"); }
