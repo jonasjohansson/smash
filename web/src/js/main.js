@@ -54,12 +54,13 @@ const HOLD = 3000; // ms per image just before the dive lands
 const AT_REST = 1700; // ms a picture stays with the page still at the mark
 const FADE = 800; // ms a picture takes to fade in at rest; none once a cut is this quick or quicker:
 const CUT_FROM = 260;
-// Without auto: the dive cuts through the heroes by the scroll, a picture
-// every SCRUB_PX of it (60 was too quick: Jonas, 2026-12-06), the same ones
-// back as it comes out; past SCRUB_END of the dive, the last one stays, to
-// land on.
+// Without auto: the dive cuts to another hero by the scroll, one every
+// SCRUB_PX of it (60 was too quick), each at random from those at hand, in
+// and out alike (Jonas, 2026-12-06); past SCRUB_END of the dive, the last
+// stays, to land on. POOL of them are kept decoded, one fetched for each gone.
 const SCRUB_PX = 140;
 const SCRUB_END = 0.85;
+const POOL = 10;
 
 const DIVE_DEFAULTS = {
   auto: false, // the pictures change by themselves (the tempo below); off, still at rest, a project's hero picked at random as the page opens (landing.njk), and the scroll cuts through the others as it dives in (scrub) (Jonas, 2026-12-06)
@@ -597,18 +598,16 @@ if (stage && framesEl) {
   let onScreen = ''; // and its project
   let sharpened = -1; // the frame last swapped for a bigger size
 
-  let wanted = 0; // without auto: the frame the dive is at (scrub)
-  const order = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, -1, -2, -3];
+  let atStep = 0; // without auto: the stretch of the dive the picture is for
+  let cursor = 0; // and the next frame to fetch, round the shuffled list
   const load = () => {
     if (videoAtStart()) return;
     if (!params.auto) {
-      // The ones around it, mostly ahead; the rest let go (all decoded at
-      // once would hold a few hundred MB).
-      for (const [i, b] of decoded) if ((i < wanted - 5 || i > wanted + 14) && b !== current) { b.close(); decoded.delete(i); }
-      for (const k of order) {
-        if (pending.size >= PARALLEL) break;
-        const i = wanted + k;
-        if (i < 0 || i >= frames.length || decoded.has(i) || pending.has(i) || broken.has(i)) continue;
+      // A pool to pick from, not all decoded at once (a few hundred MB).
+      for (let tries = 0; decoded.size + pending.size < POOL && pending.size < PARALLEL && tries < frames.length; tries++) {
+        const i = cursor;
+        cursor = (cursor + 1) % frames.length;
+        if (i === shown || decoded.has(i) || pending.has(i) || broken.has(i)) continue;
         pending.add(i);
         fetch(frames[i][size])
           .then((r) => r.blob())
@@ -828,13 +827,24 @@ if (stage && framesEl) {
     const hold = landed ? 1 : dives && params.land ? view.e : 0;
     const every = Math.max(1, Math.round((base * Math.pow(Math.max(1, HOLD / base), hold)) / refresh));
     if (!params.auto && !document.hidden && !under && !onReel && !videoAtStart()) {
-      // The dive's own picture: a hard cut when the scroll reaches the next.
-      const want = Math.min(frames.length - 1, Math.floor((Math.min(view.t, SCRUB_END) * diveLength) / SCRUB_PX));
-      if (want !== wanted) { wanted = want; load(); }
-      const bitmap = want !== shown && decoded.get(want);
-      if (bitmap) {
-        show(bitmap, want, frames[want].slug);
-        if (poster.isConnected) poster.remove();
+      // At rest, the poster's own (the first frame); then a hard cut to one
+      // at random each time the scroll reaches another stretch, the one gone
+      // let go and another fetched for the pool.
+      const step = Math.floor((Math.min(view.t, SCRUB_END) * diveLength) / SCRUB_PX);
+      if (shown < 0) {
+        const bitmap = decoded.get(0);
+        if (bitmap) { show(bitmap, 0, frames[0].slug); if (poster.isConnected) poster.remove(); atStep = step; }
+      } else if (step !== atStep) {
+        const pool = [...decoded.keys()].filter((i) => i !== shown);
+        if (pool.length) {
+          atStep = step;
+          const was = shown;
+          const i = pool[Math.floor(Math.random() * pool.length)];
+          show(decoded.get(i), i, frames[i].slug);
+          decoded.get(was)?.close();
+          decoded.delete(was);
+          load();
+        }
       }
     } else if (params.auto && !document.hidden && !params.paused && !landed && !under && !onReel && !videoAtStart() && ++ticks >= every) {
       if (broken.has(next)) next = (next + 1) % frames.length;

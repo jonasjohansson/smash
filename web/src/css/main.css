@@ -686,6 +686,10 @@ main > .project ~ .project .has-hero .project-title { padding-top: calc(var(--ro
   .about-first { display: block; height: auto; min-height: 0; }
   .about-first .pillar { flex: none; height: calc(100svh - 2 * var(--margin)); }
   .category-title, .category-projects .tile { grid-column: 1 / -1; }
+  /* Cards not as tall on a phone (Jonas, 2026-12-06): an offering's
+     projects wide rather than square, and the index two to a row. */
+  .category-projects .tile-media { aspect-ratio: 3 / 2; }
+  .index-cards > .index-card { grid-column: auto; }
   /* A project's hero keeps its shape on a phone. */
   .project-page .project-hero img, .project-page .project-hero video { height: auto; max-height: 80svh; }
   .pillar { flex: none; height: auto; aspect-ratio: 4 / 5; }
