@@ -278,6 +278,13 @@ body::after {
 }
 .about-first > .row.pillars { flex: 1 1 auto; min-height: clamp(320px, 44svh, 680px); margin-top: 0; padding-top: calc(var(--about-air) * 1.6); padding-bottom: var(--margin); } /* more air under the introduction's buttons than over its headline */
 .about-first .pillar { height: auto; }
+/* In a tall window (a desktop's narrow one) the cards are no taller than a
+   third again of their width, rather than the rest of the screen, and the
+   studio takes only the room it needs (Jonas, 2026-12-06). */
+@media (min-width: 721px) and (max-aspect-ratio: 4 / 5) {
+  .about-first { min-height: 0; }
+  .about-first > .row.pillars { flex: none; min-height: 0; height: calc(40vw + var(--about-air) * 1.6 + var(--margin)); }
+}
 .pillar { position: relative; display: block; flex: 1 1 0; min-width: 0; height: calc(100svh - 2 * var(--margin)); overflow: hidden; border-radius: var(--radius); color: #fff; transition: flex-grow 0.6s cubic-bezier(0.77, 0, 0.175, 1); }
 .pillar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .pillar::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / 0.55)); pointer-events: none; }
@@ -709,10 +716,15 @@ main > .project ~ .project::before { content: ""; position: absolute; top: 0; le
 .index-close { flex: none; width: var(--ctl, 48px); height: var(--ctl, 48px); margin-left: auto; padding: 0; border: 1.5px solid color-mix(in oklab, var(--accent) 45%, transparent); border-radius: var(--radius); background: none; color: var(--accent); font: 300 34px / 1 var(--font); cursor: pointer; }
 .index-group + .index-group { margin-top: clamp(32px, 4vw, 64px); }
 .index-name { margin: 0 0 var(--gutter); font: 400 clamp(36px, 4.6vw, 80px) / 0.92 var(--display); text-transform: uppercase; color: var(--accent); }
-.index-cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gutter); }
+/* As many columns as the window holds, a card never narrower than 150 to
+   340 px (growing with the window), so the grid follows the window as it is
+   resized, two on a phone to seven on a large screen, rather than jumping at
+   a few widths (Jonas, 2026-12-06). */
+.index-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(150px, 10vw + 90px, 340px)), 1fr)); gap: var(--gutter); }
+.index-card { container-type: inline-size; } /* its name sized to the card */
 .index-card .tile-media { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: var(--radius); }
 .index-card .tile-media::after { content: ""; position: absolute; z-index: 1; inset: 45% 0 0; background: linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / 0.6)); pointer-events: none; }
-.index-card .tile-title { font-size: clamp(18px, 1.6vw, 28px); }
+.index-card .tile-title { font-size: clamp(16px, 9.5cqi, 34px); }
 .index-card .tile-text { padding: clamp(8px, 0.7vw, 12px) clamp(9px, 0.8vw, 14px); } /* the name close to the corner (Jonas, 2026-12-06) */
 .index-card[hidden], .index-group[hidden] { display: none; }
 /* Over the cards, held at the top as they scroll: the search, the years as
@@ -730,8 +742,6 @@ main > .project ~ .project::before { content: ""; position: absolute; top: 0; le
 .index-home svg { display: block; height: 100%; width: auto; }
 .index-home:hover { opacity: 0.8; }
 .index-none { margin: var(--gutter) 0; font: 400 clamp(20px, 1.8vw, 28px) / 1.2 var(--serif); color: var(--muted); }
-@media (max-width: 1100px) { .index-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (max-width: 720px) { .index-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* A name picked whose project is not in the feed yet: the page fades out
    while the feed starts over from it (main.js), and back in at its top. */
 .project-page main { transition: opacity 0.28s var(--ease); }

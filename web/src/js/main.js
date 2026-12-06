@@ -952,7 +952,9 @@ if (stage && framesEl) {
     // The logo on a project's or an offering's page leads here (/#studio):
     // straight to where a click would have dived to, the studio and its
     // offerings under the logo.
-    studio = () => { scrollTo({ top: Math.ceil(settled()), behavior: 'instant' }); track(); };
+    // No dive on the way: the mark is through at once (Jonas, 2026-12-06: a
+    // reload there ran the zoom in a flash).
+    studio = () => { scrollTo({ top: Math.ceil(settled()), behavior: 'instant' }); track(); view.t = target; frame(); dirty = maskDirty = true; };
     document.addEventListener('click', (e) => {
       if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !trackEl) return;
       if (!e.target.closest?.('[data-stage], [data-track], [data-loop]')) return;
