@@ -1261,22 +1261,9 @@ if (own) {
     const color = (at || own).dataset.color;
     if (color) document.body.style.setProperty('--tint', color);
   };
-  // The strip of every project at the foot (strip.js): where the reading is,
-  // as a place in the feed's round, the project being read and how far through.
-  const round = JSON.parse(document.getElementById('titles')?.textContent || '[]');
-  const { createStrip } = await import(`./strip.js${build}`);
-  const reading = () => {
-    let at = 0;
-    for (const el of readable()) {
-      const r = el.getBoundingClientRect();
-      if (r.top > innerHeight / 2) break;
-      const i = round.findIndex(([slug]) => slug === el.dataset.slug);
-      if (i >= 0) at = i + Math.min(1, (innerHeight / 2 - r.top) / r.height);
-      else at = Math.ceil(at); // an offering's opening: the last one read, done
-    }
-    return at % round.length;
-  };
-  // A project picked on the strip or in the index: glided to when the feed has it
+  // No strip of every project down the side any more (Jonas, 2026-12-06):
+  // the SMASH logo in the corner opens the index, and that is the menu.
+  // A project picked in the index: glided to when the feed has it
   // already; else the page fades, the feed starts over from it, and it fades
   // back in at its top. Resolves once it is there.
   const pick = async (slug) => {
@@ -1298,7 +1285,6 @@ if (own) {
     soon();
     document.body.classList.remove('is-switching');
   };
-  const strip = round.length > 1 && createStrip(round, reading, pick);
   picking = pick;
   const follow = () => {
     queued = false;
@@ -1313,10 +1299,6 @@ if (own) {
   addEventListener('scroll', soon, { passive: true });
   addEventListener('resize', soon);
   soon();
-  if (strip) {
-    strip.jump();
-    addEventListener('scroll', () => strip.scrolled(), { passive: true });
-  }
 }
 
 // The other pages. An offering's opens on its picture seen through the mark,

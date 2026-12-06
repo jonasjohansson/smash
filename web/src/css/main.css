@@ -14,7 +14,7 @@
 @font-face { font-family: "Season Mix"; font-weight: 400; font-style: italic; font-display: swap; src: url(/fonts/SeasonMix-RegularItalic.woff) format("woff"); }
 
 :root {
-  --logo-w: clamp(48px, 5.2vw, 80px); /* the SMASH logo in the corner (index.njk); the strip ends above it */
+  --logo-w: clamp(48px, 5.2vw, 80px); /* the SMASH logo in the corner (index.njk), which opens the index */
   /* A dark, warm brown with light text, in light and dark mode alike (the H
      panel can set another, ?palette= too); SMASH yellow round the mark on the
      landing. The gray and lavender of October 2026, after CM.SUPPLY's round 4,
@@ -232,7 +232,7 @@ body::after {
   font: 400 clamp(36px, 5.2vw, 84px) / 0.86 var(--display); /* smaller and tighter (Jonas, 2026-12-06) */
   text-transform: uppercase;
 }
-.about-text { grid-column: 7 / span 6; font: 400 clamp(20px, 2.22vw, 34px) / 1.18 var(--serif); }
+.about-text { grid-column: 1 / span 6; font: 400 clamp(20px, 2.22vw, 34px) / 1.18 var(--serif); } /* under the headline (Jonas, 2026-12-06) */
 .about-text p + p { margin-top: 0.8em; }
 /* The studio's three offerings: tall pictures side by side, all but the
    screen's height, each named at its foot, as on gentilhomme.com. One hovered
@@ -247,11 +247,10 @@ body::after {
   --about-air: clamp(52px, 6vw, 100px); /* over the introduction; 1.6 times that between it and the cards */
   display: flex;
   flex-direction: column;
-  height: calc(100svh - var(--strip));
-  min-height: 560px;
+  min-height: max(560px, calc(100svh - var(--strip))); /* a screen at least; taller since the words stand under the headline */
   background: var(--ground);
 }
-.about-first > .row.pillars { flex: 1 1 auto; min-height: 0; margin-top: 0; padding-top: calc(var(--about-air) * 1.6); padding-bottom: var(--margin); } /* more air under the introduction's buttons than over its headline */
+.about-first > .row.pillars { flex: 1 1 auto; min-height: clamp(320px, 44svh, 680px); margin-top: 0; padding-top: calc(var(--about-air) * 1.6); padding-bottom: var(--margin); } /* more air under the introduction's buttons than over its headline */
 .about-first .pillar { height: auto; }
 .pillar { position: relative; display: block; flex: 1 1 0; min-width: 0; height: calc(100svh - 2 * var(--margin)); overflow: hidden; border-radius: var(--radius); color: #fff; transition: flex-grow 0.6s cubic-bezier(0.77, 0, 0.175, 1); }
 .pillar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -264,6 +263,19 @@ body::after {
 .pillar-text { position: absolute; z-index: 1; inset: auto 0 0; padding: clamp(14px, 1.3vw, 24px); }
 .pillar-name { font: 400 clamp(32px, 3.4vw, 60px) / 0.92 var(--display); text-transform: uppercase; color: var(--accent); }
 .pillar-name span { display: block; }
+.pillar-text-ground { display: none; }
+/* Knocked out (landing.njk): a band of the ground at the card's foot, two
+   lines tall on every card, the name cut out of it. The first layer
+   multiplies black with the name in white (the picture stays in the name,
+   black around it), the second screens the ground with the name in black
+   (the ground around it, the picture in it). */
+.pillars.is-knock .pillar { isolation: isolate; }
+.pillars.is-knock .pillar::after { display: none; } /* no shade: the band reads on its own */
+.pillars.is-knock .pillar-text { display: flex; align-items: flex-end; min-height: calc(2 * 0.92 * clamp(32px, 3.4vw, 60px) + 2 * clamp(14px, 1.3vw, 24px)); box-sizing: border-box; }
+.pillars.is-knock .pillar-text:not(.pillar-text-ground) { background: #000; mix-blend-mode: multiply; }
+.pillars.is-knock .pillar-text:not(.pillar-text-ground) .pillar-name { color: #fff; }
+.pillars.is-knock .pillar-text-ground { background: var(--ground); mix-blend-mode: screen; }
+.pillars.is-knock .pillar-text-ground .pillar-name { color: #4a4440; } /* not black: lifts the picture's darks in the letters, so a dark foot still reads */
 @media (hover: hover) {
   .pillar:hover { flex-grow: 1.45; }
 }
@@ -303,10 +315,23 @@ body::after {
 .method-name { margin: 0; font: 400 clamp(30px, 2.8vw, 48px) / 0.92 var(--display); text-transform: uppercase; }
 .method-n { margin-right: 0.15em; color: var(--accent); }
 .method-text { margin: 0; font: 400 clamp(19px, 1.55vw, 25px) / 1.22 var(--serif); }
+/* Under each step's name, what it covers (Ash wanted subheadings). */
+.method-sub { margin: -0.35em 0 0; font: 400 clamp(19px, 1.55vw, 25px) / 1.22 var(--serif); color: var(--muted); }
+/* The loop (landing.njk): beside the studio's story, the four steps on an
+   infinity sign, a light running round it once every nine seconds. */
+.method-loop { grid-column: 8 / span 5; align-self: center; margin: 0; padding: 0 clamp(12px, 2vw, 40px); }
+.method-loop svg { display: block; width: 100%; height: auto; overflow: visible; }
+.method-loop-path { fill: none; stroke: var(--accent); stroke-width: 1.5; opacity: 0.3; }
+.method-loop-run { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 140 860; animation: method-loop 9s linear infinite; }
+.method-loop-steps circle { fill: var(--accent); }
+.method-loop-steps text { fill: var(--accent); font: 400 46px / 1 var(--display); text-anchor: middle; }
+@keyframes method-loop { to { stroke-dashoffset: -1000; } }
+@media (prefers-reduced-motion: reduce) { .method-loop-run { animation: none; } }
 :is(.method-text, .method-story) a { text-decoration: underline var(--accent) 2px; text-underline-offset: 0.2em; }
 @media (max-width: 1100px) {
   .method-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .method-story { grid-column: 1 / span 12; }
+  .method-loop { grid-column: 1 / span 8; max-width: 560px; }
 }
 @media (max-width: 720px) {
   .method-steps { grid-template-columns: minmax(0, 1fr); }
@@ -581,46 +606,8 @@ main > .project ~ .project .has-hero .project-title { padding-top: calc(var(--ro
 .project .row-section + .row-credits { margin-top: var(--prose); } /* with no pictures, they read on from the words */
 .project .row-credits + .row { margin-top: calc(var(--row-gap) * 2); }
 
-/* The strip of every project (strip.js) down the right edge of a project's
-   page: a column of small pictures on a shade, the one being read halfway
-   down, lit, the others dimmer, fading out to top and bottom; in with the
-   scrolling or the pointer at the right edge, out again after. The Index
-   (the SMASH logo) under it. */
-.strip {
-  --thumb-w: clamp(64px, 6.4vw, 104px);
-  position: fixed;
-  z-index: 30;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: calc(var(--thumb-w) + 2 * var(--margin) + 8px);
-  padding-right: env(safe-area-inset-right);
-  background: linear-gradient(to right, rgb(0 0 0 / 0), rgb(0 0 0 / 0.5));
-  transform: translateX(100%);
-  transition: transform 0.45s var(--ease);
-  -webkit-user-select: none;
-  user-select: none;
-}
-.strip.is-shown, .strip.is-held { transform: translateX(0); }
-.strip-zone { position: fixed; z-index: 29; top: 0; right: 0; bottom: 0; width: 28px; }
-/* The column fades out toward the top and the bottom, under Home and the Index. */
-.strip-col { position: absolute; inset: 0 0 calc(var(--logo-w) * 0.86 + 2 * var(--margin)) 0; overflow: hidden; -webkit-mask: linear-gradient(transparent, #000 16%, #000 84%, transparent); mask: linear-gradient(transparent, #000 16%, #000 84%, transparent); }
-.strip-track { position: absolute; top: 50%; right: var(--margin); display: flex; flex-direction: column; gap: calc(var(--gutter) / 2); padding: 6px 0; will-change: transform; }
-.strip-item { position: relative; flex: none; width: var(--thumb-w); height: calc(var(--thumb-w) / 1.5); overflow: hidden; border-radius: 4px; background: var(--tile); opacity: 0.5; transition: opacity 0.3s, transform 0.3s var(--ease); }
-.strip-item img { width: 100%; height: 100%; object-fit: cover; }
-.strip-item[aria-current] { opacity: 1; outline: 2px solid var(--accent); outline-offset: 2px; }
-@media (hover: hover) { .strip-item:hover { opacity: 1; transform: translateX(-3px); } }
-/* Pointed at, a larger picture beside it: the film where there is one, and
-   the name in the titles' capitals. */
-.strip-peek { position: fixed; z-index: 31; right: calc(var(--thumb-w) + 2 * var(--margin) + 16px); width: clamp(220px, 22vw, 340px); opacity: 0; transform: translateX(8px); transition: opacity 0.2s, transform 0.25s var(--ease); pointer-events: none; }
-.strip-peek.is-open { opacity: 1; transform: none; }
-.strip-peek-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius); background: var(--tile); box-shadow: 0 16px 40px rgb(0 0 0 / 0.5); }
-.strip-peek-media :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.strip-peek-media video { opacity: 0; transition: opacity 0.3s; }
-.strip-peek.has-film video { opacity: 1; }
-.strip-peek-name { display: block; margin-top: 10px; font: 400 clamp(22px, 2vw, 34px) / 0.92 var(--display); text-transform: uppercase; color: var(--accent); text-shadow: 0 2px 14px rgb(0 0 0 / 0.6); }
 /* The Index: the SMASH logo in the bottom right corner, on a project's page
-   and an offering's, above the strip. */
+   and an offering's: the menu. */
 .index-logo { position: fixed; z-index: 32; right: max(var(--margin), env(safe-area-inset-right)); bottom: max(var(--margin), env(safe-area-inset-bottom)); width: var(--logo-w); padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer; filter: drop-shadow(0 2px 10px rgb(0 0 0 / 0.45)); }
 .index-logo svg { display: block; width: 100%; height: auto; }
 .index-logo:focus, .index-logo:focus-visible { outline: none; } /* no frame round it, not even after Esc */

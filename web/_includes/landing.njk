@@ -72,11 +72,17 @@ layout: base.njk
   {# The studio's offerings (categories/): tall pictures side by side, each
      named at its foot and leading to its page, as on gentilhomme.com. One
      hovered widens. #}
-  <div class="row pillars">
+  {# `is-knock`: each name cut out of a band of the ground at the card's foot,
+     the picture showing through the letters (two layers, as the headline's
+     knockout: main.css). Without it, the name in the accent over a shade. #}
+  <div class="row pillars is-knock">
     {% for c in categories %}
     <a class="pillar" href="/{{ c.slug }}/" data-slides="{{ c.slides | join(' ') }}">
       {{ c.picture | safe }}
       <span class="pillar-text">
+        <span class="pillar-name">{% for w in c.words %}<span>{{ w }}</span>{% if not loop.last %} {% endif %}{% endfor %}</span>
+      </span>
+      <span class="pillar-text pillar-text-ground" aria-hidden="true">
         <span class="pillar-name">{% for w in c.words %}<span>{{ w }}</span>{% if not loop.last %} {% endif %}{% endfor %}</span>
       </span>
     </a>
@@ -92,21 +98,41 @@ layout: base.njk
       <p>SMASH started as two, Ash and Veronica Reed, and grew to three with Emile Pascoe. A small team for big rooms: the work has taken us from Stockholm to Barcelona, San Francisco and New York.</p>
       <p>Every project brings three things together: a story, a physical presence (motion capture, things to touch, models made by hand) and digital technology taken as far as the idea needs, from interactive systems to hardware and software we make ourselves. The tools change; the aim does not: people walk in and something shifts.</p>
     </div>
+    {# How a project goes round: the four steps on an infinity sign, a light
+       running round it, from the build back to the idea as often as it takes
+       (Jonas, 2026-12-06). The curve is a lemniscate, 01 to 04 where the
+       light passes in that order (main.css animates it). #}
+    <figure class="method-loop" aria-hidden="true">
+      <svg viewBox="0 0 600 260">
+        <path class="method-loop-path" d="M570.0 130.0 L569.4 140.6 L567.5 151.0 L564.5 161.1 L560.3 170.7 L555.1 179.8 L549.0 188.1 L542.0 195.7 L534.4 202.4 L526.2 208.3 L517.6 213.3 L508.6 217.3 L499.5 220.6 L490.2 222.9 L480.8 224.5 L471.5 225.3 L462.3 225.4 L453.3 224.9 L444.4 223.8 L435.7 222.1 L427.3 220.0 L419.1 217.4 L411.1 214.5 L403.4 211.2 L395.9 207.6 L388.7 203.7 L381.7 199.7 L374.9 195.4 L368.3 190.9 L361.9 186.3 L355.7 181.5 L349.7 176.6 L343.8 171.7 L338.0 166.6 L332.4 161.5 L326.8 156.3 L321.4 151.1 L316.0 145.9 L310.6 140.6 L305.3 135.3 L300.0 130.0 L294.7 124.7 L289.4 119.4 L284.0 114.1 L278.6 108.9 L273.2 103.7 L267.6 98.5 L262.0 93.4 L256.2 88.3 L250.3 83.4 L244.3 78.5 L238.1 73.7 L231.7 69.1 L225.1 64.6 L218.3 60.3 L211.3 56.3 L204.1 52.4 L196.6 48.8 L188.9 45.5 L180.9 42.6 L172.7 40.0 L164.3 37.9 L155.6 36.2 L146.7 35.1 L137.7 34.6 L128.5 34.7 L119.2 35.5 L109.8 37.1 L100.5 39.4 L91.4 42.7 L82.4 46.7 L73.8 51.7 L65.6 57.6 L58.0 64.3 L51.0 71.9 L44.9 80.2 L39.7 89.3 L35.5 98.9 L32.5 109.0 L30.6 119.4 L30.0 130.0 L30.6 140.6 L32.5 151.0 L35.5 161.1 L39.7 170.7 L44.9 179.8 L51.0 188.1 L58.0 195.7 L65.6 202.4 L73.8 208.3 L82.4 213.3 L91.4 217.3 L100.5 220.6 L109.8 222.9 L119.2 224.5 L128.5 225.3 L137.7 225.4 L146.7 224.9 L155.6 223.8 L164.3 222.1 L172.7 220.0 L180.9 217.4 L188.9 214.5 L196.6 211.2 L204.1 207.6 L211.3 203.7 L218.3 199.7 L225.1 195.4 L231.7 190.9 L238.1 186.3 L244.3 181.5 L250.3 176.6 L256.2 171.7 L262.0 166.6 L267.6 161.5 L273.2 156.3 L278.6 151.1 L284.0 145.9 L289.4 140.6 L294.7 135.3 L300.0 130.0 L305.3 124.7 L310.6 119.4 L316.0 114.1 L321.4 108.9 L326.8 103.7 L332.4 98.5 L338.0 93.4 L343.8 88.3 L349.7 83.4 L355.7 78.5 L361.9 73.7 L368.3 69.1 L374.9 64.6 L381.7 60.3 L388.7 56.3 L395.9 52.4 L403.4 48.8 L411.1 45.5 L419.1 42.6 L427.3 40.0 L435.7 37.9 L444.4 36.2 L453.3 35.1 L462.3 34.6 L471.5 34.7 L480.8 35.5 L490.2 37.1 L499.5 39.4 L508.6 42.7 L517.6 46.7 L526.2 51.7 L534.4 57.6 L542.0 64.3 L549.0 71.9 L555.1 80.2 L560.3 89.3 L564.5 98.9 L567.5 109.0 L569.4 119.4 Z" pathLength="1000"/>
+        <path class="method-loop-run" d="M570.0 130.0 L569.4 140.6 L567.5 151.0 L564.5 161.1 L560.3 170.7 L555.1 179.8 L549.0 188.1 L542.0 195.7 L534.4 202.4 L526.2 208.3 L517.6 213.3 L508.6 217.3 L499.5 220.6 L490.2 222.9 L480.8 224.5 L471.5 225.3 L462.3 225.4 L453.3 224.9 L444.4 223.8 L435.7 222.1 L427.3 220.0 L419.1 217.4 L411.1 214.5 L403.4 211.2 L395.9 207.6 L388.7 203.7 L381.7 199.7 L374.9 195.4 L368.3 190.9 L361.9 186.3 L355.7 181.5 L349.7 176.6 L343.8 171.7 L338.0 166.6 L332.4 161.5 L326.8 156.3 L321.4 151.1 L316.0 145.9 L310.6 140.6 L305.3 135.3 L300.0 130.0 L294.7 124.7 L289.4 119.4 L284.0 114.1 L278.6 108.9 L273.2 103.7 L267.6 98.5 L262.0 93.4 L256.2 88.3 L250.3 83.4 L244.3 78.5 L238.1 73.7 L231.7 69.1 L225.1 64.6 L218.3 60.3 L211.3 56.3 L204.1 52.4 L196.6 48.8 L188.9 45.5 L180.9 42.6 L172.7 40.0 L164.3 37.9 L155.6 36.2 L146.7 35.1 L137.7 34.6 L128.5 34.7 L119.2 35.5 L109.8 37.1 L100.5 39.4 L91.4 42.7 L82.4 46.7 L73.8 51.7 L65.6 57.6 L58.0 64.3 L51.0 71.9 L44.9 80.2 L39.7 89.3 L35.5 98.9 L32.5 109.0 L30.6 119.4 L30.0 130.0 L30.6 140.6 L32.5 151.0 L35.5 161.1 L39.7 170.7 L44.9 179.8 L51.0 188.1 L58.0 195.7 L65.6 202.4 L73.8 208.3 L82.4 213.3 L91.4 217.3 L100.5 220.6 L109.8 222.9 L119.2 224.5 L128.5 225.3 L137.7 225.4 L146.7 224.9 L155.6 223.8 L164.3 222.1 L172.7 220.0 L180.9 217.4 L188.9 214.5 L196.6 211.2 L204.1 207.6 L211.3 203.7 L218.3 199.7 L225.1 195.4 L231.7 190.9 L238.1 186.3 L244.3 181.5 L250.3 176.6 L256.2 171.7 L262.0 166.6 L267.6 161.5 L273.2 156.3 L278.6 151.1 L284.0 145.9 L289.4 140.6 L294.7 135.3 L300.0 130.0 L305.3 124.7 L310.6 119.4 L316.0 114.1 L321.4 108.9 L326.8 103.7 L332.4 98.5 L338.0 93.4 L343.8 88.3 L349.7 83.4 L355.7 78.5 L361.9 73.7 L368.3 69.1 L374.9 64.6 L381.7 60.3 L388.7 56.3 L395.9 52.4 L403.4 48.8 L411.1 45.5 L419.1 42.6 L427.3 40.0 L435.7 37.9 L444.4 36.2 L453.3 35.1 L462.3 34.6 L471.5 34.7 L480.8 35.5 L490.2 37.1 L499.5 39.4 L508.6 42.7 L517.6 46.7 L526.2 51.7 L534.4 57.6 L542.0 64.3 L549.0 71.9 L555.1 80.2 L560.3 89.3 L564.5 98.9 L567.5 109.0 L569.4 119.4 Z" pathLength="1000"/>
+        <g class="method-loop-steps">
+          <circle cx="172.7" cy="40" r="6"/><text x="172.7" y="16">01</text>
+          <circle cx="172.7" cy="220" r="6"/><text x="172.7" y="276">02</text>
+          <circle cx="427.3" cy="40" r="6"/><text x="427.3" y="16">03</text>
+          <circle cx="427.3" cy="220" r="6"/><text x="427.3" y="276">04</text>
+        </g>
+      </svg>
+    </figure>
     <ol class="method-steps">
       <li class="method-step">
-        <h3 class="method-name"><span class="method-n">01</span> The place</h3>
+        <h3 class="method-name"><span class="method-n">01</span> Research</h3>
+        <p class="method-sub">Site, audience, light</p>
         <p class="method-text">We start where the work will stand, not with a technique. Who passes by, how long they stay, what the walls and the light allow: the idea grows out of the answers. You get a site survey and a 3D model of the space.</p>
       </li>
       <li class="method-step">
-        <h3 class="method-name"><span class="method-n">02</span> The idea</h3>
+        <h3 class="method-name"><span class="method-n">02</span> Concept</h3>
+        <p class="method-sub">Story, interaction, visuals</p>
         <p class="method-text">You see the experience in its place before anything is built, and how people will take part in it. Changing course is cheap at this point, so this is where we spend time with you. You get a concept in sketches, storyboards and visuals of the space.</p>
       </li>
       <li class="method-step">
-        <h3 class="method-name"><span class="method-n">03</span> The build</h3>
+        <h3 class="method-name"><span class="method-n">03</span> Production</h3>
+        <p class="method-sub">Content, software, hardware</p>
         <p class="method-text">The people who designed the piece make it: the film, the software, the circuit boards and the rig. Housings, models and set pieces are milled, printed and cut in our own workshop, on a <a href="https://www.shapertools.com/en-se/origin" target="_blank" rel="noopener">Shaper Origin</a> CNC router, a <a href="https://www.prusa3d.com/product/prusa-core-one-l/" target="_blank" rel="noopener">Prusa CORE One L</a> 3D printer and an <a href="https://omtech.com/products/omtech-polar-2-50w-desktop-rf-co2-laser-engraver-and-cutter" target="_blank" rel="noopener">OMTech Polar</a> laser cutter, and interactive work is tried on people long before it opens. You get content, software and hardware from one team, tested as a whole.</p>
       </li>
       <li class="method-step">
-        <h3 class="method-name"><span class="method-n">04</span> The run</h3>
+        <h3 class="method-name"><span class="method-n">04</span> Delivery</h3>
+        <p class="method-sub">Installation, opening, the run</p>
         <p class="method-text">We install, tune and open the work on site, then stay with it through the run or hand it to your crew with a guide they can follow. A piece can travel on: <a href="/resonance/">Resonance</a> began on Uppsala Town Hall and has since played in <a href="/resonance-blink/">Cincinnati</a>. You get the installation, the opening, and support or a handover for the run.</p>
       </li>
     </ol>

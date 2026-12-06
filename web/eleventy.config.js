@@ -82,6 +82,25 @@ export default function (config) {
   config.addWatchTarget('projects/');
   config.addWatchTarget('categories/');
 
+  // Typesetting, on every page: a short word (one or two letters, or "the")
+  // never ends a line; it goes on to the next with the word after it
+  // ("a story, a / physical" became "a story, / a physical": Jonas,
+  // 2026-12-06). Only in the text, never in tags, scripts or styles.
+  const SHORT = /(?<=^|[\s(“‘"'])([A-Za-zÅÄÖÉÜåäöéü]{1,2}|the|The|THE) +(?=[^\s<])/g;
+  const RAW = /^<(\/?)(script|style|textarea|pre|code|title)\b/i;
+  config.addTransform('short-words', function (content) {
+    if (!(this.page.outputPath || '').endsWith('.html')) return content;
+    let raw = 0;
+    return content.split(/(<[^>]*>)/).map((part) => {
+      if (part.startsWith('<')) {
+        const m = RAW.exec(part);
+        if (m && !part.endsWith('/>')) raw = Math.max(0, raw + (m[1] ? -1 : 1));
+        return part;
+      }
+      return raw ? part : part.replace(SHORT, '$1\u00a0');
+    }).join('');
+  });
+
   config.addFilter('md', (text) => external(md.render(text || '')));
   config.addFilter('mdInline', (text) => external(md.renderInline(text || '')));
   config.addFilter('year', (date) => new Date(date).getFullYear());
