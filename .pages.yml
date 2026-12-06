@@ -280,4 +280,8 @@ content:
       - name: project
         label: Project
         type: string
-        description: The project its logo links to, by its folder name (vi-kommer-i-fred). Empty for none.
+        description: The project it was for, by its folder name (vi-kommer-i-fred), so the index's search finds it by the client. Empty for none.
+      - name: hidden
+        label: Hidden
+        type: boolean
+        description: On to keep its logo off the landing for now (the entry stays).

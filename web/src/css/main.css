@@ -152,13 +152,13 @@ body::after {
 :is(.project-page, .category-page, .typeface-page) .site-header { display: none; }
 
 .stage { position: fixed; inset: 0; display: block; }
-/* Above the film but before the studio in paint order: the page covers it. */
+/* Above the film and the studio: it stays in the corner as the page scrolls. */
 .landed-logo {
   --logo-top: max(16px, var(--margin), env(safe-area-inset-top));
   position: fixed;
   top: var(--logo-top);
   right: max(var(--margin), env(safe-area-inset-right)); /* top right, over the headline's empty side (Jonas, 2026-12-06) */
-  z-index: 0;
+  z-index: 20; /* over the studio as it scrolls, so it stays in sight (Jonas, 2026-12-06) */
   width: clamp(56px, 7vw, 108px);
   color: var(--accent);
   transform: translateY(calc((var(--logo-progress, 0) - 1) * (100% + var(--logo-top))));
@@ -353,6 +353,32 @@ body::after {
   .method-steps { grid-template-columns: minmax(0, 1fr); }
 }
 .row.clients { padding-bottom: var(--row-gap); } /* as far from the footer as from the cards */
+/* The studio's foot fades out into the picture behind, as its top fades in
+   (.about-first), on the same eased curve (Jonas, 2026-12-06). */
+.home.can-dive .about::after {
+  --fade: clamp(180px, 34svh, 420px);
+  content: "";
+  display: block;
+  height: var(--fade);
+  background: linear-gradient(to bottom,
+    var(--ground) 0,
+    color-mix(in srgb, var(--ground) 98.7%, transparent) calc(var(--fade) * 0.081),
+    color-mix(in srgb, var(--ground) 95.1%, transparent) calc(var(--fade) * 0.155),
+    color-mix(in srgb, var(--ground) 89.6%, transparent) calc(var(--fade) * 0.225),
+    color-mix(in srgb, var(--ground) 82.5%, transparent) calc(var(--fade) * 0.29),
+    color-mix(in srgb, var(--ground) 74.1%, transparent) calc(var(--fade) * 0.353),
+    color-mix(in srgb, var(--ground) 64.8%, transparent) calc(var(--fade) * 0.412),
+    color-mix(in srgb, var(--ground) 55%, transparent) calc(var(--fade) * 0.471),
+    color-mix(in srgb, var(--ground) 45%, transparent) calc(var(--fade) * 0.529),
+    color-mix(in srgb, var(--ground) 35.2%, transparent) calc(var(--fade) * 0.588),
+    color-mix(in srgb, var(--ground) 25.9%, transparent) calc(var(--fade) * 0.647),
+    color-mix(in srgb, var(--ground) 17.5%, transparent) calc(var(--fade) * 0.71),
+    color-mix(in srgb, var(--ground) 10.4%, transparent) calc(var(--fade) * 0.775),
+    color-mix(in srgb, var(--ground) 4.9%, transparent) calc(var(--fade) * 0.845),
+    color-mix(in srgb, var(--ground) 1.3%, transparent) calc(var(--fade) * 0.919),
+    transparent var(--fade));
+  pointer-events: none;
+}
 /* A quiet four-column roster, on the same page margins as the studio. */
 .clients-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(40px, 5.5vw, 96px) var(--gutter); margin: 0; padding: 0 var(--margin); list-style: none; }
 .clients-grid > li { display: flex; align-items: center; justify-content: center; min-width: 0; }

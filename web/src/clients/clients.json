@@ -99,7 +99,8 @@
   {
     "name": "World Jewish Congress",
     "logo": "/clients/world-jewish-congress.svg",
-    "project": "heroes"
+    "project": "heroes",
+    "hidden": true
   },
   {
     "name": "Nobel Foundation",

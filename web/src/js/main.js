@@ -496,7 +496,7 @@ if (stage && framesEl) {
     landedLogo.style.setProperty('--logo-progress', progress);
     landedLogo.classList.toggle('is-visible', progress > 0);
     // A covered logo stays behind the page, without a hidden tab stop.
-    landedLogo.inert = progress === 0 || box.top <= landedLogo.offsetTop;
+    landedLogo.inert = progress === 0; // over the page now, so never covered (main.css)
   };
 
   // Where the dive is through: `overlap` screens past the end of the track,

@@ -63,10 +63,7 @@ layout: base.njk
       <div class="about-text">
         <p>We make interactive installations, projection mapping, immersive environments and the digital work that carries them further.</p>
         <p>We take projects from the first idea to the last night of the run, designing for the room and for the crew who operates it at seven in the morning.</p>
-        <p class="about-contact">
-          <a class="cta-button" href="mailto:hello@smash.studio">Reach out</a>
-          <a class="cta-button cta-button-line" href="mailto:hello@smash.studio?subject=Internship">Internships</a>
-        </p>
+        {# Reach out and Internships: off for now (Jonas, 2026-12-06). #}
       </div>
     </div>
   </div>
@@ -142,7 +139,7 @@ layout: base.njk
      search find a project by its client). #}
   <section class="row clients" aria-label="Clients">
     <ul class="clients-grid">
-      {% for c in clients %}{% if c.logo %}
+      {% for c in clients %}{% if c.logo and not c.hidden %}
       <li>
         {% set logo %}<img src="{{ c.logo }}" alt="{{ c.name }}" width="{{ c.width }}" height="{{ c.height }}" style="--ratio: {{ (c.width / c.height) | round(3) }}">{% endset %}
         <span class="client">{{ logo | safe }}</span>
