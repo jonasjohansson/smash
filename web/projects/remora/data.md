@@ -1,0 +1,55 @@
+---
+title: Remora
+date: 2025-04-02
+smash: true
+unlisted: true
+caption: "Remora, through Kurppa Hosk"
+tags: []
+blocks:
+  - type: image
+    src: /projects/remora/cutaway.jpg
+    alt: A black rail car with its side cut away behind a white locomotive, showing yellow tanks, pipes and machinery inside.
+  - type: text
+    content: >-
+      A short animation for Remora, made through Kurppa Hosk: how a car coupled behind a freight
+      locomotive catches the carbon dioxide from its exhaust.
+  - type: video
+    src: /projects/remora/train.mp4
+    poster: /projects/remora/train-poster.jpg
+    ar: 1.777778
+    alt: The camera runs back along a white diesel locomotive to the black Remora car behind it, whose walls fade to show the machinery inside, and a black tanker lorry pulls up alongside.
+  - type: text
+    content: >-
+      Remora, a start-up near Detroit, captures CO2 straight from the exhaust of diesel engines,
+      purifies it and turns it to liquid on board, to be sold on for use in farming and food
+      processing. It began on lorries, and in 2025 it was taking the system to freight rail, with
+      evaluation agreements with Union Pacific and Norfolk Southern.
+  - type: image
+    src: /projects/remora/locomotive.jpg
+    alt: A white diesel locomotive, seen from the front corner, alone against black.
+  - type: image
+    src: /projects/remora/car.jpg
+    alt: The back of the white locomotive and the black car coupled behind it, with a yellow stripe and REMORA in white letters on its side.
+  - type: text
+    content: >-
+      The film tells it in one camera move. It starts at the nose of the locomotive and runs back
+      along it to the black Remora car coupled behind. The car's walls fade away to show the
+      capture equipment inside, then close again as a Remora tanker lorry pulls up alongside.
+  - type: image
+    src: /projects/remora/car-opening.jpg
+    alt: The Remora car's side turning transparent, the yellow equipment inside showing through its panels.
+  - type: image
+    src: /projects/remora/truck-arrives.jpg
+    alt: A black lorry with a tanker trailer and an R on its door pulls up in front of the half-transparent Remora car.
+  - type: image
+    src: /projects/remora/truck.jpg
+    alt: The black tanker lorry parked beside the Remora car, both against black.
+  - type: text
+    content: >-
+      We built the scene in 3D around Remora's own CAD models of the capture car, set it against
+      black, and timed the whole move to twelve seconds.
+  - type: text
+    label: "Credits"
+    fontSize: small
+    content: "Made for Remora, through Kurppa Hosk."
+---
