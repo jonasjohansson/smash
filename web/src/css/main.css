@@ -32,6 +32,7 @@
   --line: rgb(243 239 232 / 0.14);
   --ground: var(--black); /* the projects' ground */
   --tile: #31231a; /* a picture's place while it loads */
+  --over: var(--accent); /* words over a picture: the accent, SMASH yellow on a light ground (main.js) */
   --accent: #f7be04; /* SMASH yellow, back (Jonas, 2026-12-06); the soft warm white tried in its place, #ece5d8, is a palette in the colour tester */
   --page: #1a110b; /* a project's page, darker than the landing's brown (the colour tester can set it, colours.js) */
   --page-tint: 6%; /* how much of the project's own colour it takes */
@@ -315,12 +316,12 @@ body::after {
    2026-12-06 is off: Jonas preferred this), its words running on so a long
    name takes two lines rather than one a word. */
 .pillar-text { position: absolute; z-index: 1; inset: auto 0 0; padding: clamp(14px, 1.3vw, 24px); }
-.pillar-name { display: block; max-width: 9em; font: 400 clamp(32px, 3.4vw, 60px) / 0.92 var(--display); text-transform: uppercase; color: var(--accent); }
+.pillar-name { display: block; max-width: 9em; font: 400 clamp(32px, 3.4vw, 60px) / 0.92 var(--display); text-transform: uppercase; color: var(--over); }
 .pillar-name span { display: inline; }
 /* The whole picture, no shade under the name (landing.njk, is-cut), the
    name in the light accent over it (Jonas, 2026-12-06). */
 .pillars.is-cut .pillar::after { display: none; }
-.pillars.is-cut .pillar-name { color: var(--accent); } /* light again: dark names vanished on dark pictures (Jonas, 2026-12-06) */
+.pillars.is-cut .pillar-name { color: var(--over); } /* light again: dark names vanished on dark pictures (Jonas, 2026-12-06) */
 @media (hover: hover) {
   .pillar:hover { flex-grow: 1.45; }
 }
@@ -415,6 +416,8 @@ body::after {
 /* Balance the visual weight: tall marks get more height than long wordmarks.
    All remain light on the studio's brown, with room around each logo. */
 .client img { display: block; width: auto; max-width: 78%; height: calc(clamp(26px, 3vw, 50px) * pow(var(--ratio, 3) / 3, -0.35)); object-fit: contain; filter: brightness(0) invert(0.95); }
+.is-light { color-scheme: light; }
+.is-light .client img { filter: brightness(0); opacity: 0.85; } /* dark on a light ground */
 @media (max-width: 1100px) {
   .clients-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
@@ -530,7 +533,7 @@ html::-webkit-scrollbar { display: none; }
 .category-projects .tile-media::after { content: ""; position: absolute; z-index: 1; inset: 45% 0 0; background: linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / 0.6)); pointer-events: none; }
 .tile-text { position: absolute; z-index: 2; inset: auto 0 0; display: flex; flex-direction: column; gap: 6px; padding: clamp(14px, 1.3vw, 24px); color: #fff; }
 .category-projects .tile .label { margin: 0; overflow: hidden; font-size: clamp(10px, 0.8vw, 12px); line-height: 1.2; white-space: nowrap; text-overflow: ellipsis; }
-.tile-title { font: 400 clamp(32px, 3.4vw, 60px) / 0.92 var(--display); text-transform: uppercase; color: var(--accent); }
+.tile-title { font: 400 clamp(32px, 3.4vw, 60px) / 0.92 var(--display); text-transform: uppercase; color: var(--over); }
 .category-projects .tile-media { position: relative; aspect-ratio: 1; border-radius: var(--radius); }
 /* A card's first film, over its picture while the pointer is on it (main.js). */
 .tile-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.4s; pointer-events: none; }

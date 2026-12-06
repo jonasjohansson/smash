@@ -8,7 +8,8 @@
 // controls), and the links (each project's own colour, or one for all).
 //
 // main.js starts it on our own machines, and anywhere with ?colours=1 in the
-// address (kept in this browser; ?colours=0 puts it away). The colours are the
+// address (kept in this browser; ?colours=0 puts it away). Dark and Light
+// at the top switch between SMASH's own colours and a light palette to try. The colours are the
 // H panel's own ('smash-mark', main.js's params), so the two never disagree,
 // and they carry from page to page. Copy link gives a link that shows the page
 // in these colours (and the tester with it), without keeping them.
@@ -35,12 +36,21 @@ const STYLE = `
 .ct-panel button { background: none; border: 1px solid #3a3530; color: #8d877f; padding: 5px 9px; font-size: 12px; cursor: pointer; }
 .ct-panel button:hover { color: #efece6; border-color: #efece6; }
 .ct-panel .ct-keys { margin: 0; color: #8d877f; font-size: 11px; }
+.ct-panel .ct-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.ct-panel .ct-seg button { padding: 8px; font-size: 13px; }
+.ct-panel .ct-seg button[aria-pressed="true"] { color: #171513; background: #efece6; border-color: #efece6; }
 .ct-toast { position: fixed; left: 90px; bottom: 12px; z-index: 120; padding: 8px 10px; background: #171513; color: #efece6; border: 1px solid #3a3530; font: 400 12px/1.4 "Neue Montreal", sans-serif; pointer-events: none; }
 `;
 
 const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key) ?? 'null') ?? fallback; } catch { return fallback; } };
 const write = (key, v) => { try { localStorage.setItem(key, JSON.stringify(v)); } catch {} };
 const hex = (c) => /^#[0-9a-f]{6}$/i.test(c ?? '');
+// Light enough for dark text (as main.js's isLight).
+const isLightHex = (c) => {
+  if (!hex(c)) return false;
+  const l = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
+  return (l + 0.05) / 0.05 >= 1.05 / (l + 0.05);
+};
 
 /**
  * Start the tester. `params` and `save` are main.js's (the H panel's colours),
@@ -72,6 +82,7 @@ export function start({ params, save, paint, palettes, usePalette, defaults }) {
   panel.hidden = true;
   const colour = (k, label, note) => `<label class="ct-row"><span>${label}${note ? `<small>${note}</small>` : ''}</span><input type="color" data-k="${k}"></label>`;
   panel.innerHTML = `
+    <div class="ct-seg"><button type="button" data-scheme="dark">Dark</button><button type="button" data-scheme="light">Light</button></div>
     <label><span class="ct-k">Palette (C)</span><select data-k="palette"></select></label>
     ${colour('ground', 'Background', 'the landing and the offerings')}
     ${colour('page', 'Project page', 'its ground, under the tint')}
@@ -97,6 +108,8 @@ export function start({ params, save, paint, palettes, usePalette, defaults }) {
     $('input[data-k="whiteAccent"]').checked = !!params.whiteAccent;
     $('input[data-k="linkOwn"]').checked = params.linkOwn !== false;
     $('input[data-k="link"]').disabled = params.linkOwn !== false;
+    const light = isLightHex(params.ground);
+    panel.querySelectorAll('[data-scheme]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.scheme === 'light') === light)));
   }
   const changed = () => { paint(params); keep(); };
   const setOpen = (open) => {
@@ -125,6 +138,9 @@ export function start({ params, save, paint, palettes, usePalette, defaults }) {
     fill();
   });
   panel.addEventListener('click', async (e) => {
+    // Dark or light at one click: SMASH's own, or the light palette to try.
+    const scheme = e.target.closest('[data-scheme]')?.dataset.scheme;
+    if (scheme) { usePalette(params, scheme === 'light' ? 'light-black' : 'smash'); params.whiteAccent = false; changed(); fill(); return; }
     const act = e.target.closest('[data-a]')?.dataset.a;
     if (act === 'reset') {
       for (const k of ['palette', 'ground', 'ink', 'accent', 'page', 'pageTint', 'linkOwn', 'link', 'whiteAccent']) params[k] = defaults[k];

@@ -130,8 +130,13 @@ const PALETTES = {
   acid: { name: 'Acid', ground: '#1b1f17', ink: '#ece9dc', accent: '#c8f000' },
   ultramarine: { name: 'Ultramarine', ground: '#0f1633', ink: '#eef0f7', accent: '#f7be04' },
   plum: { name: 'Plum', ground: '#221520', ink: '#f5ece6', accent: '#ff8fb1' },
-  paper: { name: 'Paper', ground: '#f3efe8', ink: '#1a1715', accent: '#e2462c' },
-  concrete: { name: 'Concrete', ground: '#d9d6cf', ink: '#161616', accent: '#1f3cff' },
+  paper: { name: 'Paper', ground: '#f3efe8', ink: '#1a1715', accent: '#e2462c', page: '#ebe5da' },
+  concrete: { name: 'Concrete', ground: '#d9d6cf', ink: '#161616', accent: '#1f3cff', page: '#cfccc5' },
+  // Light ones to try against the dark (Jonas, 2026-12-06): a ground, the
+  // text and accent on it, and a project page a shade deeper than the ground.
+  'light-black': { name: 'Light · Paper · Black', ground: '#f3efe8', ink: '#1a1715', accent: '#1a1715', page: '#ebe5da' },
+  'light-yellow': { name: 'Light · Paper · Yellow', ground: '#f3efe8', ink: '#1a1715', accent: '#f7be04', page: '#ebe5da' },
+  'light-white': { name: 'Light · White · Black', ground: '#ffffff', ink: '#111111', accent: '#111111', page: '#f2f2f2' },
   mono: { name: 'Mono', ground: '#000000', ink: '#ffffff', accent: '#ffffff' },
 };
 // A project's page (its own ground, and how much of the project's colour it
@@ -156,7 +161,7 @@ const paletteList = (p) => [
 ];
 function usePalette(p, value) {
   const it = paletteList(p).find((x) => x.value === value);
-  if (it) Object.assign(p, { palette: value, ground: it.ground, ink: it.ink, accent: it.accent });
+  if (it) Object.assign(p, { palette: value, ground: it.ground, ink: it.ink, accent: it.accent, page: it.page ?? PAGE_COLOURS.page });
 }
 function stepPalette(p, dir) {
   const list = paletteList(p);
@@ -176,6 +181,11 @@ function paintGround(p) {
     else root.removeProperty(v);
   }
   const [ground, ink, accent] = ['ground', 'ink', 'accent'].map((k) => (isHex(p?.[k]) ? p[k].toLowerCase() : SMASH_COLOURS[k]));
+  // A light ground: light controls, dark client logos, and SMASH yellow for
+  // the words over pictures (an accent as dark as the text would vanish there).
+  const light = isLight(ground);
+  document.documentElement.classList.toggle('is-light', light);
+  if (light) root.setProperty('--over', '#f7be04'); else root.removeProperty('--over');
   const shown = p?.whiteAccent ? ink : accent;
   const meta = document.querySelectorAll('meta[name="theme-color"]');
   if (ground === SMASH_COLOURS.ground && ink === SMASH_COLOURS.ink && shown === SMASH_COLOURS.accent) {
