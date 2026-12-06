@@ -947,7 +947,9 @@ if (stage && framesEl) {
     const settled = () => {
       if (!landedLogo || !intro) return diveEnd() + innerHeight * 0.2;
       const box = intro.getBoundingClientRect();
-      return Math.max(diveEnd(), box.top + scrollY - (2 * landedLogo.offsetTop + landedLogo.offsetHeight));
+      // (Under the page's top margin only, now the corner logo is off: Jonas,
+      // 2026-12-06, "everything can move up a bit".)
+      return Math.max(diveEnd(), box.top + scrollY - landedLogo.offsetTop);
     };
     // The logo on a project's or an offering's page leads here (/#studio):
     // straight to where a click would have dived to, the studio and its
