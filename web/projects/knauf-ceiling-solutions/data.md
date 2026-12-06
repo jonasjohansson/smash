@@ -13,6 +13,8 @@ credits:
     names: "Ash Reed"
   - role: "Producer"
     names: "Veronica Reed"
+  - role: "3D"
+    names: "Ash Reed"
 blocks:
   - type: image
     src: /projects/knauf-ceiling-solutions/row.jpg

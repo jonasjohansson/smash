@@ -14,6 +14,8 @@ credits:
     names: "Ash Reed"
   - role: "Producer"
     names: "Veronica Reed"
+  - role: "3D and animation"
+    names: "Ash Reed"
 blocks:
   - type: image
     src: /projects/remora/cutaway.jpg

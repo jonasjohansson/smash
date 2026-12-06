@@ -12,6 +12,10 @@ credits:
     names: "Ash Reed"
   - role: "Producer"
     names: "Veronica Reed"
+  - role: "3D"
+    names: "Ash Reed"
+  - role: "Interaction development"
+    names: "Emile Pascoe"
   - role: "Screen graphics"
     names: "Thru Motion"
 blocks:

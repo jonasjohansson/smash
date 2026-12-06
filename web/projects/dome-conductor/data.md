@@ -15,6 +15,8 @@ credits:
     names: "Emile Pascoe, Jonas Johansson"
   - role: "Producer"
     names: "Fredrik Edström"
+  - role: "3D"
+    names: "Ash Reed"
   - role: "Cinematography"
     names: "Oliver Akermo"
   - role: "Photography"

@@ -12,7 +12,7 @@ credits:
     names: "City of Sala"
   - role: "Direction"
     names: "Ash Reed"
-  - role: "Production"
+  - role: "Producer"
     names: "Veronica Reed"
   - role: "Technical direction"
     names: "Jonas Johansson"

@@ -14,6 +14,8 @@ credits:
     names: "Ash Reed"
   - role: "Producer"
     names: "Veronica Reed"
+  - role: "Interaction development"
+    names: "Emile Pascoe"
 blocks:
   - type: image
     src: /projects/klarna-bubbles/station.jpg

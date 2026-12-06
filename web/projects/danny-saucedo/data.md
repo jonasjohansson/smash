@@ -14,7 +14,7 @@ credits:
     names: "Melodifestivalen"
   - role: "Creative direction"
     names: "Ash Reed"
-  - role: "Production"
+  - role: "Producer"
     names: "Veronica Reed"
   - role: "Technical direction"
     names: "Jonas Johansson"

@@ -10,7 +10,7 @@ credits:
     names: "BLINK, Cincinnati, 8 to 11 October 2026"
   - role: "Creative direction"
     names: "Ash Reed"
-  - role: "Production"
+  - role: "Producer"
     names: "Veronica Reed"
   - role: "3D"
     names: "Ash Reed"

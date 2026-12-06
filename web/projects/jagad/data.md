@@ -15,6 +15,8 @@ credits:
     names: "Ash Reed"
   - role: "Producer"
     names: "Veronica Reed"
+  - role: "3D"
+    names: "Ash Reed"
   - role: "Game and real-time visuals"
     names: "Jonas Johansson"
   - role: "Controllers"

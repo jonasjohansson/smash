@@ -10,7 +10,7 @@ credits:
     names: "Surge, Earthling Ed"
   - role: "Direction"
     names: "Ash Reed"
-  - role: "Production"
+  - role: "Producer"
     names: "Veronica Reed"
   - role: "3D"
     names: "Ash Reed"

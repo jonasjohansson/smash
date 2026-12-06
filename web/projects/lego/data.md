@@ -13,6 +13,8 @@ credits:
     names: "Ash Reed"
   - role: "Producer"
     names: "Veronica Reed"
+  - role: "3D and animation"
+    names: "Ash Reed"
   - role: "Film"
     names: "In-store recordings of the installations"
 blocks:

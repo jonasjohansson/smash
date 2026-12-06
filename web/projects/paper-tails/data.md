@@ -14,6 +14,10 @@ credits:
     names: "Ash Reed"
   - role: "Producer"
     names: "Veronica Reed"
+  - role: "3D and animation"
+    names: "Ash Reed"
+  - role: "Unreal Engine"
+    names: "Emile Pascoe"
   - role: "Photography"
     names: "@expiredchickensoup"
 blocks:

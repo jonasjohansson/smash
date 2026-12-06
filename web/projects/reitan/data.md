@@ -12,8 +12,10 @@ credits:
     names: "Liwlig"
   - role: "Creative direction"
     names: "Ash Reed"
-  - role: "Production"
+  - role: "Producer"
     names: "Veronica Reed"
+  - role: "3D"
+    names: "Ash Reed"
   - role: "Visuals for the songs"
     names: "Emile Pascoe"
 blocks:

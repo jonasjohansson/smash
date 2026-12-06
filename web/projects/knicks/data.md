@@ -12,6 +12,10 @@ credits:
     names: "Ash Reed"
   - role: "Producer"
     names: "Veronica Reed"
+  - role: "3D and animation"
+    names: "Ash Reed"
+  - role: "Technical direction"
+    names: "Emile Pascoe"
   - role: "Thanks to"
     names: "Sean Mason and the team at Madison Square Garden Sports Corp."
 blocks:

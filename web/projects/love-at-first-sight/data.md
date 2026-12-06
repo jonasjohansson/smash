@@ -8,7 +8,7 @@ tags: []
 credits:
   - role: "Creative direction"
     names: "Ash Reed"
-  - role: "Production"
+  - role: "Producer"
     names: "Veronica Reed"
   - role: "3D"
     names: "Ash Reed, Veronica Reed"

@@ -15,6 +15,10 @@ credits:
     names: "Ash Reed"
   - role: "Producer"
     names: "Veronica Reed"
+  - role: "3D"
+    names: "Ash Reed"
+  - role: "Unreal Engine"
+    names: "Emile Pascoe"
 blocks:
   - type: image
     src: /projects/imbox/street-shoe.jpg

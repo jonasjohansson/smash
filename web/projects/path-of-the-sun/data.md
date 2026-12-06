@@ -14,6 +14,10 @@ credits:
     names: "Ash Reed"
   - role: "Producer"
     names: "Veronica Reed"
+  - role: "3D"
+    names: "Ash Reed"
+  - role: "Unreal Engine"
+    names: "Emile Pascoe"
   - role: "Film"
     names: "A3 Visual"
 blocks:

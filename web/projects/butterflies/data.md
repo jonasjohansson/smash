@@ -10,6 +10,10 @@ credits:
     names: "Ash Reed"
   - role: "Producer"
     names: "Veronica Reed"
+  - role: "3D"
+    names: "Ash Reed"
+  - role: "Technical direction"
+    names: "Emile Pascoe"
 blocks:
   - type: image
     src: /projects/butterflies/audience.jpg
