@@ -965,6 +965,52 @@ if (stage && framesEl) {
       e.preventDefault();
       glide(Math.ceil(to), tail ? at : 0);
     });
+
+    // A cursor of its own where a click dives in, as on gentilhomme.com: a
+    // plus in the accent that follows the pointer, so the landing says a click
+    // goes on (Jonas, 2026-12-06). With a mouse only; the pointer's own arrow
+    // comes back over links, the studio and once a click would do nothing.
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const plus = Object.assign(document.createElement('div'), { className: 'dive-cursor' });
+      plus.setAttribute('aria-hidden', 'true');
+      document.body.append(plus);
+      const root = document.documentElement;
+      let x = -100, y = -100, px = x, py = y, shown = false, moving = 0;
+      const wouldDive = () => {
+        const at = loopEl ? loopEl.getBoundingClientRect().top + scrollY : Infinity;
+        return scrollY + innerHeight > at || scrollY < settled() - 1;
+      };
+      const show = (on) => {
+        if (on === shown) return;
+        shown = on;
+        plus.classList.toggle('is-on', on);
+        root.classList.toggle('has-dive-cursor', on);
+      };
+      const follow = () => {
+        px += (x - px) * 0.35;
+        py += (y - py) * 0.35;
+        plus.style.transform = `translate(${px}px, ${py}px)`;
+        moving = Math.abs(x - px) + Math.abs(y - py) > 0.3 ? requestAnimationFrame(follow) : 0;
+      };
+      const update = (target) => {
+        const link = target?.closest?.('a, button, input, select, textarea, label, dialog, [role="dialog"]');
+        show(!!target?.closest?.('[data-stage], [data-track], [data-loop]') && (!link || link.matches('[data-stage]')) && wouldDive());
+      };
+      let last = null;
+      addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return show(false);
+        if (!shown) { px = e.clientX; py = e.clientY; } // no glide in from where it was hidden
+        x = e.clientX; y = e.clientY; last = e.target;
+        update(last);
+        if (!moving) moving = requestAnimationFrame(follow);
+      }, { passive: true });
+      // The page moves under a still pointer: whether a click dives changes too.
+      addEventListener('scroll', () => { if (last) update(document.elementFromPoint(x, y)); }, { passive: true });
+      document.addEventListener('pointerleave', () => show(false));
+      addEventListener('blur', () => show(false));
+      addEventListener('pointerdown', () => plus.classList.add('is-down'));
+      addEventListener('pointerup', () => plus.classList.remove('is-down'));
+    }
   }
 
   // On the reel, a click gives it sound (and, with reduced motion, starts it).
