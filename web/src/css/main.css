@@ -263,19 +263,11 @@ body::after {
 .pillar-text { position: absolute; z-index: 1; inset: auto 0 0; padding: clamp(14px, 1.3vw, 24px); }
 .pillar-name { font: 400 clamp(32px, 3.4vw, 60px) / 0.92 var(--display); text-transform: uppercase; color: var(--accent); }
 .pillar-name span { display: block; }
-.pillar-text-ground { display: none; }
-/* Knocked out (landing.njk): a band of the ground at the card's foot, two
-   lines tall on every card, the name cut out of it. The first layer
-   multiplies black with the name in white (the picture stays in the name,
-   black around it), the second screens the ground with the name in black
-   (the ground around it, the picture in it). */
-.pillars.is-knock .pillar { isolation: isolate; }
-.pillars.is-knock .pillar::after { display: none; } /* no shade: the band reads on its own */
-.pillars.is-knock .pillar-text { display: flex; align-items: flex-end; min-height: calc(2 * 0.92 * clamp(32px, 3.4vw, 60px) + 2 * clamp(14px, 1.3vw, 24px)); box-sizing: border-box; }
-.pillars.is-knock .pillar-text:not(.pillar-text-ground) { background: #000; mix-blend-mode: multiply; }
-.pillars.is-knock .pillar-text:not(.pillar-text-ground) .pillar-name { color: #fff; }
-.pillars.is-knock .pillar-text-ground { background: var(--ground); mix-blend-mode: screen; }
-.pillars.is-knock .pillar-text-ground .pillar-name { color: #4a4440; } /* not black: lifts the picture's darks in the letters, so a dark foot still reads */
+/* Cut (landing.njk): the whole picture, and the name in the ground's colour
+   over it, as if cut through the card to the page behind (Jonas,
+   2026-12-06); no shade under it. */
+.pillars.is-cut .pillar::after { display: none; }
+.pillars.is-cut .pillar-name { color: var(--ground); }
 @media (hover: hover) {
   .pillar:hover { flex-grow: 1.45; }
 }

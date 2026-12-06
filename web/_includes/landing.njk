@@ -72,17 +72,14 @@ layout: base.njk
   {# The studio's offerings (categories/): tall pictures side by side, each
      named at its foot and leading to its page, as on gentilhomme.com. One
      hovered widens. #}
-  {# `is-knock`: each name cut out of a band of the ground at the card's foot,
-     the picture showing through the letters (two layers, as the headline's
-     knockout: main.css). Without it, the name in the accent over a shade. #}
-  <div class="row pillars is-knock">
+  {# `is-cut`: the whole picture, the name in the ground's colour over it, as
+     if cut through the card (main.css). Without it, the name in the accent
+     over a shade. #}
+  <div class="row pillars is-cut">
     {% for c in categories %}
     <a class="pillar" href="/{{ c.slug }}/" data-slides="{{ c.slides | join(' ') }}">
       {{ c.picture | safe }}
       <span class="pillar-text">
-        <span class="pillar-name">{% for w in c.words %}<span>{{ w }}</span>{% if not loop.last %} {% endif %}{% endfor %}</span>
-      </span>
-      <span class="pillar-text pillar-text-ground" aria-hidden="true">
         <span class="pillar-name">{% for w in c.words %}<span>{{ w }}</span>{% if not loop.last %} {% endif %}{% endfor %}</span>
       </span>
     </a>
