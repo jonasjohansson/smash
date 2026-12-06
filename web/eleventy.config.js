@@ -64,7 +64,10 @@ async function heroFill(p) {
 }
 
 export default function (config) {
-  config.addPassthroughCopy({ 'src/css': 'css', 'src/fonts': 'fonts', 'src/js': 'js', 'src/CNAME': 'CNAME', 'src/brand': 'brand', 'src/reel': 'reel', 'src/clients': 'clients', 'src/typeface': 'typeface', 'src/identity': 'identity', 'src/identity-cm': 'identity-cm', 'src/typography': 'typography' });
+  config.addPassthroughCopy({ 'src/css': 'css', 'src/fonts': 'fonts', 'src/js': 'js', 'src/CNAME': 'CNAME', 'src/brand': 'brand', 'src/reel': 'reel', 'src/clients': 'clients', 'src/typeface': 'typeface', 'src/identity': 'identity', 'src/identity-cm': 'identity-cm' });
+  // The typography round (its page and the type tester) only on our own machines: its fonts are licensed to the
+  // desktop and kept out of git, so the deploy (CI) builds without it.
+  if (!process.env.CI) config.addPassthroughCopy({ 'src/typography': 'typography' });
   // The videos of the projects on the site, and their poster frames.
   for (const { slug, data } of listed('projects')) {
     for (const b of (data.blocks ?? []).filter((b) => b.type === 'video')) {

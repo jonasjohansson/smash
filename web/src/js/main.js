@@ -34,12 +34,17 @@ const [
   { createFeed, typeface },
 ] = await Promise.all([import(`./mark.js${build}`), import(`./glass.js${build}`), import(`./feed.js${build}`)]);
 
-// The type tester (/typography/tester.js), on every page: the typography
-// round's heading and body faces tried on the site's own text, an Aa button
-// (bottom left) for its panel, T and B to step through them.
-const tester = import(`/typography/tester.js${build}`)
-  .then((m) => m.start())
-  .catch((e) => { console.error('[type tester]', e); return null; });
+// The type tester (/typography/tester.js): the typography round's heading and
+// body faces tried on the site's own text, an Aa button (bottom left) for its
+// panel, T and B to step through them. Only on our own machines: the round's
+// fonts are licensed to the desktop, kept out of the repo and off the live site
+// (2026-12-06).
+const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$|\.local$/.test(location.hostname);
+const tester = LOCAL
+  ? import(`/typography/tester.js${build}`)
+    .then((m) => m.start())
+    .catch((e) => { console.error('[type tester]', e); return null; })
+  : null;
 
 // The site's mark: thinner slots, rounder bends, square ends set further in
 // than mark.js's own (which the identity pages keep).
