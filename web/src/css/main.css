@@ -240,7 +240,7 @@ body::after {
    the logo's height (2200 x 1888) and its margin above and below. */
 .about-first {
   --strip: calc(2 * max(16px, var(--margin), env(safe-area-inset-top)) + clamp(56px, 7vw, 108px) * 1888 / 2200);
-  --about-air: clamp(36px, 4.4vw, 76px); /* over the introduction, and again between it and the cards */
+  --about-air: clamp(52px, 6vw, 100px); /* over the introduction, and again between it and the cards */
   display: flex;
   flex-direction: column;
   height: calc(100svh - var(--strip));
