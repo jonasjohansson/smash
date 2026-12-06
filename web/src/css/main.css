@@ -627,6 +627,13 @@ main > .project ~ .project .has-hero .project-title { padding-top: calc(var(--ro
 .credit { display: contents; }
 .credit dt { color: var(--muted); }
 .credit dd { margin: 0; color: var(--ink); }
+/* A line a role: several names stay on it, never broken onto a second line
+   just for being a second name (Jonas, 2026-12-06); the list takes the page's
+   width for that, on a phone they may wrap. */
+@media (min-width: 721px) {
+  .credits-list { grid-column: 1 / -1; }
+  .credit dd { white-space: nowrap; }
+}
 .credit dd a { text-decoration: underline var(--accent) 2px; text-underline-offset: 0.2em; }
 @media (max-width: 720px) {
   .credits-list { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); gap: 0; }
