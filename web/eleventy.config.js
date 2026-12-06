@@ -61,14 +61,14 @@ async function clientNames(slug) {
 }
 
 /** A project as a card: in its offering's list, and in the index of every project (index.njk). */
-async function cardOf({ slug, title, caption, year, thumb, blocks, tags, category }) {
+async function cardOf({ slug, title, caption, year, thumb, blocks, tags, category, credits: team = [] }) {
   const credits = blocks.filter((b) => b.type === 'credits' || (b.type === 'text' && /^credits$/i.test(b.label ?? '')));
   const lead = blocks.find((b) => b.type === 'text' && !/^credits$/i.test(b.label ?? ''));
   return {
     slug, title, caption, year, cover: thumb,
     // What the index's search looks through: its name, where and for whom,
     // the year, its clients, the names in its credits and its introduction.
-    search: plain([title, caption, year, category, ...(tags ?? []), ...(await clientNames(slug)),
+    search: plain([title, caption, year, category, ...(tags ?? []), ...(await clientNames(slug)), ...team.map((c) => `${c.role} ${c.names}`),
       ...credits.map((b) => (typeof b.content === 'string' ? b.content : JSON.stringify(b.items ?? b.content ?? ''))),
       lead?.content].join(' ').replace(/https?:\S+|[[\]()*_#<>"&]/g, ' ')),
     // Its first film, for its card to play while pointed at (main.js).

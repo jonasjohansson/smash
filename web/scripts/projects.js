@@ -85,6 +85,10 @@ export async function readProjects(root) {
         // index, the strip, the landing) and not indexed: work not to be
         // public yet (Jonas, 2026-12-06).
         unlisted: Boolean(data.unlisted),
+        // Who made it, a line a role: the client and partners, the studio's
+        // team, freelancers (project.njk, at the page's end). `names` may hold
+        // links in markdown.
+        credits: (data.credits ?? []).filter((c) => c?.role && c?.names),
         // The picture on its card, if not its cover (`thumb: file` in data.md;
         // one of its images, so known by its name).
         thumb: (data.thumb && blocks.find((b) => b.type === 'image' && path.basename(b.src) === path.basename(data.thumb))) || cover,

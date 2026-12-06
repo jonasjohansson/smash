@@ -491,7 +491,7 @@ html::-webkit-scrollbar { display: none; }
 /* Tinted a little with the colour of the project being read (its data.md's,
    or its cover's), which main.js sets as --tint while the feed scrolls; the
    change comes slowly, so it is felt more than seen. */
-.project-page { --bg: color-mix(in oklab, var(--ground) 88%, var(--tint, var(--ground))); }
+.project-page { --bg: color-mix(in oklab, #141010 94%, var(--tint, #141010)); } /* darker than the landing's brown, and only a breath of the tint, so the title's picture stands out */
 .project-page, .project-page .project { transition: background-color 1.6s var(--ease); }
 
 /* Every project on the same ground, a line between each (they follow one
@@ -526,11 +526,8 @@ main > .project ~ .project .has-hero .project-title { padding-top: calc(var(--ro
 @supports (text-box: trim-both cap alphabetic) {
   .has-hero .project-title { margin-top: calc(0.7em * (var(--hght, 471) / 471 - 1)); }
 }
-/* Only the picture's darkest parts lifted to a warm grey (lighten, not
-   screen, which washed the whole picture out: Jonas, 2026-12-06), so the
-   letters read against the ground even where the picture is night, and keep
-   the picture's own colour and contrast elsewhere. */
-.has-hero .project-title span { display: inline-block; color: transparent; background: var(--fill) center / cover no-repeat, #3b332d; background-blend-mode: lighten; -webkit-background-clip: text; background-clip: text; }
+/* The title's capitals show the hero picture through them, unaltered. */
+.has-hero .project-title span { display: inline-block; color: transparent; background: var(--fill) center / cover no-repeat; -webkit-background-clip: text; background-clip: text; } /* the picture as it is, nothing lifted or faded (Jonas, 2026-12-06): the darker ground below does the work */
 /* The hero runs edge to edge; everything under it keeps the page's margin,
    pictures on their own, two to a row and beside text alike, with the same
    width again between them (the gutter is the margin). */
@@ -602,6 +599,17 @@ main > .project ~ .project .has-hero .project-title { padding-top: calc(var(--ro
 .credits { margin: 0; padding: 0; list-style: none; font: 400 var(--prose) / 1.16 var(--serif); color: var(--muted); }
 .credits p + p, .credits li + li { margin-top: 0.6em; }
 .credits a { color: var(--ink); }
+/* The credits, a line a role (project.njk): the role muted, the names in the
+   ink, in two columns that line up down the list; one under the other on a phone. */
+.credits-list { grid-column: 1 / span 8; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.45em clamp(20px, 3vw, 56px); margin: 0; font: 400 var(--prose) / 1.2 var(--serif); }
+.credit { display: contents; }
+.credit dt { color: var(--muted); }
+.credit dd { margin: 0; color: var(--ink); }
+.credit dd a { text-decoration: underline var(--accent) 2px; text-underline-offset: 0.2em; }
+@media (max-width: 720px) {
+  .credits-list { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .credit dd { margin-bottom: 0.7em; }
+}
 .project .row-credits { margin-top: calc(var(--row-gap) * 2); }
 .project .row-section + .row-credits { margin-top: var(--prose); } /* with no pictures, they read on from the words */
 .project .row-credits + .row { margin-top: calc(var(--row-gap) * 2); }

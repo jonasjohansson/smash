@@ -67,6 +67,17 @@ eleventyComputed:
   </div>
   {% endfor %}
 
+  {# Its credits, a line a role, the same on every page: the client and
+     partners, the studio's team, freelancers (data.md `credits`). #}
+  {% if p.credits.length %}
+  <div class="row grid project-credits">
+    <dl class="credits-list">
+      {% for c in p.credits %}<div class="credit"><dt>{{ c.role }}</dt><dd>{{ c.names | mdInline | safe }}</dd></div>
+      {% endfor %}
+    </dl>
+  </div>
+  {% endif %}
+
   {% if p.next %}
   <a class="next grid" href="/{{ p.next.slug }}/">
     <span class="next-label">Next project</span>

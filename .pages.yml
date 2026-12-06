@@ -100,6 +100,19 @@ content:
         type: string
         list: true
         hidden: true
+      - name: credits
+        label: Credits
+        type: object
+        list: true
+        description: A line a role, the same on every page. Client and partners first (Client, With, Commissioned by), then the studio (Creative direction, Production, Technical direction, 3D, Real-time...), then freelancers (Music, Sound, Photography...).
+        fields:
+          - name: role
+            label: Role
+            type: string
+          - name: names
+            label: Names
+            type: string
+            description: One or more, with commas. A link in markdown, [Name](https://...), is allowed.
       - name: blocks
         label: Page
         type: block
