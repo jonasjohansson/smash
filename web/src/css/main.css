@@ -440,7 +440,7 @@ html::-webkit-scrollbar { display: none; }
    projects' cards show on the first screen; the introduction flush with the
    name, at the left margin. */
 .category-page .project-hero img { height: 40svh; }
-.category-page .lead { grid-column-start: 1; }
+.offering .lead { grid-column: 1 / span 8; } /* flush left, on its page and where the feed carries it */
 
 /* ---- work index -------------------------------------------------------- */
 
