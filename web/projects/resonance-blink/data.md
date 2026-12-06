@@ -2,7 +2,7 @@
 title: "Resonance, BLINK"
 date: 2026-10-08
 smash: true
-category: immersive-architecture
+category: [immersive-architecture, originals]
 caption: "Interactive projection mapping · YWCA building, Cincinnati"
 tags: []
 credits:

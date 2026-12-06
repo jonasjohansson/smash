@@ -2,7 +2,7 @@
 title: "Love at First Sight"
 date: 2024-12-07
 smash: true
-category: immersive-architecture
+category: [immersive-architecture, originals]
 caption: "Projection mapping · Royal Academy of Fine Arts, Stockholm"
 tags: []
 credits:

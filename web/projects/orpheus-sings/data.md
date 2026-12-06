@@ -73,8 +73,7 @@ blocks:
     alt: A huge face, resting on a hand, appears on the castle and slowly breaks up into flowers that cover every wall.
   - type: text
     content: >-
-      The festival presented the piece as Lyra, after the constellation that the myth says is
-      Orpheus's lyre. It ran from 2 October to 1 November 2026, and 60,000 to 65,000 people walked the
+      It ran from 2 October to 1 November 2026, and 60,000 to 65,000 people walked the festival's
       trail.
   - type: video
     src: /projects/orpheus-sings/watching.mp4

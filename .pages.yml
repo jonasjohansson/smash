@@ -73,6 +73,8 @@ content:
               label: Museums & Exhibitions
             - name: digital-out-of-home
               label: Digital Out-of-Home
+            - name: originals
+              label: Originals
       - name: caption
         label: Caption
         type: string
