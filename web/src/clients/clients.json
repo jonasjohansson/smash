@@ -10,6 +10,11 @@
     "project": "it-welcome-to-derry"
   },
   {
+    "name": "Warner Bros. Discovery",
+    "logo": "/clients/warner-bros-discovery.svg",
+    "project": "jagad"
+  },
+  {
     "name": "Spotify",
     "logo": "/clients/spotify.svg"
   },
@@ -22,6 +27,11 @@
     "logo": "/clients/hm.svg"
   },
   {
+    "name": "Klarna",
+    "logo": "/clients/klarna.svg",
+    "project": "klarna-bubbles"
+  },
+  {
     "name": "Ericsson",
     "logo": "/clients/ericsson.svg",
     "project": "ericsson"
@@ -30,6 +40,26 @@
     "name": "Madison Square Garden",
     "logo": "/clients/madison-square-garden.svg",
     "project": "knicks"
+  },
+  {
+    "name": "WPP Media",
+    "logo": "/clients/wpp-media.svg",
+    "project": "butterflies"
+  },
+  {
+    "name": "Ocean Outdoor",
+    "logo": "/clients/ocean-outdoor.svg",
+    "project": "ocean-labs"
+  },
+  {
+    "name": "Knauf",
+    "logo": "/clients/knauf.svg",
+    "project": "knauf-ceiling-solutions"
+  },
+  {
+    "name": "Reitan Convenience",
+    "logo": "/clients/reitan.svg",
+    "project": "reitan"
   },
   {
     "name": "Kanal 5",
@@ -47,6 +77,11 @@
     "logo": "/clients/melodifestivalen.svg"
   },
   {
+    "name": "DW Akademie",
+    "logo": "/clients/dw-akademie.svg",
+    "project": "methodkit"
+  },
+  {
     "name": "KTH",
     "project": "dome-conductor",
     "logo": "/clients/kth.svg"
@@ -62,11 +97,42 @@
     "logo": "/clients/raoul-wallenberg-academy.svg"
   },
   {
+    "name": "World Jewish Congress",
+    "logo": "/clients/world-jewish-congress.svg",
+    "project": "heroes"
+  },
+  {
     "name": "Nobel Foundation",
     "logo": "/clients/nobel-foundation.svg"
   },
   {
+    "name": "Nobel Prize Museum",
+    "logo": "/clients/nobel-prize-museum.svg",
+    "project": "nobel-calling"
+  },
+  {
+    "name": "Artipelag",
+    "logo": "/clients/artipelag.svg",
+    "project": "forest"
+  },
+  {
+    "name": "Hospital Sant Joan de Déu Barcelona",
+    "logo": "/clients/sant-joan-de-deu.svg",
+    "project": "sjd-childrens-hospital"
+  },
+  {
     "name": "Allt Ljus på Uppsala",
+    "logo": "/clients/allt-ljus-pa-uppsala.png",
     "project": "resonance"
+  },
+  {
+    "name": "Lights in Alingsås",
+    "logo": "/clients/lights-in-alingsas.png",
+    "project": "mythology"
+  },
+  {
+    "name": "LUMA Projection Arts Festival",
+    "logo": "/clients/luma.png",
+    "project": "elemental"
   }
 ]
