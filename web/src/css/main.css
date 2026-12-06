@@ -27,7 +27,7 @@
   --line: rgb(243 239 232 / 0.14);
   --ground: var(--black); /* the projects' ground */
   --tile: #31231a; /* a picture's place while it loads */
-  --accent: #ece5d8; /* a soft warm white, tried in place of SMASH yellow (#f7be04) */
+  --accent: #f7be04; /* SMASH yellow, back (Jonas, 2026-12-06); the soft warm white tried in its place, #ece5d8, is a palette in the colour tester */
   --page: #1a110b; /* a project's page, darker than the landing's brown (the colour tester can set it, colours.js) */
   --page-tint: 6%; /* how much of the project's own colour it takes */
   --on-accent: #111; /* type on the accent */

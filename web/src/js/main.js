@@ -111,11 +111,11 @@ const DIVE_DEFAULTS = {
 // lavender, coral, lime or blue-gray, and a light concrete ground.
 const SOFT_BLACK = '#26272a';
 const BLUE_GRAY = '#b5bec6';
-// (The accent is main.css's soft warm white since 2026-12-06; the yellow is a palette of its own.)
-const SMASH_COLOURS = { ground: '#251a12', ink: '#f3efe8', accent: '#ece5d8' };
+// (SMASH yellow again, 2026-12-06; the soft warm white tried in its place is a palette of its own.)
+const SMASH_COLOURS = { ground: '#251a12', ink: '#f3efe8', accent: '#f7be04' };
 const PALETTES = {
-  smash: { name: 'Brown · Warm white', ...SMASH_COLOURS },
-  'brown-yellow': { name: 'Brown · Yellow', ground: '#251a12', ink: '#f3efe8', accent: '#f7be04' },
+  smash: { name: 'Brown · Yellow', ...SMASH_COLOURS },
+  'brown-white': { name: 'Brown · Warm white', ground: '#251a12', ink: '#f3efe8', accent: '#ece5d8' },
   'gray-lavender': { name: 'Gray · Lavender', ground: SOFT_BLACK, ink: '#e6e8ea', accent: '#a68bfa' },
   'gray-gray': { name: 'Gray · Blue-gray', ground: SOFT_BLACK, ink: '#e6e8ea', accent: BLUE_GRAY },
   'gray-coral': { name: 'Gray · Coral', ground: SOFT_BLACK, ink: '#e6e8ea', accent: '#ef5a43' },
