@@ -4,6 +4,13 @@
    closed by its × or Esc. On a project's page a card goes there as a picture
    on the strip does (main.js). Beside the first offering's name, scrolling
    with it: the ×, alone. #}
+{% macro indexCard(p) %}
+      <a class="tile index-card" href="/{{ p.slug }}/" data-slug="{{ p.slug }}">
+        <span class="tile-media">{{ p.card | safe }}{% if p.preview %}<video class="tile-video" src="{{ p.preview }}" muted loop playsinline preload="none" aria-hidden="true"></video>{% endif %}
+          <span class="tile-text"><span class="tile-title">{{ p.title }}</span></span>
+        </span>
+      </a>
+{% endmacro %}
 <button class="index-logo" type="button" data-index-open aria-label="Index of every project">{% include "logo.svg" %}</button>
 <dialog class="index-sheet" id="index" aria-label="All projects" autofocus>
   {% for c in categories %}
@@ -17,14 +24,17 @@
       {% endif %}
     </div>
     <div class="index-cards">
-      {% for p in c.projects %}
-      <a class="tile index-card" href="/{{ p.slug }}/" data-slug="{{ p.slug }}">
-        <span class="tile-media">{{ p.card | safe }}{% if p.preview %}<video class="tile-video" src="{{ p.preview }}" muted loop playsinline preload="none" aria-hidden="true"></video>{% endif %}
-          <span class="tile-text"><span class="tile-title">{{ p.title }}</span></span>
-        </span>
-      </a>
-      {% endfor %}
+      {% for p in c.projects %}{{ indexCard(p) }}{% endfor %}
     </div>
   </section>
   {% endfor %}
+  {# The work in none of the offerings (eleventy.config.js, more). #}
+  {% if more.length %}
+  <section class="index-group">
+    <div class="index-head"><h2 class="index-name">More work</h2></div>
+    <div class="index-cards">
+      {% for p in more %}{{ indexCard(p) }}{% endfor %}
+    </div>
+  </section>
+  {% endif %}
 </dialog>

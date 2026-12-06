@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  {% if noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
   {# Brown (main.css), the landing yellow; browsers that tint their bars take the same. #}
   <meta name="theme-color" content="{{ themeColor or '#1f1915' }}">
   <meta name="color-scheme" content="dark">

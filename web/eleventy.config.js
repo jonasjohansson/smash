@@ -45,6 +45,18 @@ function heroSrc(p) {
   return hero?.type === 'video' ? (hero.poster ?? p.cover?.src) : (hero?.src ?? p.cover?.src);
 }
 
+/** A project as a card: in its offering's list, and in the index of every project (index.njk). */
+async function cardOf({ slug, title, caption, year, thumb, blocks }) {
+  return {
+    slug, title, caption, year, cover: thumb,
+    // Its first film, for its card to play while pointed at (main.js).
+    preview: blocks.find((b) => b.type === 'video')?.src ?? null,
+    // Its card in the index, made here: async shortcodes render nothing
+    // inside includes.
+    card: thumb ? await image(thumb.src, thumb.alt ?? '', '(max-width: 720px) 50vw, 17vw') : '',
+  };
+}
+
 /** The picture a project's title is filled with: its hero's. */
 async function heroFill(p) {
   const src = heroSrc(p);
@@ -81,8 +93,9 @@ export default function (config) {
     // next of them. Shared, it shows its card's picture and the start of its
     // introduction.
     const offerings = readCategories('categories').map((c) => c.slug);
-    const of = (slug) => projects.filter((q) => q.category === slug);
-    const from = (list, p) => { const i = list.indexOf(p); return [...list.slice(i), ...list.slice(0, i)]; };
+    const shown = projects.filter((q) => !q.unlisted); // an unlisted one is in no other's round
+    const of = (slug) => shown.filter((q) => q.category === slug);
+    const from = (list, p) => { const i = list.indexOf(p); return i < 0 ? [p, ...list] : [...list.slice(i), ...list.slice(0, i)]; };
     // For the strip of every project at the foot of a project's page
     // (strip.js): its card's picture, small, and its first film.
     const thumbs = Object.fromEntries(await Promise.all(projects.map(async (p) => [p.slug, {
@@ -91,7 +104,10 @@ export default function (config) {
     }])));
     return Promise.all(projects.map(async (p, i) => {
       const at = offerings.indexOf(p.category);
-      const round = at < 0 ? from(projects, p)
+      // Unlisted: itself, then the offerings' projects; in no offering (More
+      // work in the index): itself, then every one listed.
+      const round = p.unlisted ? [p, ...offerings.flatMap(of)]
+        : at < 0 ? from(shown, p)
         : [...from(of(p.category), p), ...[...offerings.slice(at + 1), ...offerings.slice(0, at)].flatMap(of)];
       const next = round[1] ?? null;
       return {
@@ -109,7 +125,7 @@ export default function (config) {
   config.addGlobalData('frames', async () => {
     const projects = await readProjects('projects');
     const frames = [];
-    for (const p of projects) {
+    for (const p of projects.filter((q) => !q.unlisted)) {
       const src = heroSrc(p);
       if (!src) continue;
       frames.push({
@@ -122,7 +138,7 @@ export default function (config) {
     return frames;
   });
   config.addGlobalData('poster', async () => {
-    const projects = await readProjects('projects');
+    const projects = (await readProjects('projects')).filter((p) => !p.unlisted);
     const first = projects.filter((p) => p.featured).sort((a, b) => a.featured - b.featured)[0]
       ?? projects.find((p) => p.cover?.ar > 1.2) ?? projects[0];
     // Shared, the landing (and any page without a picture of its own) shows
@@ -133,10 +149,10 @@ export default function (config) {
   // The studio's offerings (categories/): under its introduction on the
   // landing, a tall picture each, leading to its own page with its projects.
   config.addGlobalData('categories', async () => {
-    const projects = await readProjects('projects');
+    const projects = (await readProjects('projects')).filter((p) => !p.unlisted);
     const categories = readCategories('categories');
     for (const p of projects) {
-      if (!categories.some((c) => c.slug === p.category)) console.warn(`[smash] ${p.slug} is in no category ('${p.category ?? ''}'), so on no category page`);
+      if (p.category && !categories.some((c) => c.slug === p.category)) console.warn(`[smash] ${p.slug}'s category '${p.category}' is no offering, so it is under More work`);
     }
     return Promise.all(categories.map(async (c) => {
       // `project/file`, or its path on the site (/projects/project/file).
@@ -151,14 +167,7 @@ export default function (config) {
         words: c.name.split(' '),
         hero: { src: block.src, alt: block.alt ?? '' },
         picture: await image(block.src, block.alt ?? '', `(max-width: 720px) ${Math.ceil(125 * ar)}vw, ${Math.ceil(100 * ar)}vh`),
-        projects: await Promise.all(projects.filter((p) => p.category === c.slug).map(async ({ slug, title, caption, year, thumb, blocks }) => ({
-          slug, title, caption, year, cover: thumb,
-          // Its first film, for its card to play while pointed at (main.js).
-          preview: blocks.find((b) => b.type === 'video')?.src ?? null,
-          // Its card in the index of every project (index.njk), made here:
-          // async shortcodes render nothing inside includes.
-          card: thumb ? await image(thumb.src, thumb.alt ?? '', '(max-width: 720px) 50vw, 17vw') : '',
-        }))),
+        projects: await Promise.all(projects.filter((p) => p.category === c.slug).map(cardOf)),
         // Its projects' card pictures, to go by in its card on the landing
         // while pointed at (main.js).
         slides: await Promise.all(projects.filter((p) => p.category === c.slug && p.thumb).map((p) => imageSrc(p.thumb.src, 1280, 'webp'))),
@@ -166,6 +175,13 @@ export default function (config) {
         description: summary(c.intro), og: await ogImage(block.src, { mark: true }),
       };
     }));
+  });
+  // The work in none of the offerings (no category: films, stills), listed
+  // in the index after them, under More work (index.njk).
+  config.addGlobalData('more', async () => {
+    const projects = (await readProjects('projects')).filter((p) => !p.unlisted);
+    const offerings = readCategories('categories').map((c) => c.slug);
+    return Promise.all(projects.filter((p) => !offerings.includes(p.category)).map(cardOf));
   });
   // The people in the studio (team/team.json), each with a portrait from
   // team/, in black and white (main.css).
@@ -196,7 +212,7 @@ export default function (config) {
   config.addGlobalData('build', build);
   config.addGlobalData('site', { url: 'https://new.smash.studio', name: 'SMASH' });
   config.addGlobalData('featured', async () =>
-    (await readProjects('projects')).filter((p) => p.featured).sort((a, b) => a.featured - b.featured));
+    (await readProjects('projects')).filter((p) => p.featured && !p.unlisted).sort((a, b) => a.featured - b.featured));
 
   return {
     dir: { input: 'pages', includes: '../_includes', data: '../_data', output: 'dist' },

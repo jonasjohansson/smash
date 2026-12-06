@@ -81,6 +81,10 @@ export async function readProjects(root) {
         caption: data.caption ?? null, // who it was for, or where: the small line over the introduction
         category: data.category ?? null, // which of the studio's offerings (categories/)
         smash: Boolean(data.smash), // made by the studio: its page reads words first, then pictures (compose.js)
+        // At its own address, for meetings, but listed nowhere (offerings, the
+        // index, the strip, the landing) and not indexed: work not to be
+        // public yet (Jonas, 2026-12-06).
+        unlisted: Boolean(data.unlisted),
         // The picture on its card, if not its cover (`thumb: file` in data.md;
         // one of its images, so known by its name).
         thumb: (data.thumb && blocks.find((b) => b.type === 'image' && path.basename(b.src) === path.basename(data.thumb))) || cover,

@@ -54,10 +54,14 @@ content:
         label: On the site
         type: boolean
         description: Off for the projects kept here from Jonas's own portfolio.
+      - name: unlisted
+        label: Unlisted
+        type: boolean
+        description: On its own address, to show in meetings, but listed nowhere (offerings, index, landing) and not indexed. For work not to be public yet.
       - name: category
         label: Offering
         type: select
-        description: Its offering's page lists it. A new offering needs adding here too.
+        description: Its offering's page lists it; left empty, the index lists it under More work. A new offering needs adding here too.
         options:
           values:
             - name: experience-design

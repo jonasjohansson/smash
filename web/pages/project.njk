@@ -14,6 +14,7 @@ eleventyComputed:
   description: "{{ p.description | safe }}"
   ogImage: "{{ p.og }}"
   tint: "{{ p.color }}"
+  noindex: "{{ 'unlisted' if p.unlisted }}"
 ---
 {# Scrolled to its end, the page carries on into the next project of its
    offering, round all of them, then into the other offerings' projects, the
