@@ -3,7 +3,7 @@ title: "Love at First Sight"
 date: 2024-12-07
 smash: true
 category: immersive-architecture
-caption: "Royal Academy of Fine Arts, Stockholm"
+caption: "Projection mapping · Royal Academy of Fine Arts, Stockholm"
 tags: []
 credits:
   - role: "Creative direction"
@@ -34,24 +34,28 @@ blocks:
     alt: "Projected windows, figures and broken stone cover the three walls around the steps of the Royal Academy of Fine Arts at night."
   - type: text
     content: >-
-      A projection on three walls of the Royal Academy of Fine Arts in Stockholm, made for Nobel
-      Week Lights 2024.
+      Two lovers are pushed and pulled by chance across three walls of Stockholm's Royal Academy
+      of Fine Arts, losing and finding each other.
   - type: image
     src: /projects/love-at-first-sight/water.jpg
     alt: "Across the dark water, the lit facade of the Academy shines white between its neighbours, with people along the quay."
   - type: text
     content: >-
-      What web of coincidences brings us to where we are today? The piece is based on the poem of
-      the same name by Wisława Szymborska, who received the Nobel Prize in Literature in 1996. In it,
-      two people are sure a sudden passion brought them together, unaware that chance had been
-      playing with them for years.
+      Love at First Sight was made for
+      [Nobel Week Lights](https://www.nobelprizemuseum.se/en/nobel-week-lights/previous-editions/festival-2024/love-at-first-sight/)
+      and shown from 7 to 15 December 2024 on the Royal Academy of Fine Arts, in the palace on
+      Fredsgatan that has been its home since 1780. It covered the three walls around the steps,
+      and could be seen from across the water.
   - type: image
     src: /projects/love-at-first-sight/crowd.jpg
     alt: "A crowd gathers on the pavement beside the Academy, its facade covered in projected white stone and figures."
   - type: text
     content: >-
-      For us the question was personal: Veronica and Ash, who run SMASH, first met on these steps
-      twelve years earlier.
+      What web of coincidences brings us to where we are today? We built the piece on the poem of
+      the same name by Wisława Szymborska, who received the Nobel Prize in Literature in 1996. In it,
+      two people are sure a sudden passion brought them together, unaware that chance had been
+      playing with them for years. For us the question was personal: Veronica and Ash, who run
+      SMASH, first met on these steps twelve years earlier.
   - type: video
     src: /projects/love-at-first-sight/crowd.mp4
     poster: /projects/love-at-first-sight/crowd-poster.jpg
@@ -59,25 +63,22 @@ blocks:
     alt: "People in winter coats stand in front of the facade while small orange figures appear in its windows."
   - type: text
     content: >-
-      On the building, two lovers are pushed and pulled by chance: they pass each other in windows,
-      lose each other over the rooftops and meet again, while pieces of the wall come loose and float
-      around them. People watched from the pavement and the steps during
-      [Nobel Week Lights](https://www.nobelprizemuseum.se/en/nobel-week-lights/previous-editions/festival-2024/love-at-first-sight/),
-      from 7 to 15 December 2024.
+      On the building the two pass each other in windows, lose each other over the rooftops and
+      meet again, while pieces of the wall come loose and float around them. The piece follows the
+      poem through a street, staircases and doors where they almost brush past each other, a mirror
+      world, and a dream they share. People stop on the pavement, climb the steps and look up; a
+      child in a red snowsuit watches with a woman crouched beside her.
   - type: image
     src: /projects/love-at-first-sight/stairs.jpg
     alt: "Seen from the side, white staircases drawn over the facade climb between the windows of the Academy."
   - type: text
     content: >-
-      The piece follows the poem through a street, staircases and doors where the two almost brush
-      past each other, a mirror world, and a dream they share. The building stays mostly black and
-      white; the two dancers move through it in warm orange.
+      The building stays mostly black and white, and the lovers move through it in warm orange.
+      They move like people because they are: two dancers, recorded in motion capture with
+      Skellefteå Science City and Arctic Game.
   - type: image
     src: /projects/love-at-first-sight/dancers.jpg
     alt: "Dancing figures in orange light among floating pieces of wall, drawn over the facade."
-  - type: text
-    content: >-
-      The dancers were recorded with motion capture, with Skellefteå Science City and Arctic Game.
   - type: image
     src: /projects/love-at-first-sight/portal.jpg
     alt: "At the top of the steps, the Academy's doorway framed in glowing orange, with fiery shapes on the walls either side."

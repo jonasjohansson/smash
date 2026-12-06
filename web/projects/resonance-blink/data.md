@@ -3,7 +3,7 @@ title: "Resonance, BLINK"
 date: 2026-10-08
 smash: true
 category: immersive-architecture
-caption: "YWCA building, Cincinnati"
+caption: "Interactive projection mapping · YWCA building, Cincinnati"
 tags: []
 credits:
   - role: "Shown"
@@ -23,7 +23,9 @@ blocks:
     src: /projects/resonance-blink/facade.jpg
     alt: Waves of purple and green light climb the brick facade of the YWCA building, with some of the windows outlined in purple.
   - type: text
-    content: For four nights in October, people in Cincinnati sent waves of colour up the YWCA building by stepping on pads in front of it.
+    content: >-
+      Four pads in front of Cincinnati's YWCA building let passers-by send waves of colour and
+      music up its brick facade.
   - type: image
     src: /projects/resonance-blink/city.jpg
     alt: Cincinnati from the air at night, with the YWCA building lit in green, pink and orange and crowds filling the street beside it.
@@ -34,25 +36,31 @@ blocks:
     alt: The projection on its own, in the shape of the building. Purple, blue, orange and green waves start at the bottom and spread upwards around the windows.
   - type: text
     content: >-
-      BLINK is the largest public art event in the US: more than 90 artists, spread across
-      Cincinnati and Northern Kentucky over four nights. Resonance played on the YWCA building
-      from 7 to 11 each evening.
+      BLINK is the largest public art event in the US: more than 90 artists across Cincinnati
+      and Northern Kentucky, over four nights from 8 to 11 October 2026. It was our first time
+      there. Resonance was given the YWCA building and played from 7 to 11 each evening, with
+      the festival's crowds filling the street beside it.
   - type: text
     content: >-
-      There were four pads, each with a colour of its own. A step on one sent a ripple of that
-      colour over the facade and added a part to the music. When all four were active, the
-      building reached a crescendo of light and sound. The piece has no beginning and no end.
-      It plays for as long as people keep stepping, and the crescendo only comes when strangers
-      work together.
+      We first made Resonance for [Uppsala Town Hall](/resonance/) in 2024, from a thought about
+      the ocean and the countless small forces that shape it, our own among them. For BLINK we
+      kept the thought and reworked the rest for a new building: the projection, the sound and
+      the interaction.
+  - type: text
+    content: >-
+      Each pad has a colour of its own. A step on one sends a wave of that colour up from the
+      foot of the building and around its windows, and adds a part to the music. When all four
+      are active, the building reaches a crescendo of light and sound. The piece has no
+      beginning and no end. It plays for as long as people keep stepping, and the crescendo only
+      comes when strangers work together.
   - type: image
     src: /projects/resonance-blink/artists.jpg
     alt: Ashley Reed and Emile Pascoe with their arms around each other in front of the lit building, two of the glowing pads behind them.
   - type: text
     content: >-
-      Resonance was first made for [Uppsala Town Hall](/resonance/) in 2024. For BLINK we
-      reworked the projection, the sound and the interaction for a new building, and fitted the
-      waves to the YWCA's facade window by window. The visuals run live in Unreal Engine, so
-      they answer each step at once. We also rebuilt the pads, with new frames and new neon.
+      The facade answers each step at once: the visuals run live in Unreal Engine, and we fitted
+      the waves to the YWCA's facade window by window. We also rebuilt the pads for the trip,
+      with new frames and new neon.
   - type: image
     src: /projects/resonance-blink/neon.jpg
     alt: Someone kneels on a pad and fixes its glowing orange tube with a screwdriver.

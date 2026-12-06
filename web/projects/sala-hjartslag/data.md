@@ -3,7 +3,7 @@ title: Sala Hjärtslag
 date: 2024-01-01
 smash: true
 category: immersive-architecture
-caption: "City of Sala"
+caption: "Projection mapping · Sala Sparbank, Sala"
 color: '#962d00'
 tags:
   - mapping
@@ -33,26 +33,28 @@ blocks:
     src: /projects/sala-hjartslag/01.jpg
     alt: An illuminated face and warm architectural forms are projected across a curved building facade at night.
   - type: text
-    content: Projection mapping 400 years of Sala's history onto a curved facade.
+    content: >-
+      Sala's guardian spirit, Estrid, tells 400 years of the town's history in ten minutes,
+      through paper landscapes that seem cut into a curved facade.
   - type: text
     content: >-
-      Sala received its city charter from [Gustav II
+      Sala, known for its silver mine, received its city charter from [Gustav II
       Adolf](https://en.wikipedia.org/wiki/Gustavus_Adolphus_of_Sweden) in 1624. The town
       opened its 400th year with Nattljus & Vinterskimmer, a light festival from 1 to 7 January
-      2024, and Sala Sparbank, a partner in the jubilee, gave the festival this piece. We came
-      up with the idea, shaped the story and designed the look.
+      2024, and Sala Sparbank, a partner in the jubilee, gave the festival this piece, projected
+      on the curved corner of the bank's building near the square.
   - type: text
     content: >-
-      Estrid, Sala's guardian spirit, tells the story in ten minutes. It plays out in paper
-      landscapes that seem cut into the corner of the building, after the paper dioramas of old:
-      a paper miner walks through the mine, and 3D-scanned landmarks stand among places that
-      people in Sala told us about.
+      We came up with the idea, shaped the story and designed the look. It comes from the paper
+      dioramas of old, so the corner of a bank turns into a moonlit paper theatre. The landscapes
+      mix 3D-scanned landmarks with places that people in Sala told us about.
   - type: text
     content: >-
-      The projection covered the curved corner of Sala Sparbank's building near the square, and
-      people gathered just outside to watch. A curved surface is hard to map, and the week was
-      cold, between minus 15 and minus 20 degrees. The festival showed 17 works and counted
-      15,000 to 20,000 visits.
+      Estrid narrates. A paper miner walks through the mine, and the curved wall seems to open
+      into depth: a curved surface is hard to map, so we built the scenes to read from where
+      people stand. They gathered just outside to watch, in a week when the cold held between
+      minus 15 and minus 20 degrees. The festival showed 17 works and counted 15,000 to 20,000
+      visits.
   - type: video
     src: /projects/sala-hjartslag/miner.mp4
     poster: /projects/sala-hjartslag/miner-poster.jpg

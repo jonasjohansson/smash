@@ -3,7 +3,7 @@ title: Resonance
 date: 2024-11-08
 smash: true
 category: immersive-architecture
-caption: "Uppsala Town Hall"
+caption: "Interactive projection mapping · Uppsala Town Hall"
 color: '#4f0396'
 tags:
   - mapping
@@ -27,7 +27,9 @@ blocks:
     src: /projects/resonance/01.jpg
     alt: Purple, blue and green projections cover Uppsala Town Hall while people gather around a controller in the square.
   - type: text
-    content: Interactive projection mapping on Uppsala Town Hall, where the public could paint the facade in colour.
+    content: >-
+      Four pads in the square send waves of colour and music across Uppsala Town Hall, and only
+      all four together bring on the finale.
   - type: video
     src: /projects/resonance/aerial.mp4
     poster: /projects/resonance/aerial-poster.jpg
@@ -38,17 +40,24 @@ blocks:
     alt: A small child stands on the green pad and three people on the others, the facade behind them streaked with pink, white and blue.
   - type: text
     content: >-
-      We wanted a piece that the young and the old would both want to play. Resonance began
-      with the ocean, a fragile system shaped by countless small forces, our own among them.
-      One person can set a ripple going. When many act together, the waves grow into something
+      Resonance was made for Allt Ljus på Uppsala, the city's light festival, which ran from 8 to
+      24 November 2024 around the question of a sustainable future and a society for all. Its
+      stage was the Town Hall, a late-modernist building left unfinished in 1964 and completed
+      almost sixty years later, and the square in front of it.
+  - type: text
+    content: >-
+      We wanted something the young and the old would both want to play, and we started from
+      the ocean: a fragile system shaped by countless small forces, our own among them. One
+      person can set a ripple going. When many act together, the waves grow into something
       greater.
   - type: text
     content: >-
-      For Allt Ljus på Uppsala, from 8 to 24 November 2024, four touch pads stood in the main
-      square in front of the Town Hall, each with its own colour and its own part of the music.
-      A step on a pad sent a ripple of its colour across an ocean scene on the facade and
-      brought its part in. Only when all four were pressed at once did the final sequence of
-      light and music play out, so the people on the square had to do it together.
+      Each pad has its own colour and its own part of the music. Step on one and a ripple of
+      that colour runs over an ocean scene on the facade, and its part joins in. Children hop
+      from pad to pad in winter clothes and bicycle helmets while their parents watch; someone in
+      a long coat dances across the pads. Only when all four are pressed at once does the final
+      sequence of light and music play out, so the square has to do it together. It played
+      every evening from four to ten, for seventeen days.
   - type: video
     src: /projects/resonance/pads.mp4
     poster: /projects/resonance/pads-poster.jpg
@@ -59,11 +68,12 @@ blocks:
     alt: Four people on the four pads, green, orange, blue and pink, and the whole facade above them flooded in gold, pink and green.
   - type: text
     content: >-
-      The pads were built to take snow, rain, frost and a great deal of jumping, with lights
-      inside and [Arduino](https://www.arduino.cc/) boards feeding the [Unreal
-      Engine](https://www.unrealengine.com/) project over USB. The facade was drone-scanned
-      for a digital replica, and we tested the projection on a laser-cut scale model of the
-      building.
+      The facade answers each step as it lands. The pads were built to take snow, rain, frost and
+      a great deal of jumping, with lights inside; we drone-scanned the building for a digital
+      replica and tested the projection on a laser-cut scale model. The tools:
+      [Arduino](https://www.arduino.cc/) boards in the pads, wired over USB into an [Unreal
+      Engine](https://www.unrealengine.com/) project. In 2026 Resonance travelled to
+      [BLINK](/resonance-blink/) in Cincinnati, refitted to a new building.
   - type: image
     src: /projects/resonance/02.jpg
     alt: Someone in a long coat dances across the pads, the facade behind lit in orange, white and purple.
@@ -72,10 +82,6 @@ blocks:
     poster: /projects/resonance/children-poster.jpg
     ar: 1.777778
     alt: Children in winter clothes and a bicycle helmet stand and hop on the pads while parents watch from the square.
-  - type: text
-    content: >-
-      In 2026 Resonance travelled to [BLINK](/resonance-blink/) in Cincinnati, refitted to a
-      new building.
   - type: image
     src: /projects/resonance/looking-up.jpg
     size: half-left

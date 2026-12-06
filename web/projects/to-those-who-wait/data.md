@@ -3,7 +3,7 @@ title: "To Those Who Wait"
 date: 2026-11-06
 smash: true
 category: immersive-architecture
-caption: "Uppsala Konsert & Kongress"
+caption: "Laser game · Uppsala Konsert & Kongress"
 tags: []
 credits:
   - role: "With"
@@ -24,11 +24,17 @@ blocks:
     alt: "Uppsala Konsert & Kongress at night with thin orange and green laser lines running down its panels, a crowd watching from the square."
   - type: text
     content: >-
-      A laser game on the facade of Uppsala Konsert & Kongress, played with one button on the
-      square. Shown at Allt ljus på Uppsala, 6 to 22 November 2026.
+      A laser game plays across the facade of Uppsala Konsert & Kongress for a crowd that shares
+      one button and has to learn to wait.
   - type: image
     src: /projects/to-those-who-wait/button.jpg
     alt: "Two people in winter clothes at the glowing blue button on the snowy square, with blue laser lines on the building in front of them."
+  - type: text
+    content: >-
+      Allt ljus på Uppsala ran from 6 to 22 November 2026, with 13 works across the city centre.
+      Ours was made in collaboration with Uppsala Konsert & Kongress, with support from Uppsala
+      University and Akademiska Hus, for the concert hall itself: Henning Larsen's crystal-like
+      building of 2007 on Vaksala torg.
   - type: text
     content: >-
       The festival's theme that year was courage and patience, "Mod. Tålamod" in Swedish. We
@@ -36,22 +42,18 @@ blocks:
       wait. We wanted people to feel the theme rather than read about it.
   - type: text
     content: >-
-      The lasers and the music built up through the levels, and to get to the next one you had
-      to wait and press at the right moment. If someone pressed too early, the lines turned red,
-      fell apart and it started over. Anyone on the square could press, so the crowd had to hold
-      back together.
+      Anyone on the square can press. The lasers and the music build up through the levels, and
+      to reach the next one someone has to wait and press at the right moment. Press too early
+      and the lines turn red, fall apart and the game starts over, so the crowd holds back
+      together. It begins with vertical lines. Then two hands play the building like a piano, the
+      facade turns into a room in perspective, and in the last level stick figures dance until it
+      ends in fireworks.
   - type: text
     content: >-
-      It began with vertical lines. Then two hands played the building like a piano, the facade
-      turned into a room in perspective, and in the last level stick figures danced until it
-      ended in fireworks.
-  - type: text
-    content: >-
-      Eight laser projectors stood in a container on the square and drew across the facade's
-      panels and windows. The button was a metre of truss with a spiral of neon inside and a
-      white dome on top to press, and it changed colour with the game. It was one of 13 works in
-      the festival, made in collaboration with Uppsala Konsert & Kongress, with support from
-      Uppsala University and Akademiska Hus.
+      Everything answers to a single press. The button is a metre of truss with a spiral of neon
+      inside and a white dome on top, and it changes colour with the game. Eight laser projectors
+      in a container on the square draw across the facade's panels and windows, to music by
+      Alexander Wallin.
   - type: video
     src: /projects/to-those-who-wait/film.mp4
     poster: /projects/to-those-who-wait/film-poster.jpg
