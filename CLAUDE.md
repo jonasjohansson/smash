@@ -2,7 +2,7 @@
 
 ## Context
 
-This repository is the SMASH website and identity, live at https://new.smash.studio. It is public: no client
+This repository is the SMASH website and identity, live at https://smash.studio. It is public: no client
 papers, budgets, unreleased work or private notes in it.
 
 - `web/`: the site (Eleventy; `npm run dev`). A push to `main` deploys it.

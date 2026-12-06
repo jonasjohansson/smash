@@ -266,7 +266,7 @@ export default function (config) {
   // cache (GitHub Pages lets them be kept for ten minutes).
   const build = Date.now().toString(36);
   config.addGlobalData('build', build);
-  config.addGlobalData('site', { url: 'https://new.smash.studio', name: 'SMASH' });
+  config.addGlobalData('site', { url: 'https://smash.studio', name: 'SMASH' });
   config.addGlobalData('featured', async () =>
     (await readProjects('projects')).filter((p) => p.featured && !p.unlisted).sort((a, b) => a.featured - b.featured));
 
