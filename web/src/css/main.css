@@ -255,7 +255,25 @@ body::after {
   min-height: max(560px, calc(100svh - var(--strip))); /* a screen at least; taller since the words stand under the headline */
   /* Its top edge fades from nothing into the ground, so the picture runs
      into the page as it slides up over it (Jonas, 2026-12-06). */
-  background: linear-gradient(to bottom, transparent, var(--ground) calc(var(--about-air) * 1.5)) no-repeat, transparent;
+  /* eased (a scrim curve), long, so there is no edge to see */
+  --fade: clamp(180px, 34svh, 420px);
+  background: linear-gradient(to bottom,
+    transparent 0,
+    color-mix(in srgb, var(--ground) 1.3%, transparent) calc(var(--fade) * 0.081),
+    color-mix(in srgb, var(--ground) 4.9%, transparent) calc(var(--fade) * 0.155),
+    color-mix(in srgb, var(--ground) 10.4%, transparent) calc(var(--fade) * 0.225),
+    color-mix(in srgb, var(--ground) 17.5%, transparent) calc(var(--fade) * 0.29),
+    color-mix(in srgb, var(--ground) 25.9%, transparent) calc(var(--fade) * 0.353),
+    color-mix(in srgb, var(--ground) 35.2%, transparent) calc(var(--fade) * 0.412),
+    color-mix(in srgb, var(--ground) 45%, transparent) calc(var(--fade) * 0.471),
+    color-mix(in srgb, var(--ground) 55%, transparent) calc(var(--fade) * 0.529),
+    color-mix(in srgb, var(--ground) 64.8%, transparent) calc(var(--fade) * 0.588),
+    color-mix(in srgb, var(--ground) 74.1%, transparent) calc(var(--fade) * 0.647),
+    color-mix(in srgb, var(--ground) 82.5%, transparent) calc(var(--fade) * 0.71),
+    color-mix(in srgb, var(--ground) 89.6%, transparent) calc(var(--fade) * 0.775),
+    color-mix(in srgb, var(--ground) 95.1%, transparent) calc(var(--fade) * 0.845),
+    color-mix(in srgb, var(--ground) 98.7%, transparent) calc(var(--fade) * 0.919),
+    var(--ground) var(--fade));
 }
 .about-first > .row.pillars { flex: 1 1 auto; min-height: clamp(320px, 44svh, 680px); margin-top: 0; padding-top: calc(var(--about-air) * 1.6); padding-bottom: var(--margin); } /* more air under the introduction's buttons than over its headline */
 .about-first .pillar { height: auto; }
