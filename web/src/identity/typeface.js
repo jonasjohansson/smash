@@ -130,9 +130,46 @@ export const HTML = `
     </div>
   </section>`;
 
-/** The sliders set the tester's axes; the marks follow the page's Pixel switch. */
+/**
+ * One set of sliders for the typeface and the live mark (lab.js), both ways: the weight is the width of the
+ * slots (the mark's thickness), the crossbar the mark's crossbar, the roundness its corners, the width its
+ * spread. Measured from the font, in the mark's units (its block 472 tall): the slot of an H 40.5 at weight 100,
+ * 20.2 at 500 (the mark's 20), 5.4 at 900; the crossbar's centre CRSB % of the block down from its top.
+ */
+const SLOT = [[100, 40.5], [500, 20.2], [900, 5.4]];
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+const between = (pts, x) => { // piecewise straight through pts (x rising)
+  if (x <= pts[0][0]) return pts[0][1];
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0] = pts[i - 1]; const [x1, y1] = pts[i];
+    if (x <= x1) return y0 + (y1 - y0) * (x - x0) / (x1 - x0);
+  }
+  return pts.at(-1)[1];
+};
+const BLOCK = 472;
+export const toMark = (a) => ({
+  stroke: +between(SLOT, a.wght).toFixed(1),
+  crossbar: +((a.CRSB / 100) * BLOCK).toFixed(1),
+  corner: +(a.ROND / 10).toFixed(1),
+  columns: +clamp(a.wdth / 100, 0.5, 1.12).toFixed(3),
+});
+export const fromMark = (m) => ({
+  wght: Math.round(between(SLOT.map(([w, s]) => [s, w]).reverse(), m.stroke)),
+  CRSB: Math.round(clamp((m.crossbar / BLOCK) * 100, 27, 73)),
+  ROND: Math.round(clamp(m.corner * 10, 0, 100)),
+  wdth: Math.round(clamp(m.columns * 100, 70, 175)),
+});
+
+/**
+ * The sliders set the tester's axes, and the live mark's measures with them; the mark's set them back. The
+ * marks follow the page's Pixel switch, and so do the letters: in pixels, their corners square (roundness 0).
+ */
 export function mount(section) {
   const inputs = [...section.querySelectorAll('[data-axis]')];
+  const byAxis = Object.fromEntries(inputs.map((i) => [i.dataset.axis, i]));
+  const axes = () => Object.fromEntries(inputs.map((i) => [i.dataset.axis, Number(i.value)]));
+  let applying = false; // the mark's measures coming in: not sent back out
+  const tell = () => { if (!applying) document.dispatchEvent(new CustomEvent('identity-type-axes', { detail: toMark(axes()) })); };
   const set = (input) => {
     section.style.setProperty(`--${input.dataset.axis}`, input.value);
     input.previousElementSibling.value = input.value;
@@ -140,16 +177,29 @@ export function mount(section) {
   // The switches: the stylistic set and the joins, on or off.
   const switches = [...section.querySelectorAll('[data-feature]')];
   const feature = (box) => section.style.setProperty(`--${box.dataset.feature}`, box.checked ? 1 : 0);
-  const onInput = (e) => { if (e.target.dataset?.axis) set(e.target); else if (e.target.dataset?.feature) feature(e.target); };
+  const onInput = (e) => {
+    if (e.target.dataset?.axis) { set(e.target); tell(); } else if (e.target.dataset?.feature) feature(e.target);
+  };
   const reset = () => {
     for (const input of inputs) { input.value = input.defaultValue; set(input); }
     for (const box of switches) { box.checked = box.defaultChecked; feature(box); }
+    tell();
   };
   section.addEventListener('input', onInput);
   section.querySelector('.tf-reset').addEventListener('click', reset);
+  const fromLab = (e) => {
+    applying = true;
+    for (const [tag, v] of Object.entries(fromMark(e.detail))) { byAxis[tag].value = v; set(byAxis[tag]); }
+    applying = false;
+  };
+  document.addEventListener('identity-mark-measures', fromLab);
+  let roundBefore = null; // the roundness to go back to when the pixels go
   const draw = () => {
     const pixel = Number(document.body.dataset.pixel) || 0;
     for (const el of section.querySelectorAll('.ty-mk[data-mk]')) el.innerHTML = original[{ symbol: 'symbol', side: 'sTurned' }[el.dataset.mk]]({ pixel });
+    const round = byAxis.ROND;
+    if (pixel && roundBefore === null) { roundBefore = round.value; round.value = 0; set(round); tell(); }
+    else if (!pixel && roundBefore !== null) { round.value = roundBefore; roundBefore = null; set(round); tell(); }
   };
   if (Number(document.body.dataset.pixel)) draw();
   document.addEventListener('identity-pixel', draw);
@@ -157,6 +207,10 @@ export function mount(section) {
     ready: document.fonts.load('100px SMASH').then(() => true, () => true),
     pause() {},
     resume() {},
-    destroy() { section.removeEventListener('input', onInput); document.removeEventListener('identity-pixel', draw); },
+    destroy() {
+      section.removeEventListener('input', onInput);
+      document.removeEventListener('identity-pixel', draw);
+      document.removeEventListener('identity-mark-measures', fromLab);
+    },
   };
 }

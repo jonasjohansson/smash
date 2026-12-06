@@ -140,12 +140,27 @@ export function mountLab(section, { panel = true, settings = null } = {}) {
     .then(() => ext?.ready)
     .then(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
 
+  // One set of sliders with the typeface (typeface.js), on the identity page (not the deck): its axes move the
+  // mark's thickness, crossbar, corners and spread, and those, moved here, move its axes.
+  const LINKED = ['stroke', 'crossbar', 'corner', 'columns'];
+  let applying = false; // the typeface's axes coming in: not sent back out
+  const fromType = (e) => {
+    Object.assign(params, e.detail);
+    draw(); keep();
+    applying = true; pane?.refresh(); applying = false;
+  };
+  if (!settings) document.addEventListener('identity-type-axes', fromType);
+  const tellType = () => {
+    if (applying || settings) return;
+    document.dispatchEvent(new CustomEvent('identity-mark-measures', { detail: Object.fromEntries(LINKED.map((k) => [k, params[k]])) }));
+  };
+
   let pane = null;
   let PaneClass = null;
   function buildPane() {
     if (destroyed || !PaneClass) return;
     pane = new PaneClass({ container: section.querySelector('.lab-panel'), title: 'SMASH mark' });
-    const change = () => { draw(); keep(); };
+    const change = () => { draw(); keep(); tellType(); };
     const look = pane.addFolder({ title: 'Look' });
     look.addBinding(params, 'renderer', { label: 'view', options: { '2D': 'flat', '3D': '3d' } });
     look.addBinding(params, 'light', { label: 'black on white' });
@@ -242,6 +257,7 @@ export function mountLab(section, { panel = true, settings = null } = {}) {
     resume() { paused = false; ext?.resume(); move(); },
     destroy() {
       destroyed = true;
+      document.removeEventListener('identity-type-axes', fromType);
       cancelAnimationFrame(raf);
       ro.disconnect();
       pane?.dispose();
