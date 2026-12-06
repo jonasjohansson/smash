@@ -598,6 +598,10 @@ main > .project ~ .project .has-hero .project-title { padding-top: calc(var(--ro
 /* The introduction with as much air under it as over it. */
 .project .project-lead, .project .project-lead + .row { margin-top: calc(var(--row-gap) * 1.6); }
 .project .project-lead + .row.row-section { margin-top: var(--prose); } /* the words after it read on from it */
+/* A text beside a picture is one of the pictures' rows: as far from the
+   pictures before and after it as they are from each other (Jonas, 2026-12-06). */
+.project :is(.row-full, .row-group) + .row-split,
+.project .row-split + :is(.row-full, .row-group) { margin-top: var(--gutter); }
 /* A text beside a picture of its own (compose.js), level with its top, in the
    next column, held off the picture by a little air of its own. */
 .row-split { align-items: start; }
