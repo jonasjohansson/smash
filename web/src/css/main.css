@@ -532,7 +532,7 @@ html::-webkit-scrollbar { display: none; }
    spaced out: that would undo the typeface's joined forms. Its box cut to the
    capitals; wide air over it, so a new project reads as one, less under. */
 .project-page .has-hero { display: flex; flex-direction: column; }
-.has-hero .project-title { padding: var(--margin) var(--margin) 0; font: 400 calc(clamp(150px, 57.14svh, 740px) * var(--fit, 1)) / 0.9 "SMASH", var(--display); font-variation-settings: "wght" 720, "wdth" var(--wdth, 100), "HGHT" var(--hght, 471); text-align: center; text-transform: uppercase; white-space: nowrap; text-box: trim-both cap alphabetic; }
+.has-hero .project-title { padding: var(--margin) var(--margin) 0; font: 400 calc(clamp(150px, 57.14svh, 740px) * var(--fit, 1)) / 0.9 "SMASH", var(--display); font-variation-settings: "wght" 720, "wdth" var(--wdth, 100), "HGHT" var(--hght, 471); text-align: left; text-transform: uppercase; white-space: nowrap; text-box: trim-both cap alphabetic; }
 /* Placed and as tall as an offering's picture through the mark: from the
    page's margin at the top, its capitals 40svh (0.7 of the size above). In
    the feed, a project after another has wide air over its title still. */
@@ -543,7 +543,7 @@ main > .project ~ .project .has-hero .project-title { padding-top: calc(var(--ro
   .has-hero .project-title { margin-top: calc(0.7em * (var(--hght, 471) / 471 - 1)); }
 }
 /* The title's capitals show the hero picture through them, unaltered. */
-.has-hero .project-title span { display: inline-block; color: transparent; background: var(--fill) center / cover no-repeat; -webkit-background-clip: text; background-clip: text; } /* the picture as it is, nothing lifted or faded (Jonas, 2026-12-06): the darker ground below does the work */
+.has-hero .project-title span { display: inline-block; margin-left: calc(var(--wdth, 100) * -0.00009em); /* the first letter's side bearing (9 units in 1000 at wdth 100), so its edge meets the text's */ color: transparent; background: var(--fill) center / cover no-repeat; -webkit-background-clip: text; background-clip: text; } /* the picture as it is, nothing lifted or faded (Jonas, 2026-12-06): the darker ground below does the work */
 /* The hero runs edge to edge; everything under it keeps the page's margin,
    pictures on their own, two to a row and beside text alike, with the same
    width again between them (the gutter is the margin). */

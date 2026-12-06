@@ -1168,8 +1168,13 @@ function fitTitle(h1) {
   style.removeProperty('--hght');
   const pad = getComputedStyle(h1);
   const room = h1.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight);
-  // At width w: how much the size must grow to fill the line, and the HGHT that keeps the capitals to the band.
-  const fit = (w) => { style.setProperty('--wdth', w); return room / words.getBoundingClientRect().width; };
+  const size = parseFloat(pad.fontSize);
+  // At width w: how much the size must grow for the letters themselves (not
+  // their side bearings, 0.00019 em per unit of wdth on the two ends together,
+  // measured from the font) to fill the line, and the HGHT that keeps the
+  // capitals to the band. main.css pulls the line left by the first bearing,
+  // so the letters line up with the text under them (Jonas, 2026-12-06).
+  const fit = (w) => { style.setProperty('--wdth', w); return room / (words.getBoundingClientRect().width - 0.00019 * w * size); };
   const hght = (w) => 471 / fit(w);
   const [lowest, highest] = HEIGHT_AXIS;
   let w = 100;
