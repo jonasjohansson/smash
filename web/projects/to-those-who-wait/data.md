@@ -8,6 +8,10 @@ tags: []
 credits:
   - role: "With"
     names: "Uppsala Konsert & Kongress, Scenteknik, Laserimage"
+  - role: "Creative direction"
+    names: "Ash Reed"
+  - role: "Producer"
+    names: "Veronica Reed"
   - role: "Laser show and button"
     names: "Jonas Johansson"
   - role: "Music"

@@ -104,7 +104,7 @@ content:
         label: Credits
         type: object
         list: true
-        description: A line a role, the same on every page. Client and partners first (Client, With, Commissioned by), then the studio (Creative direction, Production, Technical direction, 3D, Real-time...), then freelancers (Music, Sound, Photography...).
+        description: A line a role, the same on every page. Client and partners first (Client, With, Commissioned by), then the studio (Creative direction, Producer, Technical direction, 3D, Real-time...), then freelancers (Music, Sound, Photography...).
         fields:
           - name: role
             label: Role

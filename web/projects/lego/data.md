@@ -9,6 +9,10 @@ tags: []
 credits:
   - role: "Client"
     names: "Motion Mapping, for LEGO stores"
+  - role: "Creative direction"
+    names: "Ash Reed"
+  - role: "Producer"
+    names: "Veronica Reed"
   - role: "Film"
     names: "In-store recordings of the installations"
 blocks:

@@ -8,6 +8,10 @@ tags: []
 credits:
   - role: "Client"
     names: "[Lights in Alingsås](https://www.lightsinalingsas.se/en/)"
+  - role: "Creative direction"
+    names: "Ash Reed"
+  - role: "Producer"
+    names: "Veronica Reed"
   - role: "Photography and film of the wall"
     names: "Patrik Gunnar Helin"
   - role: "Other films and pictures"

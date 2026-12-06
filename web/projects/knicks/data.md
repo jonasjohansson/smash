@@ -8,6 +8,10 @@ tags: []
 credits:
   - role: "Client"
     names: "Madison Square Garden"
+  - role: "Creative direction"
+    names: "Ash Reed"
+  - role: "Producer"
+    names: "Veronica Reed"
   - role: "Thanks to"
     names: "Sean Mason and the team at Madison Square Garden Sports Corp."
 blocks:

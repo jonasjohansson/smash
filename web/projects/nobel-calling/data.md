@@ -5,6 +5,11 @@ smash: true
 category: experience-design
 caption: "Nobel Prize Museum, Stockholm"
 tags: []
+credits:
+  - role: "Creative direction"
+    names: "Ash Reed"
+  - role: "Producer"
+    names: "Veronica Reed"
 blocks:
   - type: image
     src: /projects/nobel-calling/audience.jpg

@@ -9,9 +9,11 @@ tags:
 credits:
   - role: "Client"
     names: "Tekniska museet, KTH"
+  - role: "Creative direction"
+    names: "Ash Reed"
   - role: "Development"
     names: "Emile Pascoe, Jonas Johansson"
-  - role: "Production"
+  - role: "Producer"
     names: "Fredrik Edström"
   - role: "Cinematography"
     names: "Oliver Akermo"

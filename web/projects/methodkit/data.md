@@ -9,6 +9,10 @@ credits:
     names: "MethodKit"
   - role: "With"
     names: "DW Akademie (MethodKit for Podcasts)"
+  - role: "Creative direction"
+    names: "Ash Reed"
+  - role: "Producer"
+    names: "Veronica Reed"
 blocks:
   - type: image
     src: /projects/methodkit/table.jpg

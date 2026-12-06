@@ -8,6 +8,10 @@ tags: []
 credits:
   - role: "With"
     names: "CLAY Experience Design Studio"
+  - role: "Creative direction"
+    names: "Ash Reed"
+  - role: "Producer"
+    names: "Veronica Reed"
 blocks:
   - type: image
     src: /projects/woods/pines.jpg

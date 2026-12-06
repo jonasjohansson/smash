@@ -5,6 +5,11 @@ smash: true
 category: experience-design
 caption: "Värmlands Museum, Karlstad"
 tags: []
+credits:
+  - role: "Creative direction"
+    names: "Ash Reed"
+  - role: "Producer"
+    names: "Veronica Reed"
 blocks:
   - type: image
     src: /projects/varmlands-museum/globe.jpg

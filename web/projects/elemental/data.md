@@ -10,6 +10,10 @@ credits:
     names: "LUMA Projection Arts Festival, Downtown by Chef Jay"
   - role: "Partners"
     names: "Lightact, Show Sage, Panasonic"
+  - role: "Creative direction"
+    names: "Ash Reed"
+  - role: "Producer"
+    names: "Veronica Reed"
   - role: "Photography and film"
     names: "Tice"
 blocks:

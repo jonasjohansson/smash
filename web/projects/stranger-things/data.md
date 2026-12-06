@@ -10,6 +10,10 @@ credits:
     names: "Netflix"
   - role: "With"
     names: "Ocean Outdoor"
+  - role: "Creative direction"
+    names: "Ash Reed"
+  - role: "Producer"
+    names: "Veronica Reed"
 blocks:
   - type: image
     src: /projects/stranger-things/sveavagen.jpg

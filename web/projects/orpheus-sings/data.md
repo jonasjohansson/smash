@@ -10,6 +10,10 @@ credits:
     names: "[Lights in Alingsås](https://lightsinalingsas.se/)"
   - role: "Shown"
     names: "2 October to 1 November 2026"
+  - role: "Creative direction"
+    names: "Ash Reed"
+  - role: "Producer"
+    names: "Veronica Reed"
   - role: "Photography and film"
     names: "Lights in Alingsås, SMASH"
 blocks:

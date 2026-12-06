@@ -8,6 +8,10 @@ tags: []
 credits:
   - role: "Client"
     names: "Ocean Labs, Ocean Outdoor"
+  - role: "Creative direction"
+    names: "Ash Reed"
+  - role: "Producer"
+    names: "Veronica Reed"
 blocks:
   - type: image
     src: /projects/ocean-labs/copy.jpg

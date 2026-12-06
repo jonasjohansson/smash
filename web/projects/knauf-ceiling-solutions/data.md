@@ -9,6 +9,10 @@ credits:
     names: "Knauf Ceiling Solutions"
   - role: "With"
     names: "Very Good Looking"
+  - role: "Creative direction"
+    names: "Ash Reed"
+  - role: "Producer"
+    names: "Veronica Reed"
 blocks:
   - type: image
     src: /projects/knauf-ceiling-solutions/row.jpg

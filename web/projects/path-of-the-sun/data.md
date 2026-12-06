@@ -10,6 +10,10 @@ credits:
     names: "The East Cut"
   - role: "With"
     names: "A3 Visual"
+  - role: "Creative direction"
+    names: "Ash Reed"
+  - role: "Producer"
+    names: "Veronica Reed"
   - role: "Film"
     names: "A3 Visual"
 blocks:

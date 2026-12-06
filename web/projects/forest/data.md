@@ -8,6 +8,10 @@ tags: []
 credits:
   - role: "With"
     names: "Centas AB"
+  - role: "Creative direction"
+    names: "Ash Reed"
+  - role: "Producer"
+    names: "Veronica Reed"
   - role: "Photography and film"
     names: "SMASH"
 blocks:

@@ -10,6 +10,10 @@ credits:
     names: "Remora"
   - role: "With"
     names: "Kurppa Hosk"
+  - role: "Creative direction"
+    names: "Ash Reed"
+  - role: "Producer"
+    names: "Veronica Reed"
 blocks:
   - type: image
     src: /projects/remora/cutaway.jpg

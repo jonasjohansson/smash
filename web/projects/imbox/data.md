@@ -11,6 +11,10 @@ credits:
     names: "IMBOX Protection"
   - role: "With"
     names: "Wavemaker Denmark"
+  - role: "Creative direction"
+    names: "Ash Reed"
+  - role: "Producer"
+    names: "Veronica Reed"
 blocks:
   - type: image
     src: /projects/imbox/street-shoe.jpg

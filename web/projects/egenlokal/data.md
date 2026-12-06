@@ -7,6 +7,10 @@ tags: []
 credits:
   - role: "Client"
     names: "[EgenLokal](https://www.egenlokal.se/)"
+  - role: "Creative direction"
+    names: "Ash Reed"
+  - role: "Producer"
+    names: "Veronica Reed"
 blocks:
   - type: image
     src: /projects/egenlokal/units.jpg

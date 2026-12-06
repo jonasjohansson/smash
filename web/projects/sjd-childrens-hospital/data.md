@@ -8,6 +8,10 @@ tags: []
 credits:
   - role: "With"
     names: "Domestic Data Streamers, Jocabola"
+  - role: "Creative direction"
+    names: "Ash Reed"
+  - role: "Producer"
+    names: "Veronica Reed"
 blocks:
   - type: image
     src: /projects/sjd-childrens-hospital/room.jpg

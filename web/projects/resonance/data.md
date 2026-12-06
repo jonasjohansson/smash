@@ -10,7 +10,9 @@ tags:
 credits:
   - role: "Client"
     names: "[Allt Ljus på Uppsala](https://alltljuspauppsala.se/)"
-  - role: "Production"
+  - role: "Creative direction"
+    names: "Ash Reed"
+  - role: "Producer"
     names: "Veronica Reed"
   - role: "3D"
     names: "Ash Reed"

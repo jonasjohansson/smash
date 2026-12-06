@@ -8,6 +8,10 @@ tags: []
 credits:
   - role: "With"
     names: "Gracias Grecia, Fil Studio"
+  - role: "Creative direction"
+    names: "Ash Reed"
+  - role: "Producer"
+    names: "Veronica Reed"
   - role: "Screen graphics"
     names: "Thru Motion"
 blocks:

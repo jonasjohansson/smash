@@ -10,6 +10,10 @@ tags:
 credits:
   - role: "Commissioned by"
     names: "[World Jewish Congress](https://www.worldjewishcongress.org/), [Raoul Wallenberg Academy](https://rwacademy.se/), [Nobel Week Lights](https://nobelweeklights.se/)"
+  - role: "Creative direction"
+    names: "Ash Reed"
+  - role: "Producer"
+    names: "Veronica Reed"
   - role: "Projection mapping"
     names: "Jonas Johansson"
   - role: "Music"

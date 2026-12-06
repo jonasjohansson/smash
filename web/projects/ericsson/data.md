@@ -8,6 +8,10 @@ tags: []
 credits:
   - role: "Client"
     names: "Ericsson"
+  - role: "Creative direction"
+    names: "Ash Reed"
+  - role: "Producer"
+    names: "Veronica Reed"
 blocks:
   - type: image
     src: /projects/ericsson/stand.jpg

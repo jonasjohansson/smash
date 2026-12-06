@@ -10,6 +10,10 @@ credits:
     names: "Downtown SF"
   - role: "With"
     names: "A3 Visual"
+  - role: "Creative direction"
+    names: "Ash Reed"
+  - role: "Producer"
+    names: "Veronica Reed"
   - role: "Photography"
     names: "@expiredchickensoup"
 blocks:
