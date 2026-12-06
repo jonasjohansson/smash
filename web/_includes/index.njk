@@ -24,7 +24,8 @@
     <button class="index-close" type="button" data-index-close aria-label="Close">×</button>
   </div>
   <div class="index-cards">
-    {% for c in categories %}{% for p in c.projects %}{{ indexCard(p, c.slug) }}{% endfor %}{% endfor %}
+    {# Once each, under the first of its offerings (eleventy.config.js, home). #}
+    {% for c in categories %}{% for p in c.projects %}{% if p.home %}{{ indexCard(p, c.slug) }}{% endif %}{% endfor %}{% endfor %}
     {# The work in none of the offerings (eleventy.config.js, more). #}
     {% for p in more %}{{ indexCard(p, 'more') }}{% endfor %}
   </div>

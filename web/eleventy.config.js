@@ -220,7 +220,13 @@ export default function (config) {
         words: c.name.replace(/ & /g, ' &\u00a0').split(' '),
         hero: { src: block.src, alt: block.alt ?? '' },
         picture: await image(block.src, block.alt ?? '', `(max-width: 720px) ${Math.ceil(125 * ar)}vw, ${Math.ceil(100 * ar)}vh`),
-        projects: await Promise.all(projects.filter((p) => p.categories.includes(c.slug)).map(cardOf)),
+        // Each with `home` where this is the first of its offerings: the index
+        // shows a project once, there, though it may sit in several (Jonas,
+        // 2026-12-07: "some projects show twice"); its search still finds it
+        // by any of them.
+        projects: await Promise.all(projects.filter((p) => p.categories.includes(c.slug)).map(async (p) => ({
+          ...(await cardOf(p)), home: p.categories.find((k) => categories.some((o) => o.slug === k)) === c.slug,
+        }))),
         // Its projects' card pictures, to go by in its card on the landing
         // while pointed at (main.js).
         slides: await Promise.all(projects.filter((p) => p.categories.includes(c.slug) && p.thumb && !p.unlisted).map((p) => imageSrc(p.thumb.src, 1280, 'webp'))),
