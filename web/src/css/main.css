@@ -562,6 +562,12 @@ main > .project ~ .project .has-hero .project-title { padding-top: calc(var(--ro
 /* On a project's page, the words flush with the left margin, as an
    offering's introduction is. */
 .project .lead { grid-column: 1 / span 8; }
+/* On a large screen the text grows no wider than one picture of a row of two
+   (half the page, less half a gutter), however wide the screen (Jonas,
+   2026-12-06): the type has stopped growing there, so the lines would run on. */
+@media (min-width: 1600px) {
+  .project :is(.lead, .cell-text, .credits-list) { max-width: calc((100vw - 2 * var(--margin) - var(--gutter)) / 2); }
+}
 /* A small line in capitals over a text, as on gentilhomme.com. */
 .label { margin: 0 0 clamp(14px, 1.7vw, 26px); font: 400 clamp(11px, 1.04vw, 15px) / 1 var(--font); text-transform: uppercase; }
 .lead p + p { margin-top: 0.8em; }
