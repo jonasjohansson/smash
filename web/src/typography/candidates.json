@@ -913,6 +913,63 @@
  ],
  "body": [
   {
+   "id": "austin",
+   "name": "Austin",
+   "kind": "Scotch serif, display cut",
+   "round": 4,
+   "note": "Jonas, 2026-12-06",
+   "library": {
+    "dir": "Serif/Austin",
+    "files": {
+     "400": "Austin-Roman.otf",
+     "400i": "Austin-Italic.otf",
+     "300": "Austin-Light.otf"
+    }
+   },
+   "google": {
+    "family": "Newsreader",
+    "css2": "Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800"
+   }
+  },
+  {
+   "id": "austin-news-deck",
+   "name": "Austin News Deck",
+   "kind": "Scotch serif, for large text",
+   "round": 4,
+   "note": "Jonas, 2026-12-06",
+   "library": {
+    "dir": "Serif/Austin",
+    "files": {
+     "400": "AustinNewsDeck-Roman.otf",
+     "400i": "AustinNewsDeck-Italic.otf",
+     "600": "AustinNewsDeck-Semibold.otf"
+    }
+   },
+   "google": {
+    "family": "Newsreader",
+    "css2": "Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800"
+   }
+  },
+  {
+   "id": "austin-text",
+   "name": "Austin Text",
+   "kind": "Scotch serif, for text",
+   "round": 4,
+   "note": "Jonas, 2026-12-06: the full family, tried in place of Neue Montreal",
+   "library": {
+    "dir": "Serif/Austin",
+    "files": {
+     "400": "AustinText-Roman.otf",
+     "400i": "AustinText-Italic.otf",
+     "600": "AustinText-Semibold.otf"
+    }
+   },
+   "google": {
+    "family": "Newsreader",
+    "css2": "Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800"
+   }
+  },
+  {
    "id": "neue-montreal",
    "name": "Neue Montreal",
    "kind": "Grotesk",
