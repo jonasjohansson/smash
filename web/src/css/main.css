@@ -694,6 +694,9 @@ main > .project ~ .project::before { content: ""; position: absolute; top: 0; le
   .credit dd { margin-bottom: 0.7em; }
 }
 .project .row-credits { margin-top: calc(var(--row-gap) * 2); }
+/* The credits as far under the last picture as over the rule that ends the
+   project (its padding-bottom), so they sit evenly between the two (Jonas, 2026-12-06). */
+.project > .project-credits { margin-top: calc(var(--row-gap) * 2); }
 .project .row-section + .row-credits { margin-top: var(--prose); } /* with no pictures, they read on from the words */
 .project .row-credits + .row { margin-top: calc(var(--row-gap) * 2); }
 

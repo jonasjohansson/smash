@@ -36,8 +36,17 @@ blocks:
       production. We created the exhibition with the museum: a large globe under lines of light in a
       dark room, and interactive stations, some physical, some digital.
   - type: image
+    src: /projects/varmlands-museum/entrance.jpg
+    alt: "A visitor walks towards the doors of Framtidslabbet, the Future Lab, past the museum's stairwell."
+  - type: image
     src: /projects/varmlands-museum/planet.jpg
     alt: "A large violet globe in a dark room, with lines of white light above it."
+  - type: image
+    src: /projects/varmlands-museum/order.jpg
+    alt: "A visitor picks a burger on the tall ordering screen of the food station."
+  - type: image
+    src: /projects/varmlands-museum/jumps.jpg
+    alt: "The food station's screen counts the jumps, 108 of them, with burgers stacked behind the number."
   - type: video
     src: /projects/varmlands-museum/burgers.mp4
     poster: /projects/varmlands-museum/burgers-poster.jpg
@@ -48,4 +57,8 @@ blocks:
       At the food station visitors order a burger and jump to get it. Every jump stands for the same
       amount of carbon dioxide, so a soya burger gives many more burgers than a beef one, and they
       all rain down on the screen.
+  - type: image
+    src: /projects/varmlands-museum/climate-station.jpg
+    alt: "A tablet at a station in the dark room shows a town in 3D with a temperature reading over it."
+    size: half-left
 ---
