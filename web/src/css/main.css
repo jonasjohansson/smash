@@ -219,7 +219,7 @@ body::after {
 .about-intro-wrap > .about-intro:last-child { position: relative; }
 .about-intro-wrap > .about-intro:last-child .about-head { color: transparent; }
 /* Plain (landing.njk): the headline in SMASH yellow on the ground. */
-.about-intro-wrap.is-plain { background: var(--ground); }
+.about-intro-wrap.is-plain { background: none; } /* the screen's own ground, faded at its top (.about-first) */
 /* Knocked out, the screen of the intro and the offerings lets the picture
    through where the headline's letters are: the knockout layers are the
    intro's ground, the cards' row has its own. */
@@ -253,7 +253,9 @@ body::after {
   display: flex;
   flex-direction: column;
   min-height: max(560px, calc(100svh - var(--strip))); /* a screen at least; taller since the words stand under the headline */
-  background: var(--ground);
+  /* Its top edge fades from nothing into the ground, so the picture runs
+     into the page as it slides up over it (Jonas, 2026-12-06). */
+  background: linear-gradient(to bottom, transparent, var(--ground) calc(var(--about-air) * 1.5)) no-repeat, transparent;
 }
 .about-first > .row.pillars { flex: 1 1 auto; min-height: clamp(320px, 44svh, 680px); margin-top: 0; padding-top: calc(var(--about-air) * 1.6); padding-bottom: var(--margin); } /* more air under the introduction's buttons than over its headline */
 .about-first .pillar { height: auto; }
