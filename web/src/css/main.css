@@ -554,7 +554,10 @@ main > .project ~ .project .has-hero .project-title { padding-top: calc(var(--ro
 /* A text beside a picture of its own (compose.js), level with its top, in the
    next column, held off the picture by a little air of its own. */
 .row-split { align-items: start; }
-.row-split .cell-text { padding-inline: clamp(16px, 3vw, 56px); }
+/* The air only on the side that faces the picture, so a text on the left
+   stands at the margin, in line with the texts above it. */
+.row-split .cell-text:first-child { padding-right: clamp(16px, 3vw, 56px); }
+.row-split .cell-text:last-child { padding-left: clamp(16px, 3vw, 56px); }
 /* No row of pictures taller than the screen: side by side, or one alone, it
    narrows, centred, until its height fits (--sum, the pictures' proportions
    added up, and --n of them, from compose.js). Tall portraits stay viewable. */
