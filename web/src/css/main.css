@@ -22,8 +22,7 @@
   --logo-w: clamp(48px, 5.2vw, 80px); /* the SMASH logo in the corner (index.njk), which opens the index */
   /* A dark, warm brown with light text, in light and dark mode alike (the H
      panel can set another, ?palette= too); SMASH yellow round the mark on the
-     landing. The gray and lavender of October 2026, after CM.SUPPLY's round 4,
-     are kept as ?palette=gray-lavender. */
+     landing. */
   color-scheme: dark;
   --black: #251a12; /* a richer brown than the greyish #1f1915 (Jonas, 2026-12-06) */
   --bg: var(--black);

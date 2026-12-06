@@ -105,26 +105,14 @@ const DIVE_DEFAULTS = {
 // and ?palette=<name> in the address picks one and keeps it (?palette=smash
 // goes back). And the film grain over it all, stronger on the ground than over
 // the mark.
-// SMASH's own is the brown and yellow again (2026-12-05, Jonas: the branding
-// from before it went closer to CM.SUPPLY's). The grays of 2026-10-14, after a
-// reference of the S H blocks, are kept to try: a charcoal (SOFT_BLACK) with
-// lavender, coral, lime or blue-gray, and a light concrete ground.
-const SOFT_BLACK = '#26272a';
-const BLUE_GRAY = '#b5bec6';
+// SMASH's own is the brown and yellow again (2026-12-05, Jonas). The grays of
+// the CM.SUPPLY period (charcoal and concrete with lavender, coral, lime or
+// blue-gray) were taken out on 2026-12-06 (Jonas).
 // (SMASH yellow again, 2026-12-06; the soft warm white tried in its place is a palette of its own.)
 const SMASH_COLOURS = { ground: '#251a12', ink: '#f3efe8', accent: '#f7be04' };
 const PALETTES = {
   smash: { name: 'Brown · Yellow', ...SMASH_COLOURS },
   'brown-white': { name: 'Brown · Warm white', ground: '#251a12', ink: '#f3efe8', accent: '#ece5d8' },
-  'gray-lavender': { name: 'Gray · Lavender', ground: SOFT_BLACK, ink: '#e6e8ea', accent: '#a68bfa' },
-  'gray-gray': { name: 'Gray · Blue-gray', ground: SOFT_BLACK, ink: '#e6e8ea', accent: BLUE_GRAY },
-  'gray-coral': { name: 'Gray · Coral', ground: SOFT_BLACK, ink: '#e6e8ea', accent: '#ef5a43' },
-  'gray-lime': { name: 'Gray · Lime', ground: SOFT_BLACK, ink: '#e6e8ea', accent: '#a8f46a' },
-  'gray-steel': { name: 'Gray · Blue-gray type', ground: SOFT_BLACK, ink: BLUE_GRAY, accent: '#a68bfa' },
-  'concrete-gray': { name: 'Concrete · Blue-gray', ground: '#d9d9d9', ink: SOFT_BLACK, accent: BLUE_GRAY },
-  'concrete-lavender': { name: 'Concrete · Lavender', ground: '#d9d9d9', ink: SOFT_BLACK, accent: '#a68bfa' },
-  'concrete-coral': { name: 'Concrete · Coral', ground: '#d9d9d9', ink: SOFT_BLACK, accent: '#ef5a43' },
-  'concrete-lime': { name: 'Concrete · Lime', ground: '#d9d9d9', ink: SOFT_BLACK, accent: '#a8f46a' },
   night: { name: 'Night', ground: '#0e0e0e', ink: '#f3efe8', accent: '#f7be04' },
   signal: { name: 'Signal', ground: '#141211', ink: '#f3efe8', accent: '#ff4d2e' },
   acid: { name: 'Acid', ground: '#1b1f17', ink: '#ece9dc', accent: '#c8f000' },
@@ -151,7 +139,7 @@ const lum = (c) => rgb(c).split(' ').map((v) => v / 255)
   .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
   .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
 // Light enough that black type reads better on it than white (WCAG contrast):
-// so black on the lavender and the coral, as in the reference.
+// so black on the light accents.
 const isLight = (c) => (lum(c) + 0.05) / 0.05 >= 1.05 / (lum(c) + 0.05);
 
 // The palettes to pick from: the ones above, then those kept in the panel.
@@ -200,7 +188,7 @@ function paintGround(p) {
   root.setProperty('--line', `rgb(${rgb(ink)} / 0.14)`);
   root.setProperty('--tile', `color-mix(in oklab, ${ground}, ${ink} 8%)`);
   root.setProperty('--accent', shown);
-  root.setProperty('--on-accent', isLight(shown) ? SOFT_BLACK : '#fff');
+  root.setProperty('--on-accent', isLight(shown) ? '#111' : '#fff');
   meta.forEach((m) => { m.dataset.content ??= m.content; m.content = ground; });
 }
 
