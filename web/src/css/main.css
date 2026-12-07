@@ -255,7 +255,7 @@ body::after {
 /* The words beside the headline, its top level with the headline's, the
    paragraphs running on, and a small button under them, as on
    gentilhomme.com (Jonas, 2026-12-06). */
-.about-text { grid-column: 7 / span 6; font: 400 clamp(20px, 2vw, 32px) / 1.18 var(--serif); }
+.about-text { grid-column: 7 / span 6; max-width: 30em; font: 400 clamp(20px, 2vw, 32px) / 1.18 var(--serif); } /* never a long line: about 65 letters (Jonas, 2026-12-07) */
 .about-text p { margin: 0; }
 .about-text .about-cta { margin-top: 1.1em; }
 .about-button { display: inline-block; padding: 0.65em 0.85em 0.55em; border-radius: var(--radius); background: var(--accent); color: var(--on-accent); font: 400 clamp(15px, 1.2vw, 20px) / 1 var(--font); letter-spacing: 0.02em; text-transform: uppercase; text-decoration: none; transition: filter 0.2s; }
@@ -264,7 +264,7 @@ body::after {
 @media (min-width: 901px) { .about-text { padding-right: calc(var(--logo-w) + var(--gutter)); } }
 @media (max-width: 900px) { .about-text { grid-column: 1 / -1; } } /* under the headline where beside it would be too narrow */
 /* There, no wider than three of the five cards under it (Jonas, 2026-12-07). */
-@media (min-width: 721px) and (max-width: 900px) { .about-text { max-width: calc((100% - 4 * var(--gutter)) * 3 / 5 + 2 * var(--gutter)); } }
+@media (min-width: 721px) and (max-width: 900px) { .about-text { max-width: min(calc((100% - 4 * var(--gutter)) * 3 / 5 + 2 * var(--gutter)), 30em); } }
 /* The studio's three offerings: tall pictures side by side, all but the
    screen's height, each named at its foot, as on gentilhomme.com. One hovered
    widens. */
@@ -355,7 +355,7 @@ body::after {
    serif ending on what the client has from it. Two by two on
    a tablet, one under the other on a phone. */
 .row.method { align-items: start; row-gap: clamp(32px, 4.4vw, 72px); }
-.method-story { grid-column: 1 / span 7; font: 400 clamp(22px, 2.4vw, 38px) / 1.18 var(--serif); }
+.method-story { grid-column: 1 / span 7; max-width: 30em; font: 400 clamp(22px, 2.4vw, 38px) / 1.18 var(--serif); } /* never a long line (Jonas, 2026-12-07) */
 .method-story p { margin: 0; }
 .method-story p + p { margin-top: 0.8em; }
 .method-steps { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(40px, 5vw, 80px) var(--gutter); margin: clamp(16px, 3vw, 56px) 0 0; padding: 0; list-style: none; }
@@ -372,6 +372,18 @@ body::after {
 .method-loop-run { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 140 860; animation: method-loop 9s linear infinite; }
 .method-loop-steps circle { fill: var(--accent); }
 .method-loop-steps text { fill: var(--accent); font: 400 46px / 1 var(--display); text-anchor: middle; }
+/* One step at a time (method.js): the light stops at a dot, which grows and
+   rings out, its number and its words below lit, the others held back. */
+.method-loop.is-live .method-loop-run { animation: none; }
+.method-loop.is-live .method-loop-steps :is(circle, text) { cursor: default; transform-box: fill-box; transform-origin: center; transition: opacity 0.5s, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.method-loop.has-active .method-loop-steps :is(circle, text):not(.is-on) { opacity: 0.35; }
+.method-loop-steps circle.is-on { transform: scale(1.9); }
+.method-loop-steps text.is-on { transform: scale(1.15); }
+.method-loop-ring { fill: none; stroke: var(--accent); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; pointer-events: none; }
+.method-loop-ring.is-on { animation: method-ring 1.4s ease-out; }
+@keyframes method-ring { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(5); } }
+.method-step { transition: opacity 0.5s; }
+@media (min-width: 721px) { .method-steps.has-active .method-step:not(.is-on) { opacity: 0.35; } }
 @keyframes method-loop { to { stroke-dashoffset: -1000; } }
 @media (prefers-reduced-motion: reduce) { .method-loop-run { animation: none; } }
 :is(.method-text, .method-story) a { text-decoration: underline var(--accent) 2px; text-underline-offset: 0.2em; }
@@ -544,7 +556,7 @@ html::-webkit-scrollbar { display: none; }
    projects' cards show on the first screen; the introduction flush with the
    name, at the left margin. */
 .category-page .project-hero img { height: 40svh; }
-.offering .lead { grid-column: 1 / span 8; } /* flush left, on its page and where the feed carries it */
+.offering .lead { grid-column: 1 / span 8; max-width: 26em; } /* never a long line (Jonas, 2026-12-07) */ /* flush left, on its page and where the feed carries it */
 
 /* ---- work index -------------------------------------------------------- */
 

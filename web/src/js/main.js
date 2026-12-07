@@ -1524,6 +1524,11 @@ document.addEventListener('click', (e) => {
   scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 });
 
+// How we work: the light round the infinity sign, one step at a time (method.js).
+if (document.querySelector('.method-loop')) {
+  import(`./method.js${build}`).then((m) => m.startMethod()).catch((e) => console.error('[method]', e));
+}
+
 // The colour tester, now that the page's colours are read (above).
 if (COLOURS_ON && colourState) {
   import(`./colours.js${build}`)
