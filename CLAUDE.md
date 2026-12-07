@@ -34,6 +34,12 @@ The studio creates interactive installations, projection mapping, immersive envi
 
 SMASH combines artistic vision with real-world execution.
 
+SMASH is not a content studio. It designs an experience from start to finish (the idea, what people do in it, the
+space, the technology) and has the hard skills to build it itself: photogrammetry and 3D scanning, 3D design, game
+design and real-time engines, virtual production, motion capture, interactive systems, electronics and software
+(Jonas, 2026-12-07). Keep this in mind when writing: never reduce the studio to "making the content" for someone
+else's idea. Do not paste the list of skills into the site's copy; let the projects and How we work show them.
+
 ## North star
 
 The website should make visitors feel that SMASH turns spaces into living experiences.
