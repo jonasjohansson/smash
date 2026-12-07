@@ -38,9 +38,9 @@ blocks:
       and Centas, and it was played on the facade for three nights in late February 2026.
   - type: text
     content: >-
-      To launch a show about a hunt, we handed the hunt to the people on the street. We laid a
-      classic top-down chase game over the building itself: the windows became the blocks, and the
-      gaps between them became the streets.
+      For the launch, we let people on the street do the hunting. We laid a classic top-down chase
+      game over the building itself: the windows became the blocks, and the gaps between them became
+      the streets.
   - type: text
     content: >-
       Up to four players stand at a table of glowing joysticks on the pavement, each steering a

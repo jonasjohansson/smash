@@ -48,11 +48,10 @@ blocks:
       the interaction.
   - type: text
     content: >-
-      Each pad has a colour of its own. A step on one sends a wave of that colour up from the
-      foot of the building and around its windows, and adds a part to the music. When all four
-      are active, the building reaches a crescendo of light and sound. The piece has no
-      beginning and no end. It plays for as long as people keep stepping, and the crescendo only
-      comes when strangers work together.
+      Each pad has a colour of its own. A step on one sends a wave of that colour up from the foot
+      of the building and around its windows, and adds a part to the music. When all four are
+      active, the building reaches a crescendo of light and sound. The piece has no beginning and no
+      end. It plays for as long as people keep stepping.
   - type: image
     src: /projects/resonance-blink/artists.jpg
     alt: Ashley Reed and Emile Pascoe with their arms around each other in front of the lit building, two of the glowing pads behind them.

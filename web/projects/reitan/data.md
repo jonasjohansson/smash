@@ -40,7 +40,7 @@ blocks:
       Liwlig framed the afternoon as a tour of Reitan's world in four acts, each with a colour of
       its own and opened by a song: pink to welcome everyone, yellow for Pressbyrån, green for
       7-Eleven, and all the colours at the end, for the future. We built the room from the shops
-      themselves, so that for once the people who fill these shelves sat among them.
+      themselves, so the suppliers sat among their own shelves.
   - type: video
     src: /projects/reitan/walls.mp4
     poster: /projects/reitan/walls-poster.jpg

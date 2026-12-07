@@ -20,8 +20,8 @@ credits:
     names: "[Thru Motion](https://thrumotion.com/)"
 blocks:
   - type: image
-    src: /projects/robots/booth-knee.jpg
-    alt: "A man lifts a knee and raises his hands in a wooden booth, and the robot on the tall screen beside him does the same."
+    src: /projects/robots/booth-stand.jpg
+    alt: "A robot booth on the stand: a tall screen in an oval wooden frame, under a timber roof, with the congress hall behind."
   - type: text
     content: >-
       At Mobile World Congress in Barcelona, visitors step up to a screen and become a robot that
@@ -39,15 +39,15 @@ blocks:
       classrooms. With Gracias Grecia, we turned that into something visitors could do with their
       whole body.
   - type: image
-    src: /projects/robots/booth-stand.jpg
-    alt: "A robot booth on the stand: a tall screen in an oval wooden frame, under a timber roof, with the congress hall behind."
+    src: /projects/robots/booth-knee.jpg
+    alt: "A man lifts a knee and raises his hands in a wooden booth, and the robot on the tall screen beside him does the same."
   - type: text
     content: >-
-      The simplest way to picture a robot in your life is to become one. There were four, one each
-      for health, assistance, security and education, and we built each in 3D with a character of
-      its own: a round-faced one with glowing eyes for assistance, a tall one with a screen for a
-      face and long thin legs for health, a round one with a single camera for an eye for security,
-      and a small square one for education.
+      We let visitors become the robots. There were four, one each for health, assistance, security
+      and education, and we built each in 3D with a character of its own: a round-faced one with
+      glowing eyes for assistance, a tall one with a screen for a face and long thin legs for
+      health, a round one with a single camera for an eye for security, and a small square one for
+      education.
   - type: image
     src: /projects/robots/visitor-security.jpg
     alt: "A woman stands at the screen, where the round robot with a camera for an eye floats on a pattern of blue and yellow circles."

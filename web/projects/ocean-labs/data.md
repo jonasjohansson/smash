@@ -18,8 +18,8 @@ credits:
     names: "Emile Pascoe"
 blocks:
   - type: image
-    src: /projects/ocean-labs/copy.jpg
-    alt: "A man in a checked shirt raises his arms in front of a large screen, and the diver on the sea floor raises his the same way."
+    src: /projects/ocean-labs/diver.jpg
+    alt: "A diver in a brass helmet waves on the sea floor, beside a sign that reads Ocean Labs."
   - type: text
     content: >-
       Visitors at NextM in Stockholm stand before a screen and become a deep-sea diver in a brass
@@ -43,9 +43,8 @@ blocks:
       free rein. The stand was a wide screen in a dark hall, under the words Try skeletal tracking.
   - type: text
     content: >-
-      For a company called Ocean, the sea was close at hand: we took the stand to the bottom of it
-      and made each visitor an old-fashioned diver. Skeleton tracking was the technology; the dark
-      water and its fish gave people a reason to move.
+      The client's name gave us the setting: we put the stand on the sea floor and made each visitor
+      an old-fashioned diver, with fish to swim among and a dark sea to light up.
   - type: video
     src: /projects/ocean-labs/reef.mp4
     poster: /projects/ocean-labs/reef-poster.jpg
@@ -83,6 +82,6 @@ blocks:
     src: /projects/ocean-labs/phone.jpg
     alt: "A guest films the diver on her phone."
   - type: image
-    src: /projects/ocean-labs/diver.jpg
-    alt: "A diver in a brass helmet waves on the sea floor, beside a sign that reads Ocean Labs."
+    src: /projects/ocean-labs/copy.jpg
+    alt: "A man in a checked shirt raises his arms in front of a large screen, and the diver on the sea floor raises his the same way."
 ---

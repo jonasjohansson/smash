@@ -52,9 +52,9 @@ blocks:
     content: >-
       It had to speak to every age, so it is told as a children’s story in verse: a poem, in
       painterly images. Matilda is never given human traits. The pigs look and move like pigs, so
-      she appears as the individual she is, and her courage needs no costume. We directed the film
-      and produced its animation, made entirely in Unreal Engine, where we built our own workflow to
-      reach that stylised look. Pixune Studios animated the pigs.
+      she appears as the individual she is. We directed the film and produced its animation, made
+      entirely in Unreal Engine, where we built our own workflow to reach that stylised look. Pixune
+      Studios animated the pigs.
   - type: text
     content: >-
       The film first imagines her life on the farm: a dark stall, light falling on her face. Then,

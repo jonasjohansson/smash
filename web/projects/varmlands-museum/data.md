@@ -61,8 +61,7 @@ blocks:
       counts the jumps.
   - type: text
     content: >-
-      The food station answers jumps, not taps, so the cost of a meal is something visitors feel in
-      their legs. It runs in Unreal Engine.
+      The food station counts jumps rather than taps, and runs in Unreal Engine.
   - type: image
     src: /projects/varmlands-museum/climate-station.jpg
     alt: "A tablet at a station in the dark room shows a town in 3D with a temperature reading over it."

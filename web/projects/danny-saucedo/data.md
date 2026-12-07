@@ -43,8 +43,7 @@ blocks:
   - type: text
     content: >-
       We built the performance around the arch and a story of lost civilisations, with sacred
-      geometry and weightless patterns chosen to reflect Danny's inner world. The gate is real, so
-      the story could begin in stone and end in sky.
+      geometry and weightless patterns chosen to reflect Danny's inner world.
   - type: text
     content: >-
       The visuals move from a moonlit Romanesque evening to a garden like Elysium, and build to a

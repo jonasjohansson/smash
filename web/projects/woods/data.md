@@ -44,11 +44,10 @@ blocks:
     alt: "An audience under the dome, looking up into a green forest canopy against a blue sky."
   - type: text
     content: >-
-      A film about the forest, in a room built of wood. It shows the forest as a living system,
-      making oxygen and storing carbon, and as a resource people have always lived on. It follows
-      our dependence on fossil fuels and what it has done to the climate, and asks how the forest
-      could help us break it: from photosynthesis to wood-based products and new materials to
-      replace fossil ones.
+      The film shows the forest as a living system, making oxygen and storing carbon, and as a
+      resource people have always lived on. It follows our dependence on fossil fuels and what it
+      has done to the climate, and asks how the forest could help us break it: from photosynthesis
+      to wood-based products and new materials to replace fossil ones.
   - type: image
     src: /projects/woods/street.jpg
     alt: "A city street at dusk across the dome, with parked cars and lit windows, above the dark rows of seats."

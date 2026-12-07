@@ -47,7 +47,7 @@ blocks:
       We give anyone the view from the podium. The orchestra played the opening ninety seconds of
       Beethoven's Fifth with its chief conductor, Daniel Harding, and one wide-angle camera took in
       the whole concert hall, so in the dome the musicians surround you on the 180° screen,
-      life-size, as a conductor sees them. The orchestra follows only as well as you lead.
+      life-size, as a conductor sees them.
   - type: image
     src: /projects/dome-conductor/development.jpg
     alt: A developer works at a laptop and a monitor showing the dome projection setup, with the orchestra projected in the background.

@@ -4,4 +4,4 @@ label: "Rooms to take part in"
 order: 3
 picture: /projects/dome-conductor/dome-experience.jpg
 ---
-Museums and science centres want rooms that visitors use, not only look at. We design the exhibition with the museum and build what makes it respond, then stay with it through the run. At Tekniska museet, visitors conduct the Swedish Radio Symphony Orchestra with their hands: move faster and it speeds up, pause and it waits.
+Exhibitions, installations and dome films for museums and science centres, many of them for children and young people. We develop the content with the museum, design the rooms, build the interactive stations and look after them while the exhibition runs.
