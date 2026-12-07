@@ -34,6 +34,10 @@ The studio creates interactive installations, projection mapping, immersive envi
 
 SMASH combines artistic vision with real-world execution.
 
+In Jonas's words (2026-12-07): "SMASH is an artistic experience design studio, working with narrative, cutting
+edge technology and physical craft, tactile design and interaction, bringing people together around audiovisual
+fireplaces and stories." The landing's introduction is built on it.
+
 SMASH is not a content studio. It designs an experience from start to finish (the idea, what people do in it, the
 space, the technology) and has the hard skills to build it itself: photogrammetry and 3D scanning, 3D design, game
 design and real-time engines, virtual production, motion capture, interactive systems, electronics and software
