@@ -255,16 +255,13 @@ body::after {
 /* The words beside the headline, its top level with the headline's, the
    paragraphs running on, and a small button under them, as on
    gentilhomme.com (Jonas, 2026-12-06). */
-.about-text { grid-column: 7 / span 6; max-width: 30em; font: 400 clamp(20px, 2vw, 32px) / 1.18 var(--serif); } /* never a long line: about 65 letters (Jonas, 2026-12-07) */
+.about-text { grid-column: 1 / -1; max-width: 30em; font: 400 clamp(20px, 2vw, 32px) / 1.18 var(--serif); } /* under the headline at every width, the button with it (Jonas, 2026-12-07: "text under is way better"); never a long line, about 65 letters */
 .about-text p { margin: 0; }
 .about-text .about-cta { margin-top: 1.1em; }
 .about-button { display: inline-block; padding: 0.65em 0.85em 0.55em; border-radius: var(--radius); background: var(--accent); color: var(--on-accent); font: 400 clamp(15px, 1.2vw, 20px) / 1 var(--font); letter-spacing: 0.02em; text-transform: uppercase; text-decoration: none; transition: filter 0.2s; }
 .about-button:hover { filter: brightness(1.1); }
-/* Beside the headline, clear of the logo in the corner (Jonas, 2026-12-07). */
-@media (min-width: 901px) { .about-text { padding-right: calc(var(--logo-w) + var(--gutter)); } }
-@media (max-width: 900px) { .about-text { grid-column: 1 / -1; } } /* under the headline where beside it would be too narrow */
-/* There, no wider than three of the five cards under it (Jonas, 2026-12-07). */
-@media (min-width: 721px) and (max-width: 900px) { .about-text { max-width: min(calc((100% - 4 * var(--gutter)) * 3 / 5 + 2 * var(--gutter)), 30em); } }
+/* No wider than three of the five cards under it (Jonas, 2026-12-07). */
+@media (min-width: 721px) { .about-text { max-width: min(calc((100% - 4 * var(--gutter)) * 3 / 5 + 2 * var(--gutter)), 30em); } }
 /* The studio's three offerings: tall pictures side by side, all but the
    screen's height, each named at its foot, as on gentilhomme.com. One hovered
    widens. */
