@@ -764,7 +764,6 @@ main > .project ~ .project::before { content: ""; position: absolute; top: 0; le
 .index-sheet > .index-cards { margin-top: var(--gutter); }
 .index-home { flex: none; display: flex; align-items: center; height: var(--ctl); color: var(--accent); } /* the SMASH logo alone, no box, as tall as the search beside it (Jonas, 2026-12-06) */
 .index-home svg { display: block; height: 100%; width: auto; }
-.index-home:hover { opacity: 0.8; }
 .index-none { margin: var(--gutter) 0; font: 400 clamp(20px, 1.8vw, 28px) / 1.2 var(--serif); color: var(--muted); }
 /* A name picked whose project is not in the feed yet: the page fades out
    while the feed starts over from it (main.js), and back in at its top. */

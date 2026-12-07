@@ -38,9 +38,6 @@ blocks:
       robots coming into everyday life: in hospitals, in care for the elderly, in security and in
       classrooms. With Gracias Grecia, we turned that into something visitors could do with their
       whole body.
-  - type: image
-    src: /projects/robots/booth-knee.jpg
-    alt: "A man lifts a knee and raises his hands in a wooden booth, and the robot on the tall screen beside him does the same."
   - type: text
     content: >-
       We let visitors become the robots. There were four, one each for health, assistance, security

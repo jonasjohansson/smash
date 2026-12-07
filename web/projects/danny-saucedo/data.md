@@ -58,7 +58,9 @@ blocks:
       LED floor and the mapped gate.
   - type: image
     src: /projects/danny-saucedo/03.jpg
-  - type: image
-    src: /projects/danny-saucedo/01-poster.jpg
-    alt: Behind the scenes and stage visuals for Danny Saucedo’s Happy That You Found Me.
+  - type: video
+    src: /projects/danny-saucedo/stage.mp4
+    poster: /projects/danny-saucedo/stage-poster.jpg
+    ar: 1
+    alt: "Danny walks up the stairs into the lit gate, then sings in front of the walls as the visuals move from red arches to purple skies and open clouds."
 ---

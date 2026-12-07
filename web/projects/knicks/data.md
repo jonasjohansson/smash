@@ -19,9 +19,6 @@ credits:
   - role: "Thanks to"
     names: "Sean Mason and the team at Madison Square Garden Sports Corp."
 blocks:
-  - type: image
-    src: /projects/knicks/arena.jpg
-    alt: Blue lasers cross the dark arena around the jumbotron at Madison Square Garden, which looks like a block of concrete with red cuts in it.
   - type: text
     content: >-
       The jumbotron at Madison Square Garden turns to concrete, and lasers seem to cut it open until

@@ -44,12 +44,8 @@ blocks:
       audience.
   - type: image
     src: /projects/butterflies/green.jpg
-    size: half-left
+    size: full
     alt: "The hall in green light, the butterflies in the air between a balcony and a stage with ferns on its screens."
-  - type: image
-    src: /projects/butterflies/beams.jpg
-    size: half-right
-    alt: "Blue beams cross the full hall, with butterflies flying above the audience."
   - type: video
     src: /projects/butterflies/roof.mp4
     poster: /projects/butterflies/roof-poster.jpg
@@ -66,14 +62,10 @@ blocks:
       They fly as real butterflies do, by beating their wings: four thin wings with dark veins,
       clear enough to see through, with a row of small lights round the edge. Our pilots flew them
       by remote control, after testing them in the empty hall the day before.
-  - type: image
-    src: /projects/butterflies/wings.jpg
-    size: half-left
-    alt: "A butterfly held up close: four see-through wings with dark veins and small blue-white lights round the edges."
   - type: video
     src: /projects/butterflies/hand.mp4
     poster: /projects/butterflies/hand-poster.jpg
     ar: 1.777778
-    size: half-right
+    size: full
     alt: "A butterfly beats its wings in someone's hand, then its lights go out and the thin wings show."
 ---

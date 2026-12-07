@@ -81,7 +81,4 @@ blocks:
   - type: image
     src: /projects/ocean-labs/phone.jpg
     alt: "A guest films the diver on her phone."
-  - type: image
-    src: /projects/ocean-labs/copy.jpg
-    alt: "A man in a checked shirt raises his arms in front of a large screen, and the diver on the sea floor raises his the same way."
 ---
