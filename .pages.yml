@@ -97,6 +97,16 @@ content:
         description: One of its pictures below, for its card. Empty for the first.
         options:
           media: projects
+      - name: focus
+        label: Title picture focus
+        type: string
+        description: Where the title's letters look into the opening picture, across then down, e.g. "50% 70%". Empty for the middle.
+      - name: preview
+        label: Card film
+        type: file
+        description: One of its films below, for its card to play while pointed at. Empty for the first.
+        options:
+          media: projects
       - name: color
         label: Colour
         type: string

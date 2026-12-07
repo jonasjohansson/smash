@@ -68,7 +68,7 @@ async function clientNames(slug) {
 }
 
 /** A project as a card: in its offering's list, and in the index of every project (index.njk). */
-async function cardOf({ slug, title, caption, year, thumb, blocks, tags, categories = [], credits: team = [] }) {
+async function cardOf({ slug, title, caption, year, thumb, preview, blocks, tags, categories = [], credits: team = [] }) {
   const credits = blocks.filter((b) => b.type === 'credits' || (b.type === 'text' && /^credits$/i.test(b.label ?? '')));
   const lead = blocks.find((b) => b.type === 'text' && !/^credits$/i.test(b.label ?? ''));
   return {
@@ -78,8 +78,9 @@ async function cardOf({ slug, title, caption, year, thumb, blocks, tags, categor
     search: plain([title, caption, year, ...categories, ...(tags ?? []), ...(await clientNames(slug)), ...team.map((c) => `${c.role} ${c.names}`),
       ...credits.map((b) => (typeof b.content === 'string' ? b.content : JSON.stringify(b.items ?? b.content ?? ''))),
       lead?.content].join(' ').replace(/https?:\S+|[[\]()*_#<>"&]/g, ' ')),
-    // Its first film, for its card to play while pointed at (main.js).
-    preview: blocks.find((b) => b.type === 'video')?.src ?? null,
+    // Its film (its first, or the one chosen), for its card to play while
+    // pointed at (main.js).
+    preview: preview ?? null,
     // Its card in the index, made here: async shortcodes render nothing
     // inside includes.
     card: thumb ? await image(thumb.src, thumb.alt ?? '', '(max-width: 720px) 50vw, 17vw') : '',

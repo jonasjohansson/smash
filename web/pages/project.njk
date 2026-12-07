@@ -31,7 +31,7 @@ eleventyComputed:
      the others below). main.js sets the SMASH typeface's width axis so the
      capitals fill the line. #}
   <header class="project-head{% if p.fill %} has-hero{% endif %}">
-    <h1 class="project-title"{% if p.fill %} style="--fill: url('{{ p.fill }}')"{% endif %}>{% if p.fill %}<span>{{ p.title }}</span>{% else %}{{ p.title }}{% endif %}</h1>
+    <h1 class="project-title"{% if p.fill %} style="--fill: url('{{ p.fill }}'){% if p.focus %}; --fill-at: {{ p.focus }}{% endif %}"{% endif %}>{% if p.fill %}<span>{{ p.title }}</span>{% else %}{{ p.title }}{% endif %}</h1>
   </header>
 
   {# Over the introduction, where the project was (or who it was for) and when;

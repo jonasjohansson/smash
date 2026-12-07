@@ -96,6 +96,13 @@ export async function readProjects(root) {
         // The picture on its card, if not its cover (`thumb: file` in data.md;
         // one of its images, so known by its name).
         thumb: (data.thumb && blocks.find((b) => b.type === 'image' && path.basename(b.src) === path.basename(data.thumb))) || cover,
+        // Where the title's letters look into its opening picture, when its
+        // middle is not the place (`focus: 50% 70%`, as CSS's background-position).
+        focus: data.focus ?? null,
+        // The film its card plays while pointed at, if not its first
+        // (`preview: file` in data.md; one of its films).
+        preview: ((data.preview && blocks.find((b) => b.type === 'video' && path.basename(b.src) === path.basename(data.preview)))
+          || blocks.find((b) => b.type === 'video'))?.src ?? null,
         color: data.color ?? (cover ? await dominant(cover.src) : null),
         date: date.toISOString().slice(0, 10),
         year: date.getUTCFullYear(),

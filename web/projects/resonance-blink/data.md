@@ -18,17 +18,18 @@ credits:
     names: "Emile Pascoe"
   - role: "Build"
     names: "[Jonas Johansson](https://jonasjohansson.se), [Rose Hallgren](https://rosehallgren.se/)"
+focus: 50% 73%
 blocks:
   - type: image
-    src: /projects/resonance-blink/facade.jpg
-    alt: Waves of purple and green light climb the brick facade of the YWCA building, with some of the windows outlined in purple.
+    src: /projects/resonance-blink/city.jpg
+    alt: Cincinnati from the air at night, with the YWCA building lit in green, pink and orange and crowds filling the street beside it.
   - type: text
     content: >-
       Four pads in front of Cincinnati's YWCA building let passers-by send waves of colour and
       music up its brick facade.
   - type: image
-    src: /projects/resonance-blink/city.jpg
-    alt: Cincinnati from the air at night, with the YWCA building lit in green, pink and orange and crowds filling the street beside it.
+    src: /projects/resonance-blink/facade.jpg
+    alt: Waves of purple and green light climb the brick facade of the YWCA building, with some of the windows outlined in purple.
   - type: video
     src: /projects/resonance-blink/waves.mp4
     poster: /projects/resonance-blink/waves-poster.jpg

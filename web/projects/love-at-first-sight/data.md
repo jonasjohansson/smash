@@ -28,6 +28,7 @@ credits:
     names: "[Videoforce](https://www.videoforce.se/)"
   - role: "3D modelling support"
     names: "[Double Up Studio](https://doubleup.studio/)"
+preview: /projects/love-at-first-sight/faces.mp4
 blocks:
   - type: image
     src: /projects/love-at-first-sight/facade.jpg

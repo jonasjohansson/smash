@@ -607,7 +607,7 @@ main > .project ~ .project .has-hero .project-title { --title-pad: calc(var(--ro
 main > .project ~ .project { position: relative; }
 main > .project ~ .project::before { content: ""; position: absolute; top: 0; left: var(--margin); right: var(--margin); border-top: 2px solid color-mix(in oklab, var(--ink) 28%, transparent); }
 /* The title's capitals show the hero picture through them, unaltered. */
-.has-hero .project-title span { display: inline-block; margin-left: calc(var(--wdth, 100) * -0.00009em); /* the first letter's side bearing (9 units in 1000 at wdth 100), so its edge meets the text's */ color: transparent; background: var(--fill) center / cover no-repeat; -webkit-background-clip: text; background-clip: text; } /* the picture as it is, nothing lifted or faded (Jonas, 2026-12-06): the darker ground below does the work */
+.has-hero .project-title span { display: inline-block; margin-left: calc(var(--wdth, 100) * -0.00009em); /* the first letter's side bearing (9 units in 1000 at wdth 100), so its edge meets the text's */ color: transparent; background: var(--fill) var(--fill-at, center) / cover no-repeat; -webkit-background-clip: text; background-clip: text; } /* the picture as it is, nothing lifted or faded (Jonas, 2026-12-06): the darker ground below does the work */
 /* The hero runs edge to edge; everything under it keeps the page's margin,
    pictures on their own, two to a row and beside text alike, with the same
    width again between them (the gutter is the margin). */
