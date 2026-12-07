@@ -1223,12 +1223,14 @@ if (matchMedia('(hover: hover)').matches) {
 // one. So a short title comes out low and broad, a long one (or any on a
 // phone) taller and narrower, never stretched, never spaced out (that would
 // undo the typeface's joined forms). Past both axes the band gives: a long
-// title smaller, a short one taller, up to MAX_TALL, then centred. Every title
-// in the feed, as it comes, and all again when the window changes or the
-// typeface arrives.
+// title smaller, a short one taller until it fills the line too (on a wide
+// screen, Reitan's capitals 0.78 of the window's height at 3440 by 1440: the
+// title the page's full width, Jonas, 2026-12-07), but never taller than
+// MAX_SHARE of the window. Every title in the feed, as it comes, and all
+// again when the window changes or the typeface arrives.
 const WIDTH_AXIS = [70, 175];
 const HEIGHT_AXIS = [300, 720];
-const MAX_TALL = 1.5; // how much taller than the band a short title's capitals may grow
+const MAX_SHARE = 0.8; // the most of the window's height a short title's capitals may take to fill the line
 function fitTitle(h1) {
   const words = h1.querySelector(':scope > span');
   if (!words) return;
@@ -1258,7 +1260,7 @@ function fitTitle(h1) {
   }
   let f = fit(w);
   const h = Math.min(highest, Math.max(lowest, 471 / f));
-  f = Math.min(f, MAX_TALL * 471 / h);
+  f = Math.min(f, MAX_SHARE * innerHeight * 471 / (0.7 * size * h)); // the capitals, 0.7 * size * f * h / 471, no taller than that
   style.setProperty('--wdth', w);
   style.setProperty('--hght', h);
   style.setProperty('--fit', f);
