@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
   <title>{% if title %}{{ title }} — {% endif %}SMASH</title>
   {# What a page says of itself, and shows when it is shared: its own text and
-     picture where it has them (projects, offerings, the typeface), else the
+     picture where it has them (projects, offerings), else the
      studio's line and the landing's picture through the mark (og.js). #}
   {% set about = description or 'SMASH is an artistic experience design studio in Stockholm, bringing people together around stories, light and sound: projection mapping, interactive installations, exhibitions and live shows.' %}
   {% set address = site.url + page.url %}

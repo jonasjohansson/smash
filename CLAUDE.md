@@ -10,8 +10,10 @@ papers, budgets, unreleased work or private notes in it.
   The rest came from Jonas Johansson's portfolio, so their texts are in his first person; a SMASH project is told by the studio.
 - `.pages.yml`: the same content, editable in Pages CMS. A new field needs adding there, or the CMS drops it.
 - The identity (the marks, the identity page, its files) is its own repo, `jonasjohansson/smash-identity` (cloned beside
-  this one), at https://identity.smash.studio. It loads the mark's code, the lock, the fonts, the SMASH typeface and
-  the logo from this site, so those change here. CM.SUPPLY's material is out of both (2026-12-06).
+  this one), at https://identity.smash.studio. It loads the mark's code, the lock, the fonts and the logo from this
+  site, so those change here. CM.SUPPLY's material is out of both (2026-12-06).
+- The SMASH typeface is made in smash-identity (Jonas, 2026-12-07): its Glyphs file there is the master, and its
+  `scripts/typeface-build.py` copies the built font here, `web/src/typeface/SMASH-VF.ttf`. Never edit the font here.
 
 Brand, as decided:
 

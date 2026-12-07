@@ -163,7 +163,7 @@ body::after {
 .home { height: 100svh; overflow: hidden; background: var(--black); color: #fff; }
 .home .site-header { display: none; }
 /* A project page opens on its hero; no header. */
-:is(.project-page, .category-page, .typeface-page) .site-header { display: none; }
+:is(.project-page, .category-page) .site-header { display: none; }
 
 .stage { position: fixed; inset: 0; display: block; }
 /* Above the film and the studio: it stays in the corner as the page scrolls. */
@@ -442,30 +442,9 @@ body::after {
    links in SMASH yellow, the first two in the chunky face. */
 .cta { position: relative; z-index: 1; background: var(--accent); color: var(--on-accent); padding-block: clamp(40px, 5vw, 80px); } /* the accent, black on it */
 .home:not(.can-dive) .cta { display: none; }
-/* The typeface (typeface.njk): its name set in itself, its files, and the
-   font to try, its five axes on sliders. */
-@font-face { font-family: "SMASH"; font-weight: 100 900; font-display: block; src: url(/typeface/SMASH-VF.ttf) format("truetype"); } /* preloaded where it is used (typeface.njk), so the lines never jump */
-.typeface { padding-block: clamp(32px, 4vw, 64px) var(--row-gap); }
-.typeface-head { align-items: end; row-gap: 24px; }
-.typeface-title { grid-column: 1 / span 6; margin: 0; font: 400 clamp(96px, 16vw, 280px) / 0.8 "SMASH", var(--display); }
-.typeface-files { grid-column: 9 / span 4; display: flex; flex-direction: column; align-items: start; font-size: clamp(13px, 1.04vw, 16px); line-height: 1.6; text-transform: uppercase; }
-.typeface-axes { margin-top: clamp(40px, 5vw, 80px); row-gap: 14px; }
-.typeface-axis { grid-column: span 4; display: grid; grid-template-columns: 7.5em minmax(0, 1fr) 3.5em; align-items: center; gap: 12px; font-size: var(--t-small); text-transform: uppercase; }
-.typeface-axis input { width: 100%; accent-color: var(--accent); }
-.typeface-axis output { justify-self: end; font-variant-numeric: tabular-nums; }
-.typeface-reset { grid-column: span 4; justify-self: start; align-self: center; min-height: 24px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: var(--t-small); text-transform: uppercase; cursor: pointer; }
-.typeface-sample { padding-inline: var(--margin); font-family: "SMASH", var(--display); font-variation-settings: "wght" var(--wght, 500), "wdth" var(--wdth, 100), "CRSB" var(--crsb, 50), "ROND" var(--rond, 100), "HGHT" var(--hght, 471); }
-/* Lines as tall as the letters are (the height axis, 0.7 em at the logo's). */
-.typeface-sample { line-height: calc(0.45 + var(--hght, 471) * 0.7 / 471); }
-.typeface-tester { margin-top: clamp(32px, 4vw, 64px); font-size: clamp(64px, 12vw, 220px); overflow-wrap: anywhere; outline: none; }
-.typeface-glyphs { display: flex; flex-wrap: wrap; gap: 0.25em 0.45em; margin-top: clamp(32px, 4vw, 64px); font-size: clamp(40px, 5vw, 88px); }
-.typeface .typeface-set { margin: clamp(32px, 4vw, 64px) var(--margin) 0; }
-.typeface .typeface-set + .typeface-glyphs { margin-top: clamp(10px, 1vw, 16px); }
-.typeface-alts { font-feature-settings: "ss01"; }
-.js .typeface:not(.is-set) .typeface-samples { visibility: hidden; }
-@media (max-width: 720px) {
-  .typeface-title, .typeface-files, .typeface-axis { grid-column: 1 / -1; }
-}
+/* The SMASH typeface, the projects' titles: built in smash-identity from its
+   Glyphs file, which keeps its sources; only the font is here. */
+@font-face { font-family: "SMASH"; font-weight: 100 900; font-display: block; src: url(/typeface/SMASH-VF.ttf) format("truetype"); } /* preloaded where it is used (project.njk), so the lines never jump */
 /* In the feed, an offering's opening before its projects: room below its
    introduction, as under the tiles on its own page. */
 .project-page .offering { padding-bottom: var(--row-gap); }
@@ -488,8 +467,7 @@ body::after {
 .cta-social { display: flex; gap: 16px; }
 .cta-social svg { display: block; width: 22px; height: 22px; }
 /* Links in a list, each big enough to hit (24px). */
-.cta-links > *, .typeface-files a { min-height: 24px; }
-.typeface-files a { display: block; }
+.cta-links > * { min-height: 24px; }
 .cta-mail { grid-column: 1 / -1; font: 400 clamp(32px, 7.4vw, 124px) / 1 var(--display); text-transform: uppercase; white-space: nowrap; }
 
 html { scrollbar-width: none; } /* no scroll bars anywhere: the pages scroll as they are */
@@ -595,7 +573,7 @@ html::-webkit-scrollbar { display: none; }
 /* A project opens on its title, the page's full width, its capitals cut out
    of its hero picture: the picture shows through the letters only, on the
    ground (as the work shows through the mark on the landing), and whole
-   among the pictures below. In the SMASH typeface (typeface.njk), heavy, a
+   among the pictures below. In the SMASH typeface, heavy, a
    block cut by slots as the mark is, its capitals one height on every page
    (0.7 of the size set here): main.js brings the size up (--fit) until they
    fill the line and holds them to that height with the typeface's height
