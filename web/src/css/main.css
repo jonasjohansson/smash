@@ -531,6 +531,7 @@ html::-webkit-scrollbar { display: none; }
    projects' cards show on the first screen; the introduction flush with the
    name, at the left margin. */
 .category-page .project-hero img { height: 40svh; }
+.offering .project-lead { margin-top: clamp(32px, 4vw, 64px); } /* as much air under the name as over it (Jonas, 2026-12-07: the row's gap was too much) */
 .offering .lead { grid-column: 1 / span 8; max-width: 26em; } /* never a long line (Jonas, 2026-12-07) */ /* flush left, on its page and where the feed carries it */
 
 /* ---- work index -------------------------------------------------------- */
@@ -656,8 +657,10 @@ main > .project ~ .project::before { content: ""; position: absolute; top: 0; le
 /* Texts one after another read as one, a paragraph's space apart, the
    introduction and the text after it too. */
 .project .row-section + .row-section, .project .project-lead + .row-section { margin-top: var(--prose); }
-/* The introduction with as much air under it as over it. */
-.project .project-lead, .project .project-lead + .row { margin-top: calc(var(--row-gap) * 1.6); }
+/* The introduction a row's gap under the hero (Jonas, 2026-12-07: it can
+   come up), and more air under it where pictures follow. */
+.project .project-lead { margin-top: var(--row-gap); }
+.project .project-lead + .row { margin-top: calc(var(--row-gap) * 1.6); }
 .project .project-lead + .row.row-section { margin-top: var(--prose); } /* the words after it read on from it */
 /* A text beside a picture is one of the pictures' rows: as far from the
    pictures before and after it as they are from each other (Jonas, 2026-12-06). */
