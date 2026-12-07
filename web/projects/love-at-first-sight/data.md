@@ -28,7 +28,7 @@ credits:
     names: "[Videoforce](https://www.videoforce.se/)"
   - role: "3D modelling support"
     names: "[Double Up Studio](https://doubleup.studio/)"
-preview: /projects/love-at-first-sight/faces.mp4
+preview: /projects/love-at-first-sight/building.mp4
 blocks:
   - type: image
     src: /projects/love-at-first-sight/facade.jpg
@@ -108,8 +108,13 @@ blocks:
     ar: 0.562852
     alt: "Audience on the pavement and the steps, with the facade changing above them."
     size: half-left
+  - type: video
+    src: /projects/love-at-first-sight/building.mp4
+    poster: /projects/love-at-first-sight/building-poster.jpg
+    ar: 0.5625
+    alt: "The facade breaks into white staircases and floating pieces of wall, with the two orange figures climbing among them."
+    size: half-right
   - type: image
     src: /projects/love-at-first-sight/team.jpg
     alt: "Three people from the studio stand smiling in front of the projection."
-    size: half-right
 ---

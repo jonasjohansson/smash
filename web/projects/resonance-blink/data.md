@@ -19,6 +19,7 @@ credits:
   - role: "Build"
     names: "[Jonas Johansson](https://jonasjohansson.se), [Rose Hallgren](https://rosehallgren.se/)"
 focus: 50% 73%
+thumb: /projects/resonance-blink/facade.jpg
 blocks:
   - type: image
     src: /projects/resonance-blink/city.jpg
