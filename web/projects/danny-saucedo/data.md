@@ -23,7 +23,7 @@ credits:
   - role: "Post-production"
     names: "[Daniel Bladini](https://danielbladini.com/), [Robin Sällström](https://robinsallstrom.com/)"
   - role: "Scenography and maquette"
-    names: "[Rose Hallgren](https://rosehallgren.se/)"
+    names: "[Rose Hallgren](https://rosehallgren.se/), [Jonas Johansson](https://jonasjohansson.se)"
 blocks:
   - type: image
     src: /projects/danny-saucedo/01.jpg

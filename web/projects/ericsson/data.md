@@ -20,6 +20,7 @@ blocks:
   - type: image
     src: /projects/ericsson/stand.jpg
     alt: "A long dark wall of screens with glowing blue spheres, in an exhibition hall with Ericsson’s logo above."
+    size: full
   - type: text
     content: >-
       On Ericsson's stand at Mobile World Congress in Barcelona, mobile networks become a landscape
@@ -27,16 +28,19 @@ blocks:
   - type: image
     src: /projects/ericsson/network-wide.jpg
     alt: "The whole width of the screen: a wireframe landscape of blue light under a black sky, a line of light running over a hill."
+    size: full
   - type: video
     src: /projects/ericsson/network-screen.mp4
     poster: /projects/ericsson/network-screen-poster.jpg
     ar: 1.777778
     alt: "Lines of blue light travel over a wireframe landscape, close up, on one of the three screens."
+    size: full
   - type: video
     src: /projects/ericsson/network-wide.mp4
     poster: /projects/ericsson/network-wide-poster.jpg
     ar: 5.333333
     alt: "Across all three screens, the wireframe hills roll slowly and points of light run along the lines between them."
+    size: full
   - type: text
     content: >-
       Mobile World Congress ran from 26 to 29 February 2024 at the Fira Gran Via in Barcelona, and
