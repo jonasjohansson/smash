@@ -11,7 +11,7 @@
         </span>
       </a>
 {% endmacro %}
-<button class="index-logo" type="button" data-index-open aria-label="Index of every project">{% include "logo.svg" %}</button>
+{% if indexLogo !== false %}<button class="index-logo" type="button" data-index-open aria-label="Index of every project">{% include "logo.svg" %}</button>{% endif %}
 <dialog class="index-sheet" id="index" aria-label="All projects" tabindex="-1">
   {# Finding a project: words alone (its name, a client, a place, a year, a
      name from its credits; no dropdowns: Jonas, 2026-12-06), held at the top

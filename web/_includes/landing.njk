@@ -26,9 +26,9 @@ layout: base.njk
   </div>
 </a>
 {% if not renderer %}
-{# The small mark arrives after the dive and stays with the film, below the
-   studio content that scrolls over it. #}
-<a class="landed-logo" href="/" data-top data-landed-logo aria-label="SMASH — back to the start" inert>{% include "logo.svg" %}</a>
+{# The SMASH logo in the top right corner arrives with the studio after the
+   dive and opens the index, as on every other page (Jonas, 2026-12-07). #}
+<button class="landed-logo" type="button" data-index-open data-landed-logo aria-label="Index of every project" inert>{% include "logo.svg" %}</button>
 {# What SMASH does and who it is, in rows of the mask along the top and
    bottom, as on svartljus.se: main.js paints these words there, the pictures
    showing through them. The studio, not its people. Here they are for screen
@@ -150,4 +150,5 @@ layout: base.njk
    (main.js): the studio scrolls up off the mark at rest, and a screen on,
    the page is back at its top. #}
 <div class="loop-tail" data-loop aria-hidden="true"></div>
+{% set indexLogo = false %}{% include "index.njk" %}
 {% endif %}

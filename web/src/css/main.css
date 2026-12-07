@@ -173,16 +173,20 @@ body::after {
   top: var(--logo-top);
   right: max(var(--margin), env(safe-area-inset-right)); /* top right, over the headline's empty side (Jonas, 2026-12-06) */
   z-index: 20; /* over the studio as it scrolls, so it stays in sight (Jonas, 2026-12-06) */
-  width: clamp(56px, 7vw, 108px);
+  width: var(--logo-w); /* as the index's logo on the other pages */
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--accent);
+  cursor: pointer;
   transform: translateY(calc((var(--logo-progress, 0) - 1) * (100% + var(--logo-top))));
   visibility: hidden;
   pointer-events: none;
 }
 .landed-logo svg { display: block; width: 100%; height: auto; }
-/* Off for now (Jonas, 2026-12-06): the logo stays hidden, never shown with the studio; it still keeps its room,
-   so the studio settles where it did. To bring it back: .landed-logo.is-visible { visibility: visible; pointer-events: auto; } */
-.landed-logo:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+/* Shown with the studio, it opens the index (Jonas, 2026-12-07). */
+.landed-logo.is-visible { visibility: visible; pointer-events: auto; }
+.landed-logo:focus, .landed-logo:focus-visible { outline: none; }
 @media (prefers-reduced-motion: reduce) { .landed-logo { transform: none; } }
 .slide {
   position: absolute;
@@ -241,7 +245,7 @@ body::after {
 .home:not(.can-dive) .about { display: none; }
 /* The intro, striking: a chunky headline in the mask's capitals, the words
    beside it large. */
-.about-intro { padding-top: var(--about-air); align-items: start; row-gap: 32px; }
+.about-intro { padding-top: 0; align-items: start; row-gap: 32px; } /* the headline's top level with the logo's in the corner (Jonas, 2026-12-07) */
 .about-head {
   grid-column: 1 / span 6;
   margin: 0;
@@ -256,6 +260,8 @@ body::after {
 .about-text .about-cta { margin-top: 1.1em; }
 .about-button { display: inline-block; padding: 0.65em 0.85em 0.55em; border-radius: var(--radius); background: var(--accent); color: var(--on-accent); font: 400 clamp(15px, 1.2vw, 20px) / 1 var(--font); letter-spacing: 0.02em; text-transform: uppercase; text-decoration: none; transition: filter 0.2s; }
 .about-button:hover { filter: brightness(1.1); }
+/* Beside the headline, clear of the logo in the corner (Jonas, 2026-12-07). */
+@media (min-width: 901px) { .about-text { padding-right: calc(var(--logo-w) + var(--gutter)); } }
 @media (max-width: 900px) { .about-text { grid-column: 1 / -1; } } /* under the headline where beside it would be too narrow */
 /* There, no wider than three of the five cards under it (Jonas, 2026-12-07). */
 @media (min-width: 721px) and (max-width: 900px) { .about-text { max-width: calc((100% - 4 * var(--gutter)) * 3 / 5 + 2 * var(--gutter)); } }
