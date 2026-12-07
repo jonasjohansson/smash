@@ -10,9 +10,12 @@ pagination:
   alias: p
 permalink: "/{{ p.slug }}/"
 eleventyComputed:
-  title: "{{ p.title }}"
+  title: "{{ p.title | safe }}"
   description: "{{ p.description | safe }}"
   ogImage: "{{ p.og }}"
+  ogAlt: "{{ p.ogAlt | safe }}"
+  shareText: "{{ p.share | safe }}"
+  ogType: article
   tint: "{{ p.color }}"
   noindex: "{{ 'unlisted' if p.unlisted }}"
 ---

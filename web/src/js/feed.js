@@ -172,7 +172,7 @@ export function createFeed(container, { end = null, onInsert } = {}) {
       const path = slug ? `/${slug}/` : home;
       if (location.pathname === path) return;
       history.replaceState(history.state, '', path + location.search);
-      document.title = slug && titles[slug] ? `SMASH — ${titles[slug]}` : homeTitle;
+      document.title = slug && titles[slug] ? `${titles[slug]} — SMASH` : homeTitle;
     },
   };
 }

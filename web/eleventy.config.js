@@ -6,7 +6,7 @@ import markdownIt from 'markdown-it';
 import { asset, listed, readProjects } from './scripts/projects.js';
 import { readCategories } from './scripts/categories.js';
 import { compose, indexLayout } from './scripts/compose.js';
-import { ogImage, summary } from './scripts/og.js';
+import { ogCard, ogImage, summary } from './scripts/og.js';
 
 const md = markdownIt({ html: true, linkify: true });
 const external = (html) => html.replace(/<a href="(https?:[^"]*)">/g, '<a href="$1" target="_blank" rel="noopener">');
@@ -166,7 +166,11 @@ export default function (config) {
         // The hero's picture (a film's poster frame), large, to fill the
         // letters of the title (project.njk).
         fill: await heroFill(p),
-        description: summary(p.rows.lead?.content), og: await ogImage((p.thumb ?? p.cover).src),
+        // Shared: its card picture with its name over it (og.js), and what
+        // kind of work it is and where, then its introduction.
+        description: summary(p.rows.lead?.content),
+        share: [p.caption, summary(p.rows.lead?.content, 220)].filter(Boolean).join('. '),
+        og: await ogCard((p.thumb ?? p.cover).src, p.title), ogAlt: (p.thumb ?? p.cover).alt || [p.title, p.caption].filter(Boolean).join(': '),
       };
     }));
   });
@@ -230,8 +234,8 @@ export default function (config) {
         // Its projects' card pictures, to go by in its card on the landing
         // while pointed at (main.js).
         slides: await Promise.all(projects.filter((p) => p.categories.includes(c.slug) && p.thumb && !p.unlisted).map((p) => imageSrc(p.thumb.src, 1280, 'webp'))),
-        // Shared, its picture through the mark, as its page opens.
-        description: summary(c.intro), og: await ogImage(block.src, { mark: true }),
+        // Shared, its picture with its name over it, as its card on the landing.
+        description: summary(c.intro), share: summary(c.intro, 240), og: await ogCard(block.src, c.name), ogAlt: block.alt ?? c.name,
       };
     }));
   });

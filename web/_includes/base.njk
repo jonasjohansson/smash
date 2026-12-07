@@ -10,7 +10,7 @@
   <link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
-  <title>SMASH{% if title %} — {{ title }}{% endif %}</title>
+  <title>{% if title %}{{ title }} — {% endif %}SMASH</title>
   {# What a page says of itself, and shows when it is shared: its own text and
      picture where it has them (projects, offerings, the typeface), else the
      studio's line and the landing's picture through the mark (og.js). #}
@@ -18,15 +18,23 @@
   {% set address = site.url + page.url %}
   <meta name="description" content="{{ about }}">
   <link rel="canonical" href="{{ address }}">
-  <meta property="og:type" content="website">
+  {% set shareTitle = (title + ' — SMASH') if title else 'SMASH — experience design studio, Stockholm' %}
+  <meta property="og:type" content="{{ ogType or 'website' }}">
   <meta property="og:site_name" content="SMASH">
-  <meta property="og:title" content="SMASH{% if title %} — {{ title }}{% endif %}">
-  <meta property="og:description" content="{{ about }}">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="{{ shareTitle }}">
+  <meta property="og:description" content="{{ shareText or about }}">
   <meta property="og:url" content="{{ address }}">
   <meta property="og:image" content="{{ site.url }}{{ ogImage or poster.og }}">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ ogAlt or 'The SMASH mark, a project of the studio seen through it, on yellow' }}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ shareTitle }}">
+  <meta name="twitter:description" content="{{ shareText or about }}">
+  <meta name="twitter:image" content="{{ site.url }}{{ ogImage or poster.og }}">
+  <meta name="twitter:image:alt" content="{{ ogAlt or 'The SMASH mark, a project of the studio seen through it, on yellow' }}">
   {# With JavaScript, the mark is shown only once main.js has drawn it (as
      set, or as the viewer tuned it: H), never the static one first. #}
   <script>document.documentElement.classList.add('js');</script>

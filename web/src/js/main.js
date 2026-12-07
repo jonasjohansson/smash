@@ -1447,7 +1447,7 @@ if (!stage) {
       const path = `/${reading.dataset.slug}/`;
       if (location.pathname !== path) {
         history.replaceState(history.state, '', path + location.search);
-        document.title = `SMASH — ${reading.dataset.title}`;
+        document.title = `${reading.dataset.title} — SMASH`;
       }
       // Moved on to another offering, a reload opens that one from its top.
       if ('scrollRestoration' in history) history.scrollRestoration = location.pathname === home ? 'auto' : 'manual';
