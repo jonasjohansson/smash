@@ -1030,7 +1030,17 @@ if (stage && framesEl) {
   addEventListener('resize', fit);
   loadMedia();
   requestAnimationFrame(tick);
-  if (location.hash === '#studio') requestAnimationFrame(() => studio());
+  // The way home (index.njk) is /#studio, but the address stays plain (Jonas,
+  // 2026-12-07): the hash only says where to land, and goes once it has. From
+  // the landing's own index it comes as a change of hash, the index open.
+  const fromHash = () => {
+    if (location.hash !== '#studio') return;
+    history.replaceState(history.state, '', location.pathname + location.search);
+    document.getElementById('index')?.close();
+    requestAnimationFrame(() => studio());
+  };
+  fromHash();
+  addEventListener('hashchange', fromHash);
 
   // ---- the tweak panel (H) -------------------------------------------------
 
@@ -1427,6 +1437,22 @@ if (!stage) {
       return fetched.get(slug);
     };
     const offerings = () => main.querySelectorAll(':scope > .offering');
+    // The further round the reader goes, the more the footer has to say
+    // (Jonas, 2026-12-07): a new line under each offering the first time
+    // round, then which loop this is. The page's own footer keeps its
+    // "Let's work together"; not on a project's page.
+    const LINES = [
+      ['Still here?', "Let's talk"],
+      ["We'd rather", 'meet you'],
+      ["You're good", 'at this'],
+      ["That's all", 'of us. Again?'],
+    ];
+    const say = (copy, n) => { // n: the footers above this one
+      const spans = copy.querySelectorAll('.cta-title > span');
+      const round = Math.floor(n / order.length) + 1;
+      const line = round > 1 ? [`Loop ${round}`, 'and counting'] : LINES[n - 1];
+      if (line && spans.length === 2) line.forEach((words, i) => { spans[i].textContent = words; });
+    };
     let adding = false;
     // Keep a couple of screens ahead of the reader.
     const grow = () => {
@@ -1436,6 +1462,7 @@ if (!stage) {
       get(order[(order.indexOf(last) + 1) % order.length]).then((el) => {
         if (!el) return setTimeout(() => { adding = false; soon(); }, 5000);
         const copy = el.cloneNode(true);
+        say(copy, offerings().length);
         main.append(copy);
         copy.querySelectorAll('[data-mark]').forEach(drawOne);
         adding = false;
