@@ -1437,11 +1437,12 @@ if (!stage) {
       return fetched.get(slug);
     };
     const offerings = () => main.querySelectorAll(':scope > .offering');
-    // The further round the reader goes, the more the footer has to say
-    // (Jonas, 2026-12-07): a new line under each offering the first time
-    // round, then which loop this is. The page's own footer keeps its
-    // "Let's work together"; not on a project's page.
+    // Each time the reader has been round every offering, the footer says
+    // something new, through these and back to the first again (Jonas,
+    // 2026-12-07); the same line under every offering within a round. Not on
+    // a project's page.
     const LINES = [
+      ["Let's work", 'together'], // as in cta.njk
       ['Still here?', "Let's talk"],
       ["We'd rather", 'meet you'],
       ["You're good", 'at this'],
@@ -1449,9 +1450,8 @@ if (!stage) {
     ];
     const say = (copy, n) => { // n: the footers above this one
       const spans = copy.querySelectorAll('.cta-title > span');
-      const round = Math.floor(n / order.length) + 1;
-      const line = round > 1 ? [`Loop ${round}`, 'and counting'] : LINES[n - 1];
-      if (line && spans.length === 2) line.forEach((words, i) => { spans[i].textContent = words; });
+      const line = LINES[Math.floor(n / order.length) % LINES.length];
+      if (spans.length === 2) line.forEach((words, i) => { spans[i].textContent = words; });
     };
     let adding = false;
     // Keep a couple of screens ahead of the reader.
