@@ -579,24 +579,30 @@ html::-webkit-scrollbar { display: none; }
    (0.7 of the size set here): main.js brings the size up (--fit) until they
    fill the line and holds them to that height with the typeface's height
    axis (--hght), the width axis (--wdth) only where that runs out. Never
-   spaced out: that would undo the typeface's joined forms. Its box cut to the
-   capitals; wide air over it, so a new project reads as one, less under. */
+   spaced out: that would undo the typeface's joined forms. Its capitals at
+   the top of its box; wide air over it, so a new project reads as one, less under. */
 .project-page .has-hero { display: flex; flex-direction: column; }
-.has-hero .project-title { --title-pad: var(--margin); padding: var(--title-pad) var(--margin) 0; font: 400 calc(clamp(150px, 57.14svh, 740px) * var(--fit, 1)) / 0.9 "SMASH", var(--display); font-variation-settings: "wght" 720, "wdth" var(--wdth, 100), "HGHT" var(--hght, 471); text-align: left; text-transform: uppercase; white-space: nowrap; text-box: trim-both cap alphabetic; }
+.has-hero .project-title { --title-pad: var(--margin); padding: var(--title-pad) var(--margin) 0; font: 400 calc(clamp(150px, 57.14svh, 740px) * var(--fit, 1)) / 0.9 "SMASH", var(--display); font-variation-settings: "wght" 720, "wdth" var(--wdth, 100), "HGHT" var(--hght, 471); text-align: left; text-transform: uppercase; white-space: nowrap; }
 /* Placed and as tall as an offering's picture through the mark: from the
    page's margin at the top, its capitals 40svh (0.7 of the size above). In
    the feed, a project after another has wide air over its title still. */
 main > .project ~ .project .has-hero .project-title { --title-pad: calc(var(--row-gap) * 2); } /* as far under the rule as the credits stand over it */
-/* The box is cut to the capitals at HGHT 471 (0.7 em) whatever HGHT is.
-   Shorter or taller capitals are moved, the letters alone, to the box's
-   top, and the space under the title follows them; the box itself never
-   moves, so it never reaches up over the project before it (a negative
-   margin once pulled a low, wide title over the credits above it on a large
-   screen: Jonas's friend's PC, 2026-12-06). */
-@supports (text-box: trim-both cap alphabetic) {
-  .has-hero .project-title { margin-bottom: calc(0.7em * (var(--hght, 471) / 471 - 1)); }
-  .has-hero .project-title span { position: relative; top: calc(0.7em * (var(--hght, 471) / 471 - 1)); }
-}
+/* The box is the title's one line, 0.9 em, its baseline at the foot in every
+   browser (the typeface's ascent and descent never vary). The capitals,
+   0.7 em at HGHT 471 and shorter or taller with it, are moved, the letters
+   alone, to the box's top, and the space under the title follows them; the
+   box itself never moves, so it never reaches up over the project before it
+   (a negative margin once pulled a low, wide title over the credits above it
+   on a large screen: Jonas's friend's PC, 2026-12-06). Not text-box trimming:
+   Chrome on a Mac cuts the box to the capitals at HGHT 471 whatever HGHT is,
+   Chrome on Windows to the capitals as set, so a move made for the one threw
+   a low title's letters up over the credits above it on the other (Jonas's
+   PC, 2026-12-07). */
+.has-hero .project-title { margin-bottom: calc(0.7em * var(--hght, 471) / 471 - 0.9em); }
+/* The letters' line reaches up past them, unseen, over the project before in
+   the feed (on a low, wide title by nearly half the size): never in the way
+   of a click on its credits' links (2026-12-07). */
+.has-hero .project-title span { position: relative; top: calc(0.7em * var(--hght, 471) / 471 - 0.9em); pointer-events: none; }
 /* A new project in the feed begins under a rule, with air on both sides. */
 main > .project ~ .project { position: relative; }
 main > .project ~ .project::before { content: ""; position: absolute; top: 0; left: var(--margin); right: var(--margin); border-top: 2px solid color-mix(in oklab, var(--ink) 28%, transparent); }
