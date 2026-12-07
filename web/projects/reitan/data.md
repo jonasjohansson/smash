@@ -14,8 +14,6 @@ credits:
     names: "Ash Reed"
   - role: "Producer"
     names: "Veronica Reed"
-  - role: "3D"
-    names: "Ash Reed"
   - role: "3D and animation"
     names: "[Peter Holtze](https://www.instagram.com/holtzetv/)"
   - role: "Visuals for the songs"
