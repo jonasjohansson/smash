@@ -928,6 +928,13 @@ if (stage && framesEl) {
     // No dive on the way: the mark is through at once (Jonas, 2026-12-06: a
     // reload there ran the zoom in a flash).
     studio = () => { scrollTo({ top: Math.ceil(settled()), behavior: 'instant' }); track(); view.t = target; frame(); dirty = maskDirty = true; };
+    // Settled there, it stays there when the window is resized or zoomed: the
+    // margin, and with it the logo's corner, grows with the width, and the
+    // dive's length with the height, so the scroll left as it was put the
+    // headline off the logo (Jonas, 2026-12-07).
+    let atRest = false;
+    addEventListener('scroll', () => { atRest = Math.abs(scrollY - Math.ceil(settled())) <= 1; }, { passive: true });
+    addEventListener('resize', () => { if (atRest) studio(); });
     document.addEventListener('click', (e) => {
       if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !trackEl) return;
       if (!e.target.closest?.('[data-stage], [data-track], [data-loop]')) return;
