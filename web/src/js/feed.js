@@ -8,10 +8,27 @@
 // goes into the feed each time round. The order is the #titles list the page
 // carries.
 
-const list = JSON.parse(document.getElementById('titles')?.textContent || '[]'); // [slug, title, offering]
+const list = JSON.parse(document.getElementById('titles')?.textContent || '[]'); // [slug, title, offering, picture, film, icon]
 export const titles = Object.fromEntries(list.map(([slug, title]) => [slug, title]));
 const offering = Object.fromEntries(list.map(([slug, , of]) => [slug, of]));
+const icons = Object.fromEntries(list.map(([slug, , , , , icon]) => [slug, icon]));
 const order = list.map(([slug]) => slug);
+
+// The tab's icon, as the address: the project's own, its hero through the
+// logo (favicon.js); the studio's logo for an offering's opening (base.njk).
+const LOGO = [['/brand/favicon-32.png', '32x32', 'image/png'], ['/brand/favicon.svg', '', 'image/svg+xml']];
+const ownIcon = [...document.querySelectorAll('link[rel="icon"]')].map((l) => [l.getAttribute('href'), l.getAttribute('sizes') ?? '', l.type]);
+function showIcon(links) {
+  document.querySelectorAll('link[rel="icon"]').forEach((l) => l.remove());
+  for (const [href, sizes, type] of links) {
+    const l = Object.assign(document.createElement('link'), { rel: 'icon', href, type });
+    if (sizes) l.setAttribute('sizes', sizes);
+    document.head.append(l);
+  }
+}
+const iconOf = (slug) => (!slug ? ownIcon
+  : icons[slug] ? [[`${icons[slug]}-32.png`, '32x32', 'image/png'], [`${icons[slug]}-64.png`, '64x64', 'image/png']]
+  : LOGO);
 
 const RETRY = 5000; // ms before trying the network again
 const OFFLINE = Symbol('offline');
@@ -173,6 +190,7 @@ export function createFeed(container, { end = null, onInsert } = {}) {
       if (location.pathname === path) return;
       history.replaceState(history.state, '', path + location.search);
       document.title = slug && titles[slug] ? `${titles[slug]} — SMASH` : homeTitle;
+      showIcon(iconOf(slug));
     },
   };
 }

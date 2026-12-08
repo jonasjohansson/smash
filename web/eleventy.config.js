@@ -7,6 +7,7 @@ import { asset, listed, readProjects } from './scripts/projects.js';
 import { readCategories } from './scripts/categories.js';
 import { compose, indexLayout } from './scripts/compose.js';
 import { ogCard, ogImage, summary } from './scripts/og.js';
+import { favicon } from './scripts/favicon.js';
 
 const md = markdownIt({ html: true, linkify: true });
 const external = (html) => html.replace(/<a href="(https?:[^"]*)">/g, '<a href="$1" target="_blank" rel="noopener">');
@@ -149,10 +150,13 @@ export default function (config) {
     const of = (slug) => shown.filter((q) => q.category === slug);
     const from = (list, p) => { const i = list.indexOf(p); return i < 0 ? [p, ...list] : [...list.slice(i), ...list.slice(0, i)]; };
     // For the strip of every project at the foot of a project's page
-    // (strip.js): its card's picture, small, and its first film.
+    // (strip.js): its card's picture, small, and its first film; and its
+    // tab's icon, its hero through the logo (favicon.js), for the feed to
+    // show as it reads on into it (feed.js).
     const thumbs = Object.fromEntries(await Promise.all(projects.map(async (p) => [p.slug, {
       thumb: (p.thumb ?? p.cover) ? await imageSrc((p.thumb ?? p.cover).src, 640, 'webp') : null,
       film: p.blocks.find((b) => b.type === 'video')?.src ?? null,
+      icon: await favicon(heroSrc(p), p.focus),
     }])));
     return Promise.all(projects.map(async (p, i) => {
       const at = offerings.indexOf(p.category);
@@ -167,6 +171,7 @@ export default function (config) {
         // The hero's picture (a film's poster frame), large, to fill the
         // letters of the title (project.njk).
         fill: await heroFill(p),
+        icon: thumbs[p.slug].icon,
         // Shared: its card picture with its name over it (og.js), and what
         // kind of work it is and where, then its introduction.
         description: summary(p.rows.lead?.content),

@@ -1,6 +1,6 @@
 {# The round the feed of projects goes from this one (feed.js), as [slug,
-   title, offering, picture, film]: its offering's projects from it, newest
+   title, offering, picture, film, icon]: its offering's projects from it, newest
    first, then the other offerings' in turn. The strip (strip.js) shows them. #}
 <script type="application/json" id="titles">[
-  {%- for q in p.round %}[{{ q.slug | dump | safe }}, {{ q.title | dump | safe }}, {{ q.category | dump | safe }}, {{ q.thumb | dump | safe }}, {{ q.film | dump | safe }}]{% if not loop.last %},{% endif %}{% endfor -%}
+  {%- for q in p.round %}[{{ q.slug | dump | safe }}, {{ q.title | dump | safe }}, {{ q.category | dump | safe }}, {{ q.thumb | dump | safe }}, {{ q.film | dump | safe }}, {{ q.icon | dump | safe }}]{% if not loop.last %},{% endif %}{% endfor -%}
 ]</script>

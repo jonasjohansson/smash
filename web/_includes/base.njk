@@ -7,8 +7,15 @@
   {# Brown (main.css), the landing yellow; browsers that tint their bars take the same. #}
   <meta name="theme-color" content="{{ themeColor or '#251a12' }}">
   <meta name="color-scheme" content="dark">
+  {# A project's tab shows its hero through the logo (favicon.js); every
+     other page, the logo. The feed changes it as it reads on (feed.js). #}
+  {% if icon %}
+  <link rel="icon" href="{{ icon }}-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="{{ icon }}-64.png" sizes="64x64" type="image/png">
+  {% else %}
   <link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  {% endif %}
   <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
   <title>{% if title %}{{ title }} — {% endif %}SMASH</title>
   {# What a page says of itself, and shows when it is shared: its own text and
