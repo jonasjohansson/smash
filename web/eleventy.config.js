@@ -74,6 +74,10 @@ async function cardOf({ slug, title, caption, year, thumb, preview, blocks, tags
   const lead = blocks.find((b) => b.type === 'text' && !/^credits$/i.test(b.label ?? ''));
   return {
     slug, title, caption, year, cover: thumb,
+    // Where it was (or who it was for), over its name with its year: its
+    // caption after the kind of work ("Projection mapping · Great Synagogue,
+    // Stockholm").
+    place: caption ? caption.split(' · ').at(-1) : null,
     // What the index's search looks through: its name, where and for whom,
     // the year, its clients, the names in its credits and its introduction.
     search: plain([title, caption, year, ...categories, ...(tags ?? []), ...(await clientNames(slug)), ...team.map((c) => `${c.role} ${c.names}`),

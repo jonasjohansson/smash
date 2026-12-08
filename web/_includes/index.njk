@@ -1,5 +1,6 @@
 {# The index: every project at once, by offering, each a card with its name
-   over the foot of its picture (its film plays while pointed at, main.js).
+   over the foot of its picture, where and when small over it (back on
+   2026-12-08) (its film plays while pointed at, main.js).
    Opened by the SMASH logo in the bottom right corner (below) or the I key;
    closed by its × or Esc. On a project's page a card goes there as a picture
    in the feed (main.js). Over the cards, held at the top: the search, the
@@ -7,7 +8,7 @@
 {% macro indexCard(p, offering) %}
       <a class="tile index-card" href="/{{ p.slug }}/" data-slug="{{ p.slug }}" data-year="{{ p.year }}" data-offering="{{ offering }}" data-search="{{ p.search }}">
         <span class="tile-media">{{ p.card | safe }}{% if p.preview %}<video class="tile-video" src="{{ p.preview }}" muted loop playsinline preload="none" aria-hidden="true"></video>{% endif %}
-          <span class="tile-text"><span class="tile-title">{{ p.title }}</span></span>
+          <span class="tile-text"><span class="label">{% if p.place %}{{ p.place }}, {% endif %}{{ p.year }}</span><span class="tile-title">{{ p.title }}</span></span>
         </span>
       </a>
 {% endmacro %}

@@ -41,11 +41,13 @@ eleventyComputed:
   <div class="grid category-tiles">
   {% for p in c.projects %}
   {# Its name over the foot of its picture, as the offerings' cards on the
-     landing (no small line of place and year over it: Jonas, 2026-12-06). Inline, not an include: async
-     shortcodes render nothing inside includes. #}
+     landing, where and when small over it (gone on 2026-12-06, back on
+     2026-12-08: Jonas). Inline, not an include: async shortcodes render
+     nothing inside includes. #}
   <a class="tile" href="/{{ p.slug }}/">
     <span class="tile-media">{% image p.cover.src, p.cover.alt, "(max-width: 720px) 180vw, 55vw" %}{% if p.preview %}<video class="tile-video" src="{{ p.preview }}" muted loop playsinline preload="none" aria-hidden="true"></video>{% endif %}
       <span class="tile-text">
+        <span class="label">{% if p.place %}{{ p.place }}, {% endif %}{{ p.year }}</span>
         <span class="tile-title">{{ p.title }}</span>
       </span>
     </span>

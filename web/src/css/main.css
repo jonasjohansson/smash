@@ -521,7 +521,7 @@ html::-webkit-scrollbar { display: none; }
    capitals, in the accent. */
 .category-projects .tile-media::after { content: ""; position: absolute; z-index: 1; inset: 45% 0 0; background: linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / 0.6)); pointer-events: none; }
 .tile-text { position: absolute; z-index: 2; inset: auto 0 0; display: flex; flex-direction: column; gap: 6px; padding: clamp(14px, 1.3vw, 24px); color: #fff; }
-.category-projects .tile .label { margin: 0; overflow: hidden; font-size: clamp(10px, 0.8vw, 12px); line-height: 1.2; white-space: nowrap; text-overflow: ellipsis; }
+.tile .label { margin: 0; overflow: hidden; font-size: clamp(10px, 0.8vw, 12px); line-height: 1.2; white-space: nowrap; text-overflow: ellipsis; }
 .tile-title { font: 400 clamp(32px, 3.4vw, 60px) / 0.92 var(--display); text-transform: uppercase; color: var(--over); }
 .category-projects .tile-media { position: relative; aspect-ratio: 1; border-radius: var(--radius); }
 /* A card's first film, over its picture while the pointer is on it (main.js). */
@@ -751,7 +751,8 @@ main > .project ~ .project::before { content: ""; position: absolute; top: 0; le
 .index-card .tile-media { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: var(--radius); }
 .index-card .tile-media::after { content: ""; position: absolute; z-index: 1; inset: 45% 0 0; background: linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / 0.6)); pointer-events: none; }
 .index-card .tile-title { font-size: clamp(16px, 9.5cqi, 34px); }
-.index-card .tile-text { padding: clamp(8px, 0.7vw, 12px) clamp(9px, 0.8vw, 14px); } /* the name close to the corner (Jonas, 2026-12-06) */
+.index-card .label { font-size: clamp(9px, 3.4cqi, 12px); }
+.index-card .tile-text { gap: 4px; padding: clamp(8px, 0.7vw, 12px) clamp(9px, 0.8vw, 14px); } /* the name close to the corner (Jonas, 2026-12-06) */
 .index-card[hidden], .index-group[hidden] { display: none; }
 /* Over the cards, held at the top as they scroll: the search, the years as
    quick filters, and the ×. */
