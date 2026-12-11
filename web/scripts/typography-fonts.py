@@ -3,7 +3,7 @@
   python3 web/scripts/typography-fonts.py        # from the repo root
 
 Reads web/src/typography/candidates.json and, for every candidate with a
-`library` entry, subsets its files from Jonas's font library (_PUBLIC/FONTS on
+`library` entry, subsets its files from Jonas's font library (Public/FONTS on
 the shared drive, found the way the fonts skill finds it; FONTS_DIR overrides)
 to Latin and Latin Extended WOFF2 in web/src/typography/fonts/, with a
 library.css of @font-face rules (family "L <id>"). The folder is in git, so
@@ -29,7 +29,7 @@ RANGE = 'U+0020-024F, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212'
 def library():
     if os.environ.get('FONTS_DIR'):
         return Path(os.environ['FONTS_DIR'])
-    for pat in ['~/Library/CloudStorage/GoogleDrive-*/Shared drives/_PUBLIC/FONTS', '*:/Shared drives/_PUBLIC/FONTS']:
+    for pat in ['~/Library/CloudStorage/GoogleDrive-*/Shared drives/Public/FONTS', '*:/Shared drives/Public/FONTS']:
         hits = glob.glob(os.path.expanduser(pat))
         if hits:
             return Path(hits[0])
